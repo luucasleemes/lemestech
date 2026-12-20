@@ -1,3 +1,9 @@
+## LemesTech 1.3.3
+
+**Hover melhor nos botões do trilho.** Passando o mouse num botão da esquerda, ele cresce um pouquinho com um pulinho, ganha um fundo na cor do app que aparece suave e o ícone fica colorido. Nos botões Tema, Ajustes e Atualizar, o ícone sobe de leve.
+
+**Dicas novas.** Aquele quadradinho cinza do Windows que aparecia por cima do botão sumiu. A dica agora é uma pílula escura e arredondada, com sombra, que surge com um fade. Nos botões do trilho ela abre ao lado, sem cobrir nada, e na barra de cima abre embaixo do ícone. Isso vale para todas as dicas do app.
+
 ## LemesTech 1.3.2
 
 **O layout agora é o do vídeo de referência.** Na versão anterior eu tinha feito um menu de vidro largo, e não era isso. Agora ficou como no vídeo:
