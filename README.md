@@ -68,3 +68,7 @@ podem avisar "editor desconhecido". Clique em *Mais informações › Executar a
 
 ## Licença
 MIT — veja [LICENSE](LICENSE).
+- Medição de FPS por ETW (`FrameMonitor.cs`) e leitura das bibliotecas de jogos (`GameLibrary.cs`, `Vdf.cs`): do RESET EXPLODE (MIT).
+- [Microsoft.Diagnostics.Tracing.TraceEvent](https://github.com/microsoft/perfview): MIT.
+- Fontes [Outfit](https://github.com/Outfitio/Outfit-Fonts) e [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono): SIL OFL 1.1 (licenças em `Fonts/`).
+- Visual: design system "Painéis" (tema Noturno/Operação) da biblioteca de referências do Lucas.

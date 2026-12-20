@@ -90,6 +90,7 @@ public partial class MainWindow : Window
         // A janela aparece já; as coletas pesadas (WMI, sensores, GPU) rodam em paralelo fora da thread da janela.
         Loaded += (_, _) => InitOptimize();
         Loaded += (_, _) => InitHome();
+        Loaded += (_, _) => InitGames();
         Loaded += async (_, _) => await LoadHardwareAsync();
 
         _timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
@@ -104,6 +105,7 @@ public partial class MainWindow : Window
             if (PageBench.IsVisible) UpdateBenchLive();
             if (PageOptimize.IsVisible) UpdateRamStatus();
             HomeTick();
+            GamesTick();
         };
         _timer.Start();
 
@@ -117,6 +119,8 @@ public partial class MainWindow : Window
         Closed += (_, _) =>
         {
             _timer.Stop();
+            _tracker.End();  // grava a sessão de jogo em andamento
+            _frames.Dispose();
             _stress.Stop(); _burn.Stop(); _benchCts?.Cancel();
             _toast?.Close();
             _monitor.Dispose();
@@ -259,6 +263,7 @@ public partial class MainWindow : Window
         switch (page)
         {
             case "PageHome": HomeTick(force: true); break;
+            case "PageGames": OpenGames(); break;
             case "PageDash": UpdateDashboard(); break;
             case "PageDisks": RefreshDiskHealth(); break;
             case "PageEnergy": RefreshEnergy(); break;
@@ -271,7 +276,7 @@ public partial class MainWindow : Window
 
     private void ShowPage(string name)
     {
-        foreach (var p in new FrameworkElement[] { PageHome, PageDash, PageSystem, PageSensors, PageGpu, PageBench, PageOptimize, PageDriver, PageStartup, PageApps, PageDisks, PageEnergy, PageNet, PageStress })
+        foreach (var p in new FrameworkElement[] { PageHome, PageGames, PageDash, PageSystem, PageSensors, PageGpu, PageBench, PageOptimize, PageDriver, PageStartup, PageApps, PageDisks, PageEnergy, PageNet, PageStress })
             p.Visibility = p.Name == name ? Visibility.Visible : Visibility.Collapsed;
     }
 

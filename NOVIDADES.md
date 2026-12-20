@@ -1,3 +1,22 @@
+## LemesTech 1.3
+
+**Visual novo** (design system "Painéis", tema Noturno no escuro e Operação no claro): grafite com destaque lima, fontes Outfit e
+JetBrains Mono embutidas, botões em pílula, barras com cor de status (verde, âmbar, vermelho) e recomendações com o problema e o botão
+que resolve.
+
+**Jogos e FPS** (nova tela): mede o FPS do jogo na tela sem instalar nada nem injetar no jogo (DirectX 9 a 12):
+- ao vivo: FPS, 1% low, 0,1% low, frametime, engasgos, temperatura e carga de CPU e GPU, gráfico de frametime e
+  **o que está segurando o FPS** (placa de vídeo, processador, limite de FPS ou temperatura) com o que fazer;
+- **sessões gravadas sozinhas** (mesmo com o LemesTech minimizado): FPS médio, 1% low, fluidez, engasgos, temperatura máxima
+  e gráfico de FPS e temperaturas da partida inteira;
+- **jogos instalados** (Steam, Epic, GOG, Ubisoft) com a média de FPS de cada um e botão JOGAR;
+- **MODO JOGO**: fecha o que roda por trás e limpa a memória antes de jogar.
+
+**"O que o OTIMIZAR faz?"** na tela Início: abre uma faixa com os 3 passos e o que eles fariam agora neste PC
+(quanto de RAM, quais programas seriam fechados e quantos GB de descartáveis seriam apagados).
+
+**Visão geral** com as cores novas nos gráficos.
+
 ## LemesTech 1.2
 
 **Nova tela INÍCIO** (abre nela): nota do PC de 0 a 100, memória, processador, espaço livre e há quanto tempo o PC está ligado,

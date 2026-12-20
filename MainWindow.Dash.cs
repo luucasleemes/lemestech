@@ -212,7 +212,7 @@ public partial class MainWindow
         double X(int i) => left + plotW * i / Math.Max(1, range - 1) + plotW * (range - data.Count) / Math.Max(1, range - 1);
         double Y(double v) => top + plotH * (1 - (Math.Clamp(v, yMin, yMax) - yMin) / (yMax - yMin));
 
-        var fg = (SolidColorBrush)FindResource("Fg");
+        var fg = (SolidColorBrush)FindResource("Accent"); // série principal: lima do DS
         var faint = (Brush)FindResource("Faint");
         var mono = (FontFamily)FindResource("Mono");
 
@@ -239,7 +239,7 @@ public partial class MainWindow
         if (data.Count < 2) return;
 
         // GPU: linha tracejada discreta
-        var gLine = new Polyline { Stroke = (Brush)FindResource("Muted"), StrokeThickness = 1.5, StrokeDashArray = new DoubleCollection { 3, 2 }, StrokeLineJoin = PenLineJoin.Round };
+        var gLine = new Polyline { Stroke = (Brush)FindResource("Data2"), StrokeThickness = 1.5, StrokeDashArray = new DoubleCollection { 3, 2 }, StrokeLineJoin = PenLineJoin.Round };
         for (int i = 0; i < data.Count; i++) if (gpu(data[i]) is float g) gLine.Points.Add(new Point(X(i), Y(g)));
         DashChart.Children.Add(gLine);
 
@@ -291,7 +291,7 @@ public partial class MainWindow
         DashMemHero.Text = total > 0 ? $"{(total - avail) / 1073741824.0:0.0} GB" : "—";
         DashMemSub.Text = total > 0 ? $"de RAM em uso · {total / 1073741824.0:0} GB instalados" : "";
 
-        Brush fg = (Brush)FindResource("Fg"), muted = (Brush)FindResource("Muted"), faint = (Brush)FindResource("Faint");
+        Brush fg = (Brush)FindResource("Accent"), muted = (Brush)FindResource("Data2"), faint = (Brush)FindResource("Data3");
         var rings = new List<(double Frac, Brush Brush, string Label)> { (ram, fg, "RAM") };
         if (vram is double v) rings.Add((v, muted, "VRAM"));
         if (c0 != null) rings.Add((c0.UsedFraction, faint, $"Disco {c0.Letter}"));

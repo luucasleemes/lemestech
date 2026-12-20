@@ -5,7 +5,7 @@
         Title="LemesTech" Icon="Assets/app.ico" Width="1320" Height="840" MinWidth="1120" MinHeight="660"
         WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="CanResize"
         Background="{DynamicResource Bg}" Foreground="{DynamicResource Fg}"
-        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13"
+        FontFamily="{StaticResource Ui}" FontSize="13.5"
         UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
 
     <WindowChrome.WindowChrome>
@@ -105,6 +105,37 @@
         <Style x:Key="MutedMonoCell" TargetType="TextBlock" BasedOn="{StaticResource MonoCell}">
             <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
         </Style>
+        <!-- Recomendação (DS Painel de Ação): problema + o que fazer + botão. Sem ação → sem botão. -->
+        <DataTemplate x:Key="TipTemplate">
+            <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="0,12">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="42"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Width="30" Height="30" CornerRadius="15" Background="{DynamicResource WarnSoft}" VerticalAlignment="Top">
+                        <TextBlock Text="{Binding Icon}" FontFamily="{StaticResource Icons}" FontSize="14" Foreground="{DynamicResource Warn}"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="{Binding Title}" FontWeight="Medium" FontSize="14" TextWrapping="Wrap"/>
+                        <TextBlock Text="{Binding Detail}" Foreground="{DynamicResource Muted}" FontSize="12.5" TextWrapping="Wrap" Margin="0,2,0,8"/>
+                        <Button Content="{Binding ActionLabel}" Tag="{Binding Action}" Click="HomeAction_Click" Padding="14,6" FontSize="11"
+                                HorizontalAlignment="Left">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ActionLabel}" Value="">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </DataTemplate>
     </Window.Resources>
 
     <Border x:Name="Root" BorderBrush="{DynamicResource Line}" BorderThickness="1">
@@ -187,6 +218,12 @@
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE9D2;" FontFamily="{StaticResource Icons}" FontSize="14" Width="28" VerticalAlignment="Center"/>
                                     <TextBlock Text="Visão geral" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </RadioButton>
+                            <RadioButton x:Name="NavGames" Style="{StaticResource NavItem}" Tag="PageGames" Checked="Nav_Checked">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE7FC;" FontFamily="{StaticResource Icons}" FontSize="14" Width="28" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Jogos e FPS" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </RadioButton>
                             <ToggleButton x:Name="GrpTools" Style="{StaticResource NavGroup}" Content="FERRAMENTAS" IsChecked="True"/>
@@ -283,7 +320,7 @@
                     <StackPanel Margin="20,6,24,20">
 
                         <!-- Aviso de nova versão -->
-                        <Border x:Name="HomeUpdateBanner" Visibility="Collapsed" Background="{DynamicResource Fg}" CornerRadius="16"
+                        <Border x:Name="HomeUpdateBanner" Visibility="Collapsed" Background="{DynamicResource Accent}" CornerRadius="16"
                                 Padding="22,16" Margin="0,0,0,16">
                             <Grid>
                                 <Grid.ColumnDefinitions>
@@ -291,15 +328,15 @@
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
-                                <TextBlock Text="&#xE895;" FontFamily="{StaticResource Icons}" FontSize="22" Foreground="{DynamicResource Ink}"
+                                <TextBlock Text="&#xE895;" FontFamily="{StaticResource Icons}" FontSize="22" Foreground="{DynamicResource AccentInk}"
                                            VerticalAlignment="Center" Margin="0,0,16,0"/>
                                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                    <TextBlock x:Name="HomeUpdateText" Foreground="{DynamicResource Ink}" FontWeight="SemiBold" FontSize="14"/>
-                                    <TextBlock x:Name="HomeUpdateNotes" Foreground="{DynamicResource Ink}" Opacity="0.7" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                    <TextBlock x:Name="HomeUpdateText" Foreground="{DynamicResource AccentInk}" FontWeight="SemiBold" FontSize="14"/>
+                                    <TextBlock x:Name="HomeUpdateNotes" Foreground="{DynamicResource AccentInk}" Opacity="0.7" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,0"/>
                                 </StackPanel>
                                 <Button x:Name="BtnHomeUpdate" Grid.Column="2" Content="ATUALIZAR AGORA" Click="BtnHomeUpdate_Click" Padding="20,10"
-                                        Style="{StaticResource PrimaryButton}" Background="{DynamicResource Ink}" Foreground="{DynamicResource Fg}"
-                                        BorderBrush="{DynamicResource Ink}" VerticalAlignment="Center"/>
+                                        Style="{StaticResource PrimaryButton}" Background="{DynamicResource AccentInk}" Foreground="{DynamicResource Accent}"
+                                        BorderBrush="{DynamicResource AccentInk}" VerticalAlignment="Center"/>
                             </Grid>
                         </Border>
 
@@ -319,8 +356,8 @@
                                     </Grid.ColumnDefinitions>
                                     <!-- Anel da nota (0 a 100) -->
                                     <Grid Width="120" Height="120" VerticalAlignment="Top" Margin="0,0,22,0">
-                                        <Ellipse Width="104" Height="104" Stroke="{DynamicResource Line}" StrokeThickness="10"/>
-                                        <Path x:Name="HomeScoreArc" Stroke="{DynamicResource Fg}" StrokeThickness="10" StrokeStartLineCap="Round"
+                                        <Ellipse Width="104" Height="104" Stroke="{DynamicResource Track}" StrokeThickness="10"/>
+                                        <Path x:Name="HomeScoreArc" Stroke="{DynamicResource Accent}" StrokeThickness="10" StrokeStartLineCap="Round"
                                               StrokeEndLineCap="Round" Width="120" Height="120"/>
                                         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                                             <TextBlock x:Name="HomeScore" Text="—" FontSize="32" FontWeight="SemiBold" FontFamily="{StaticResource Mono}"
@@ -335,10 +372,29 @@
                                         <WrapPanel>
                                             <Button Style="{StaticResource PrimaryButton}" Content="OTIMIZAR AGORA" Padding="24,12" Margin="0,0,10,8"
                                                     Click="HomeOptimize_Click"
-                                                    ToolTip="Limpa a memória, fecha os programas marcados e apaga os descartáveis (abre a tela Otimização)."/>
+                                                    ToolTip="Limpa a memória, fecha os programas de segundo plano marcados e apaga os descartáveis. Mostra a lista e pede confirmação antes."/>
                                             <Button Style="{StaticResource OutlineButton}" Content="SÓ LIMPAR MEMÓRIA" Padding="16,12" Margin="0,0,0,8"
                                                     Tag="ram" Click="HomeAction_Click"/>
                                         </WrapPanel>
+                                        <!-- O que o OTIMIZAR faz, com os números de agora -->
+                                        <ToggleButton x:Name="HomeExplainToggle" Cursor="Hand" HorizontalAlignment="Left" Margin="0,4,0,0"
+                                                      Checked="HomeExplain_Changed" Unchecked="HomeExplain_Changed">
+                                            <ToggleButton.Template>
+                                                <ControlTemplate TargetType="ToggleButton">
+                                                    <StackPanel Orientation="Horizontal" Background="Transparent">
+                                                        <TextBlock Text="&#xE946;" FontFamily="{StaticResource Icons}" FontSize="13" Foreground="{DynamicResource AccentText}"
+                                                                   VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                                        <TextBlock x:Name="t" Text="O que o OTIMIZAR faz?" Foreground="{DynamicResource AccentText}" FontSize="12.5"
+                                                                   TextDecorations="Underline" VerticalAlignment="Center"/>
+                                                    </StackPanel>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsChecked" Value="True">
+                                                            <Setter TargetName="t" Property="Text" Value="Esconder explicação"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </ToggleButton.Template>
+                                        </ToggleButton>
                                     </StackPanel>
                                 </Grid>
                             </Border>
@@ -349,8 +405,8 @@
                                         <TextBlock Text="MEMÓRIA RAM" Style="{StaticResource Label}"/>
                                         <TextBlock x:Name="HomeRamValue" Text="—" Style="{StaticResource Big}" FontSize="26"/>
                                         <TextBlock x:Name="HomeRamSub" Foreground="{DynamicResource Faint}" FontSize="11" Margin="0,2,0,10"/>
-                                        <Grid Height="6" Background="{DynamicResource Line}">
-                                            <Border Background="{DynamicResource Fg}" RenderTransformOrigin="0,0.5">
+                                        <Grid Height="6" Background="{DynamicResource Track}">
+                                            <Border x:Name="HomeRamFill" Background="{DynamicResource Ok}" CornerRadius="3" RenderTransformOrigin="0,0.5">
                                                 <Border.RenderTransform><ScaleTransform x:Name="HomeRamBar" ScaleX="0"/></Border.RenderTransform>
                                             </Border>
                                         </Grid>
@@ -361,8 +417,8 @@
                                         <TextBlock Text="PROCESSADOR" Style="{StaticResource Label}"/>
                                         <TextBlock x:Name="HomeCpuValue" Text="—" Style="{StaticResource Big}" FontSize="26"/>
                                         <TextBlock x:Name="HomeCpuSub" Foreground="{DynamicResource Faint}" FontSize="11" Margin="0,2,0,10"/>
-                                        <Grid Height="6" Background="{DynamicResource Line}">
-                                            <Border Background="{DynamicResource Fg}" RenderTransformOrigin="0,0.5">
+                                        <Grid Height="6" Background="{DynamicResource Track}">
+                                            <Border x:Name="HomeCpuFill" Background="{DynamicResource Ok}" CornerRadius="3" RenderTransformOrigin="0,0.5">
                                                 <Border.RenderTransform><ScaleTransform x:Name="HomeCpuBar" ScaleX="0"/></Border.RenderTransform>
                                             </Border>
                                         </Grid>
@@ -373,8 +429,8 @@
                                         <TextBlock x:Name="HomeDiskLabel" Text="LIVRE NO C:" Style="{StaticResource Label}"/>
                                         <TextBlock x:Name="HomeDiskValue" Text="—" Style="{StaticResource Big}" FontSize="26"/>
                                         <TextBlock x:Name="HomeDiskSub" Foreground="{DynamicResource Faint}" FontSize="11" Margin="0,2,0,10"/>
-                                        <Grid Height="6" Background="{DynamicResource Line}">
-                                            <Border Background="{DynamicResource Fg}" RenderTransformOrigin="0,0.5">
+                                        <Grid Height="6" Background="{DynamicResource Track}">
+                                            <Border x:Name="HomeDiskFill" Background="{DynamicResource Ok}" CornerRadius="3" RenderTransformOrigin="0,0.5">
                                                 <Border.RenderTransform><ScaleTransform x:Name="HomeDiskBar" ScaleX="0"/></Border.RenderTransform>
                                             </Border>
                                         </Grid>
@@ -389,6 +445,37 @@
                                 </Border>
                             </UniformGrid>
                         </Grid>
+
+                                        <Border x:Name="HomeExplain" Visibility="Collapsed" Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}"
+                                                BorderThickness="1" CornerRadius="14" Margin="0,0,0,16" Padding="22,16">
+                                            <StackPanel>
+                                                <TextBlock Text="O QUE O OTIMIZAR AGORA FARIA NESTE PC" Style="{StaticResource Label}" Margin="0,0,0,10"/>
+                                                <ItemsControl x:Name="HomeExplainSteps">
+                                            <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="3"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <Grid Margin="0,4,18,8">
+                                                                <Grid.ColumnDefinitions><ColumnDefinition Width="30"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                                                <Border Width="22" Height="22" CornerRadius="11" Background="{DynamicResource AccentSoft}" VerticalAlignment="Top">
+                                                                    <TextBlock Text="{Binding N}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource AccentText}"
+                                                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                                </Border>
+                                                                <StackPanel Grid.Column="1">
+                                                                    <Grid>
+                                                                        <TextBlock Text="{Binding Title}" FontWeight="Medium" Margin="0,0,90,0" TextWrapping="Wrap"/>
+                                                                        <TextBlock Text="{Binding Value}" FontFamily="{StaticResource Mono}" FontSize="12" Foreground="{DynamicResource AccentText}"
+                                                                                   HorizontalAlignment="Right"/>
+                                                                    </Grid>
+                                                                    <TextBlock Text="{Binding Detail}" Foreground="{DynamicResource Muted}" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                                                </StackPanel>
+                                                            </Grid>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                                <TextBlock Foreground="{DynamicResource Faint}" FontSize="11.5" TextWrapping="Wrap" Margin="0,4,0,0"
+                                                           Text="Antes de fazer qualquer coisa, ele mostra a lista e pede confirmação. Nunca apaga documentos, fotos ou programas. Para escolher o que entra, abra FERRAMENTAS › Otimização."/>
+                                            </StackPanel>
+                                        </Border>
 
                         <!-- Linha 2: o que está pesando + recomendações -->
                         <Grid Margin="0,0,0,16">
@@ -464,27 +551,7 @@
                                     <TextBlock x:Name="HomeTipsEmpty" Visibility="Collapsed" Foreground="{DynamicResource Muted}" TextWrapping="Wrap" Margin="0,4,0,0">
                                         Tudo em ordem. Nenhuma recomendação agora.
                                     </TextBlock>
-                                    <ItemsControl x:Name="HomeTips">
-                                        <ItemsControl.ItemTemplate>
-                                            <DataTemplate>
-                                                <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="0,12">
-                                                    <Grid>
-                                                        <Grid.ColumnDefinitions>
-                                                            <ColumnDefinition Width="30"/>
-                                                            <ColumnDefinition Width="*"/>
-                                                        </Grid.ColumnDefinitions>
-                                                        <TextBlock Text="{Binding Icon}" FontFamily="{StaticResource Icons}" FontSize="16" Margin="0,2,0,0"/>
-                                                        <StackPanel Grid.Column="1">
-                                                            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap"/>
-                                                            <TextBlock Text="{Binding Detail}" Foreground="{DynamicResource Muted}" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,8"/>
-                                                            <Button Style="{StaticResource OutlineButton}" Content="{Binding ActionLabel}" Tag="{Binding Action}"
-                                                                    Click="HomeAction_Click" Padding="12,5" FontSize="10.5" HorizontalAlignment="Left"/>
-                                                        </StackPanel>
-                                                    </Grid>
-                                                </Border>
-                                            </DataTemplate>
-                                        </ItemsControl.ItemTemplate>
-                                    </ItemsControl>
+                                    <ItemsControl x:Name="HomeTips" ItemTemplate="{StaticResource TipTemplate}"/>
                                 </StackPanel>
                             </Border>
                         </Grid>
@@ -592,6 +659,250 @@
                     </StackPanel>
                 </ScrollViewer>
 
+                <!-- ===== JOGOS: FPS, temperaturas, análise da sessão, histórico e biblioteca ===== -->
+                <ScrollViewer x:Name="PageGames" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="20,6,24,20">
+                        <!-- Topo: título, status e ação principal -->
+                        <Grid Margin="4,4,0,16">
+                            <StackPanel>
+                                <TextBlock Text="Jogos e FPS" Style="{StaticResource H1}"/>
+                                <TextBlock x:Name="GameMonitorInfo" Style="{StaticResource Sub}" TextWrapping="Wrap" Margin="0,4,320,0"/>
+                                <TextBlock x:Name="GameResult" Foreground="{DynamicResource AccentText}" FontSize="12.5" TextWrapping="Wrap" Margin="0,6,320,0"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+                                <Border Style="{StaticResource Pill}" VerticalAlignment="Center" Margin="0,0,10,0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse x:Name="GameStatusDot" Width="8" Height="8" Fill="{DynamicResource Faint}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                        <TextBlock x:Name="GameStatusText" Text="Nenhum jogo na tela" FontSize="12.5"/>
+                                    </StackPanel>
+                                </Border>
+                                <Button x:Name="BtnGameMode" Style="{StaticResource PrimaryButton}" Content="MODO JOGO" Padding="22,10" Click="BtnGameMode_Click"
+                                        ToolTip="Fecha o que roda por trás (OneDrive, atualizadores, Widgets…) e limpa a memória antes de jogar."/>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- KPIs ao vivo: FPS em destaque (único uso do lima cheio) -->
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border CornerRadius="14" Background="{DynamicResource Accent}" Padding="22,16" Margin="0,0,12,0">
+                                <StackPanel>
+                                    <TextBlock Text="FPS AGORA" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource AccentInk}" Opacity="0.75"/>
+                                    <TextBlock x:Name="GameFps" Text="—" FontSize="52" FontWeight="Light" Foreground="{DynamicResource AccentInk}" Margin="0,-2,0,-4"/>
+                                    <TextBlock x:Name="GameFpsSub" FontSize="12" Foreground="{DynamicResource AccentInk}" Opacity="0.75" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="1" Style="{StaticResource CardBorder}" Padding="18,16" Margin="0,0,12,0">
+                                <StackPanel>
+                                    <TextBlock Text="1% LOW" Style="{StaticResource Label}" ToolTip="FPS dos 1% piores frames: quanto mais perto da média, mais liso."/>
+                                    <TextBlock x:Name="GameLow1" Text="—" Style="{StaticResource Big}"/>
+                                    <TextBlock Text="FPS nos piores momentos" Foreground="{DynamicResource Faint}" FontSize="11"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="2" Style="{StaticResource CardBorder}" Padding="18,16" Margin="0,0,12,0">
+                                <StackPanel>
+                                    <TextBlock Text="0,1% LOW" Style="{StaticResource Label}"/>
+                                    <TextBlock x:Name="GameLow01" Text="—" Style="{StaticResource Big}"/>
+                                    <TextBlock Text="os picos de travada" Foreground="{DynamicResource Faint}" FontSize="11"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="3" Style="{StaticResource CardBorder}" Padding="18,16" Margin="0,0,12,0">
+                                <StackPanel>
+                                    <TextBlock Text="FRAMETIME" Style="{StaticResource Label}"/>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock x:Name="GameFrameMs" Text="—" Style="{StaticResource Big}"/>
+                                        <TextBlock Text=" ms" Foreground="{DynamicResource Muted}" VerticalAlignment="Bottom" Margin="0,0,0,5"/>
+                                    </StackPanel>
+                                    <TextBlock Text="tempo de cada frame" Foreground="{DynamicResource Faint}" FontSize="11"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="4" Style="{StaticResource CardBorder}" Padding="18,16">
+                                <StackPanel>
+                                    <TextBlock Text="ENGASGOS" Style="{StaticResource Label}" ToolTip="Frames que demoraram mais de 2,5x o normal (e mais de 25 ms)."/>
+                                    <TextBlock x:Name="GameStutter" Text="—" Style="{StaticResource Big}"/>
+                                    <TextBlock Text="na sessão" Foreground="{DynamicResource Faint}" FontSize="11"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="2*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource CardBorder}" Padding="18,16" Margin="0,0,12,0">
+                                <StackPanel>
+                                    <TextBlock Text="PROCESSADOR" Style="{StaticResource Label}"/>
+                                    <TextBlock x:Name="GameCpuT" Text="—" Style="{StaticResource Big}"/>
+                                    <TextBlock x:Name="GameCpuL" Foreground="{DynamicResource Faint}" FontSize="11"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="1" Style="{StaticResource CardBorder}" Padding="18,16" Margin="0,0,12,0">
+                                <StackPanel>
+                                    <TextBlock Text="PLACA DE VÍDEO" Style="{StaticResource Label}"/>
+                                    <TextBlock x:Name="GameGpuT" Text="—" Style="{StaticResource Big}"/>
+                                    <TextBlock x:Name="GameGpuL" Foreground="{DynamicResource Faint}" FontSize="11"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="2" Style="{StaticResource CardBorder}" Padding="18,16">
+                                <StackPanel>
+                                    <TextBlock Text="O QUE ESTÁ SEGURANDO O FPS" Style="{StaticResource Label}"/>
+                                    <TextBlock x:Name="GameLimit" Text="—" Style="{StaticResource Big}"/>
+                                    <TextBlock x:Name="GameLimitSub" Foreground="{DynamicResource Faint}" FontSize="11" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <!-- Frametime ao vivo + o que fazer -->
+                        <Grid Margin="0,0,0,16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="7*"/>
+                                <ColumnDefinition Width="16"/>
+                                <ColumnDefinition Width="5*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource CardBorder}" Padding="22,18">
+                                <StackPanel>
+                                    <TextBlock Text="FRAMETIME AO VIVO" Style="{StaticResource Label}" Margin="0,0,0,2"/>
+                                    <TextBlock Text="Cada barra é um frame (últimos ~120). Barras baixas e iguais = jogo liso; vermelhas = engasgo."
+                                               Foreground="{DynamicResource Faint}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                                    <Canvas x:Name="GameFrameChart" Height="170" ClipToBounds="True" SizeChanged="GameChart_SizeChanged"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="2" Style="{StaticResource CardBorder}" Padding="22,18">
+                                <StackPanel>
+                                    <TextBlock Text="O QUE FAZER" Style="{StaticResource Label}"/>
+                                    <TextBlock x:Name="GameTipsEmpty" Foreground="{DynamicResource Muted}" TextWrapping="Wrap" Margin="0,4,0,0"
+                                               Text="Durante o jogo, aparece aqui o que está atrapalhando e como resolver."/>
+                                    <ItemsControl x:Name="GameTips" ItemTemplate="{StaticResource TipTemplate}"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <!-- Análise da sessão -->
+                        <Border Style="{StaticResource CardBorder}" Padding="22,18" Margin="0,0,0,16">
+                            <StackPanel>
+                                <TextBlock x:Name="GameSessTitle" Text="ANÁLISE DA SESSÃO" Style="{StaticResource Label}" Margin="0,0,0,2"/>
+                                <TextBlock x:Name="GameSessSub" Foreground="{DynamicResource Faint}" FontSize="11" Margin="0,0,0,14"/>
+                                <UniformGrid Columns="8" Margin="0,0,0,16">
+                                    <UniformGrid.Resources>
+                                        <Style TargetType="TextBlock" x:Key="SL"><Setter Property="FontSize" Value="10.5"/><Setter Property="FontWeight" Value="Medium"/><Setter Property="Foreground" Value="{DynamicResource Muted}"/></Style>
+                                        <Style TargetType="TextBlock" x:Key="SV"><Setter Property="FontSize" Value="22"/><Setter Property="FontWeight" Value="Light"/><Setter Property="Margin" Value="0,2,0,0"/></Style>
+                                    </UniformGrid.Resources>
+                                    <StackPanel><TextBlock Text="FPS MÉDIO" Style="{StaticResource SL}"/><TextBlock x:Name="SessAvg" Text="—" Style="{StaticResource SV}" Foreground="{DynamicResource AccentText}"/></StackPanel>
+                                    <StackPanel><TextBlock Text="1% LOW" Style="{StaticResource SL}"/><TextBlock x:Name="SessLow1" Text="—" Style="{StaticResource SV}"/></StackPanel>
+                                    <StackPanel><TextBlock Text="0,1% LOW" Style="{StaticResource SL}"/><TextBlock x:Name="SessLow01" Text="—" Style="{StaticResource SV}"/></StackPanel>
+                                    <StackPanel ToolTip="1% low dividido pela média: 70% ou mais é liso; abaixo de 50% o jogo engasga."><TextBlock Text="FLUIDEZ" Style="{StaticResource SL}"/><TextBlock x:Name="SessSmooth" Text="—" Style="{StaticResource SV}"/></StackPanel>
+                                    <StackPanel><TextBlock Text="ENGASGOS" Style="{StaticResource SL}"/><TextBlock x:Name="SessStutter" Text="—" Style="{StaticResource SV}"/></StackPanel>
+                                    <StackPanel><TextBlock Text="CPU MÁX" Style="{StaticResource SL}"/><TextBlock x:Name="SessCpuMax" Text="—" Style="{StaticResource SV}"/></StackPanel>
+                                    <StackPanel><TextBlock Text="GPU MÁX" Style="{StaticResource SL}"/><TextBlock x:Name="SessGpuMax" Text="—" Style="{StaticResource SV}"/></StackPanel>
+                                    <StackPanel><TextBlock Text="LIMITE" Style="{StaticResource SL}"/><TextBlock x:Name="SessLimit" Text="—" Style="{StaticResource SV}" FontSize="16" Margin="0,7,0,0" TextWrapping="Wrap"/></StackPanel>
+                                </UniformGrid>
+                                <Canvas x:Name="GameFpsChart" Height="180" ClipToBounds="True" SizeChanged="GameChart_SizeChanged"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,8,0,14">
+                                    <Rectangle Width="14" Height="3" Fill="{DynamicResource Accent}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                    <TextBlock Text="FPS" Foreground="{DynamicResource Muted}" FontSize="11"/>
+                                </StackPanel>
+                                <Canvas x:Name="GameTempChart" Height="110" ClipToBounds="True" SizeChanged="GameChart_SizeChanged"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                    <Rectangle Width="14" Height="3" Fill="{DynamicResource Data4}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                    <TextBlock Text="CPU °C" Foreground="{DynamicResource Muted}" FontSize="11" Margin="0,0,16,0"/>
+                                    <Rectangle Width="14" Height="3" Fill="{DynamicResource Data3}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                    <TextBlock Text="GPU °C" Foreground="{DynamicResource Muted}" FontSize="11" Margin="0,0,16,0"/>
+                                    <Line X1="0" X2="14" Stroke="{DynamicResource Danger}" StrokeDashArray="3 2" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                    <TextBlock Text="85 °C" Foreground="{DynamicResource Muted}" FontSize="11"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Histórico + biblioteca -->
+                        <Grid>
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="16"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                            <Border Style="{StaticResource CardBorder}" Padding="22,18" VerticalAlignment="Top">
+                                <StackPanel>
+                                    <TextBlock Text="SESSÕES GRAVADAS" Style="{StaticResource Label}" Margin="0,0,0,2"/>
+                                    <TextBlock x:Name="GameHistorySum" Foreground="{DynamicResource Faint}" FontSize="11" Margin="0,0,0,10"/>
+                                    <Grid Margin="10,0,10,6">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/><ColumnDefinition Width="120"/><ColumnDefinition Width="90"/>
+                                            <ColumnDefinition Width="70"/><ColumnDefinition Width="80"/><ColumnDefinition Width="100"/><ColumnDefinition Width="140"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.Resources><Style TargetType="TextBlock"><Setter Property="FontSize" Value="10.5"/><Setter Property="FontWeight" Value="Medium"/><Setter Property="Foreground" Value="{DynamicResource Faint}"/></Style></Grid.Resources>
+                                        <TextBlock Text="JOGO"/><TextBlock Grid.Column="1" Text="QUANDO"/><TextBlock Grid.Column="2" Text="TEMPO"/>
+                                        <TextBlock Grid.Column="3" Text="FPS"/><TextBlock Grid.Column="4" Text="1% LOW"/><TextBlock Grid.Column="5" Text="CPU/GPU"/><TextBlock Grid.Column="6" Text="LIMITE"/>
+                                    </Grid>
+                                    <TextBlock x:Name="GameHistoryEmpty" Foreground="{DynamicResource Muted}" TextWrapping="Wrap" Margin="10,6,0,6"
+                                               Text="Nenhuma sessão ainda. Jogue por 1 minuto ou mais com o LemesTech aberto (ele inicia minimizado com o Windows)."/>
+                                    <ItemsControl x:Name="GameHistory">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Button Style="{StaticResource RowButton}" Tag="{Binding}" Click="GameSession_Click">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*"/><ColumnDefinition Width="120"/><ColumnDefinition Width="90"/>
+                                                            <ColumnDefinition Width="70"/><ColumnDefinition Width="80"/><ColumnDefinition Width="100"/><ColumnDefinition Width="140"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Text="{Binding Game}" FontWeight="Medium" TextTrimming="CharacterEllipsis" Margin="0,0,8,0"/>
+                                                        <TextBlock Grid.Column="1" Text="{Binding When}" Foreground="{DynamicResource Muted}" FontFamily="{StaticResource Mono}" FontSize="12"/>
+                                                        <TextBlock Grid.Column="2" Text="{Binding Duration}" Foreground="{DynamicResource Muted}" FontSize="12.5"/>
+                                                        <TextBlock Grid.Column="3" Text="{Binding Fps}" Foreground="{DynamicResource AccentText}" FontFamily="{StaticResource Mono}"/>
+                                                        <TextBlock Grid.Column="4" Text="{Binding Low}" FontFamily="{StaticResource Mono}"/>
+                                                        <TextBlock Grid.Column="5" Text="{Binding Temps}" Foreground="{DynamicResource Muted}" FontFamily="{StaticResource Mono}" FontSize="12"/>
+                                                        <TextBlock Grid.Column="6" Text="{Binding Limit}" Foreground="{DynamicResource Muted}" FontSize="12.5" TextTrimming="CharacterEllipsis"/>
+                                                    </Grid>
+                                                </Button>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Row="2" Style="{StaticResource CardBorder}" Padding="22,18" VerticalAlignment="Top">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,10">
+                                        <StackPanel>
+                                            <TextBlock Text="JOGOS INSTALADOS" Style="{StaticResource Label}" Margin="0,0,0,2"/>
+                                            <TextBlock x:Name="GameLibSum" Foreground="{DynamicResource Faint}" FontSize="11"/>
+                                        </StackPanel>
+                                        <Button Style="{StaticResource OutlineButton}" Content="ATUALIZAR" Padding="10,4" FontSize="10.5"
+                                                HorizontalAlignment="Right" VerticalAlignment="Top" Click="BtnLibRefresh_Click"/>
+                                    </Grid>
+                                    <ScrollViewer MaxHeight="360" VerticalScrollBarVisibility="Auto">
+                                        <ItemsControl x:Name="GameLib">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="0,10">
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                            <StackPanel Margin="0,0,10,0">
+                                                                <TextBlock Text="{Binding Name}" FontWeight="Medium" TextTrimming="CharacterEllipsis"/>
+                                                                <TextBlock Foreground="{DynamicResource Faint}" FontSize="11" TextTrimming="CharacterEllipsis">
+                                                                    <Run Text="{Binding Store, Mode=OneWay}"/><Run Text=" · "/><Run Text="{Binding Stats, Mode=OneWay}"/>
+                                                                </TextBlock>
+                                                                <Grid Height="3" Background="{DynamicResource Track}" Margin="0,6,0,0">
+                                                                    <Border Background="{DynamicResource Accent}" RenderTransformOrigin="0,0.5">
+                                                                        <Border.RenderTransform><ScaleTransform ScaleX="{Binding Bar}"/></Border.RenderTransform>
+                                                                    </Border>
+                                                                </Grid>
+                                                            </StackPanel>
+                                                            <Button Grid.Column="1" Style="{StaticResource OutlineButton}" Content="JOGAR" Padding="12,5" FontSize="10.5"
+                                                                    Tag="{Binding}" Click="GamePlay_Click" VerticalAlignment="Center"/>
+                                                        </Grid>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </ScrollViewer>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+
                 <!-- ===== VISÃO GERAL (painel) ===== -->
                 <ScrollViewer x:Name="PageDash" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="20,6,24,20">
@@ -632,9 +943,9 @@
                                     </Grid>
                                     <Canvas x:Name="DashChart" Height="210" ClipToBounds="True" SizeChanged="DashChart_SizeChanged"/>
                                     <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
-                                        <Rectangle Width="14" Height="2" Fill="{DynamicResource Fg}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                        <Rectangle Width="14" Height="2" Fill="{DynamicResource Accent}" VerticalAlignment="Center" Margin="0,0,6,0"/>
                                         <TextBlock Text="CPU" Foreground="{DynamicResource Muted}" FontSize="11" Margin="0,0,16,0"/>
-                                        <Line X1="0" X2="14" Stroke="{DynamicResource Muted}" StrokeDashArray="3 2" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                        <Line X1="0" X2="14" Stroke="{DynamicResource Data2}" StrokeDashArray="3 2" VerticalAlignment="Center" Margin="0,0,6,0"/>
                                         <TextBlock Text="GPU" Foreground="{DynamicResource Muted}" FontSize="11"/>
                                     </StackPanel>
                                 </StackPanel>

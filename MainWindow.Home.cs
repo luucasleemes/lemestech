@@ -90,6 +90,9 @@ public partial class MainWindow
         HomeDiskLabel.Text = $"LIVRE NO {s.Drive}";
         HomeDiskSub.Text = $"de {DiskCleaner.FormatSize(s.DiskTotal)} · {s.DiskUsed:P0} usado";
         HomeDiskBar.ScaleX = s.DiskUsed;
+        HomeRamFill.Background = ThemeManager.Level(s.RamUsed, 0.75, 0.9);
+        HomeCpuFill.Background = ThemeManager.Level(s.CpuPercent / 100, 0.6, 0.85);
+        HomeDiskFill.Background = ThemeManager.Level(s.DiskUsed, 0.85, 0.92);
         HomeUpValue.Text = HomeAnalyzer.Fmt(s.Uptime);
         HomeUpSub.Text = _startupOn >= 0 ? $"{_startupOn} programas abrem com o Windows" : "contando programas da inicialização…";
 
@@ -97,6 +100,7 @@ public partial class MainWindow
         var (score, tips) = HomeAnalyzer.Evaluate(s, Math.Max(0, _startupOn), JunkBytes(), _update != null, _update?.Tag);
         HomeScore.Text = score.ToString();
         DrawScoreArc(score);
+        HomeScoreArc.Stroke = ThemeManager.B(score >= 85 ? "Accent" : score >= 65 ? "Warn" : "Danger");
         (HomeStatus.Text, HomeSummary.Text) = score switch
         {
             >= 85 => ("PC leve", "Nada pesando agora. Se quiser, rode as ações rápidas abaixo para manter assim."),
@@ -105,6 +109,7 @@ public partial class MainWindow
             _ => ("PC sobrecarregado", "Vale otimizar agora e, se possível, reiniciar o PC.")
         };
         HomeTips.ItemsSource = tips.Take(5).ToList();
+        UpdateHomeExplain();
         HomeTipsEmpty.Visibility = tips.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
 
         // O que está pesando
@@ -131,6 +136,46 @@ public partial class MainWindow
         var fig = new PathFigure { StartPoint = start, IsClosed = false };
         fig.Segments.Add(new ArcSegment(end, new Size(r, r), 0, frac > 0.5, SweepDirection.Clockwise, true));
         HomeScoreArc.Data = new PathGeometry(new[] { fig });
+    }
+
+    // ---------------- "O que o OTIMIZAR faz?" ----------------
+
+    public sealed record ExplainStep(string N, string Title, string Value, string Detail);
+
+    private void HomeExplain_Changed(object sender, RoutedEventArgs e)
+    {
+        bool open = HomeExplainToggle.IsChecked == true;
+        HomeExplain.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
+        if (open) UpdateHomeExplain();
+    }
+
+    /// <summary>Os 3 passos do OTIMIZAR com o que ele faria agora neste PC (mesmas listas da tela Otimização).</summary>
+    private void UpdateHomeExplain()
+    {
+        if (HomeExplain.Visibility != Visibility.Visible) return;
+        var (total, avail) = Optimizer.MemoryStatus();
+        double ram = total > 0 ? (total - avail) / (double)total : 0;
+
+        var close = _apps.Where(a => a.Selected).ToList();
+        string closeNames = close.Count == 0 ? "Nenhum programa marcado agora."
+            : string.Join(", ", close.Take(4).Select(a => a.Title)) + (close.Count > 4 ? $" e mais {close.Count - 4}" : "") + ".";
+        long closeMem = close.Sum(a => a.MemoryBytes);
+
+        var clean = _clean.Where(c => c.Selected).ToList();
+        long junk = clean.Where(c => c.SizeBytes > 0).Sum(c => c.SizeBytes);
+        bool analyzing = _clean.Any(c => c.SizeBytes < 0);
+        string cleanNames = clean.Count == 0 ? "Nenhuma categoria marcada."
+            : string.Join(", ", clean.Where(c => c.SizeBytes != 0).Take(4).Select(c => c.Title)) + (clean.Count > 4 ? " e outras" : "") + ".";
+
+        HomeExplainSteps.ItemsSource = new List<ExplainStep>
+        {
+            new("1", "Limpa a memória", total > 0 ? $"RAM em {ram:P0}" : "",
+                "Esvazia a memória em espera (cache que o Windows guarda) e enxuga a RAM dos programas abertos. Não fecha nada e não perde nada."),
+            new("2", "Fecha programas que rodam por trás", close.Count == 0 ? "nenhum" : $"{close.Count} · {closeMem / 1048576.0:N0} MB",
+                closeNames + " Programas com janela recebem o pedido de fechar (como clicar no X), sem forçar."),
+            new("3", "Apaga arquivos descartáveis", analyzing ? "calculando…" : DiskCleaner.FormatSize(junk),
+                cleanNames + " São temporários e caches que se recriam sozinhos."),
+        };
     }
 
     private void HomeSort_Checked(object sender, RoutedEventArgs e)
@@ -189,6 +234,8 @@ public partial class MainWindow
                 BtnOptimize_Click(BtnOptimize, new RoutedEventArgs());
                 return;
             case "startup": NavStartup.IsChecked = true; return;
+            case "tweaks": NavOptimize.IsChecked = true; return;
+            case "gamemode": await GameModeAsync(); return;
             case "cpu": HomeSortCpu.IsChecked = true; return;
             case "update": await ApplyUpdateAsync(ask: true); return;
             case "restore": await HomeRun("Criando ponto de restauração (até 1 minuto)…", () => DriverManager.TryRestorePointAsync("LemesTech - ponto manual").GetAwaiter().GetResult()); return;

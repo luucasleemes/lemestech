@@ -8,6 +8,9 @@ public partial class App : Application
 {
     // Uma única instância: abrir o LemesTech de novo só traz a janela que já está aberta para a frente.
     private static Mutex? _single;
+    // Build de desenvolvimento (pasta bin) usa outra trava: dá para testar com o LemesTech instalado aberto.
+    private static string MutexName => (Environment.ProcessPath ?? "").Contains(@"\bin\", StringComparison.OrdinalIgnoreCase)
+        ? @"Local\LemesTech.SingleInstance.Dev" : @"Local\LemesTech.SingleInstance";
 
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern IntPtr FindWindow(string? cls, string title);
     [DllImport("user32.dll")] private static extern bool ShowWindow(IntPtr h, int cmd);
@@ -21,7 +24,7 @@ public partial class App : Application
         var wait = System.Diagnostics.Stopwatch.StartNew();
         do
         {
-            try { _single = new Mutex(true, @"Local\LemesTech.SingleInstance", out first); }
+            try { _single = new Mutex(true, MutexName, out first); }
             catch (UnauthorizedAccessException) { first = false; } // criado por outra instância com outro nível de permissão
             if (first || !Updater.JustUpdated) break;
             _single?.Dispose();

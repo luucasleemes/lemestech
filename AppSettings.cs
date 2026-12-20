@@ -72,6 +72,9 @@ public sealed class AppSettings
     // Aparência
     public bool LightTheme { get; set; }
 
+    // Jogos: sessões gravadas sozinhas (mais recente primeiro)
+    public List<GameSession> GameSessions { get; set; } = new();
+
     // Início: automações
     /// <summary>Limpa a memória sozinho quando o uso passa de <see cref="AutoRamThreshold"/>% (no máximo a cada 10 min).</summary>
     public bool AutoRamClean { get; set; } = true;

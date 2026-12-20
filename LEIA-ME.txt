@@ -31,6 +31,12 @@ INICIAR COM O WINDOWS (versão 1.1)
 - Se mudar o .exe de pasta, abra-o uma vez no novo lugar para atualizar a tarefa.
 - Para desligar: Agendador de Tarefas > tarefa "LemesTech" > Desabilitar.
 
+JOGOS E FPS (versão 1.3)
+- Abra um jogo com o LemesTech aberto (ou minimizado): em ~8 s ele começa a medir FPS, 1% low, frametime e temperaturas.
+- Ao fechar o jogo, a sessão fica gravada em JOGOS E FPS > SESSÕES GRAVADAS (com gráfico da partida inteira).
+- Precisa do LemesTech como administrador. Funciona com jogos DirectX 9 a 12 (a maioria); Vulkan/OpenGL nem sempre.
+- MODO JOGO fecha o que roda por trás e limpa a memória antes de jogar.
+
 ATUALIZAÇÃO AUTOMÁTICA (versão 1.2)
 - O LemesTech procura versão nova ao abrir e a cada 6 horas (precisa de internet).
 - Ao ligar o PC, instala a versão nova sozinho. Com o programa aberto, mostra um aviso no INÍCIO com ATUALIZAR AGORA.
