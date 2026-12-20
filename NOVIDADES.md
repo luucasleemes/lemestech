@@ -1,35 +1,26 @@
 ## LemesTech 1.3
 
-**Visual novo** (design system "Painéis", tema Noturno no escuro e Operação no claro): grafite com destaque lima, fontes Outfit e
-JetBrains Mono embutidas, botões em pílula, barras com cor de status (verde, âmbar, vermelho) e recomendações com o problema e o botão
-que resolve.
+Essa versão mudou a cara do LemesTech e trouxe o que faltava para quem joga.
 
-**Jogos e FPS** (nova tela): mede o FPS do jogo na tela sem instalar nada nem injetar no jogo (DirectX 9 a 12):
-- ao vivo: FPS, 1% low, 0,1% low, frametime, engasgos, temperatura e carga de CPU e GPU, gráfico de frametime e
-  **o que está segurando o FPS** (placa de vídeo, processador, limite de FPS ou temperatura) com o que fazer;
-- **sessões gravadas sozinhas** (mesmo com o LemesTech minimizado): FPS médio, 1% low, fluidez, engasgos, temperatura máxima
-  e gráfico de FPS e temperaturas da partida inteira;
-- **jogos instalados** (Steam, Epic, GOG, Ubisoft) com a média de FPS de cada um e botão JOGAR;
-- **MODO JOGO**: fecha o que roda por trás e limpa a memória antes de jogar.
+**Visual novo.** Passei o app inteiro para um visual escuro, grafite com um verde-limão de destaque, e um modo claro que segue a mesma linha. As fontes agora vêm dentro do programa, os botões ficaram mais redondos e as barras mudam de cor sozinhas: verde quando está tudo bem, amarelo quando começa a pesar e vermelho quando precisa de atenção. As dicas também mudaram: em vez de só mostrar um número ruim, cada uma diz o que está acontecendo e já traz o botão que resolve.
 
-**"O que o OTIMIZAR faz?"** na tela Início: abre uma faixa com os 3 passos e o que eles fariam agora neste PC
-(quanto de RAM, quais programas seriam fechados e quantos GB de descartáveis seriam apagados).
+**Jogos e FPS.** Essa é a tela nova. É só abrir um jogo com o LemesTech aberto, ou minimizado mesmo, que em uns 8 segundos ele começa a medir sozinho. Não precisa instalar nada nem mexer no jogo. Ele mostra o FPS na hora, o 1% low (o FPS dos piores momentos, que é o que você sente como travada), o tempo de cada frame, os engasgos e a temperatura do processador e da placa de vídeo. Ele também avisa o que está segurando o FPS: se é a placa de vídeo, o processador, um limite de FPS ou o calor, e sugere o que fazer.
 
-**Visão geral** com as cores novas nos gráficos.
+Quando você fecha o jogo, a partida fica salva com a média de FPS, o quanto o jogo ficou liso, a temperatura máxima e um gráfico da sessão inteira. Dá para clicar numa partida antiga e ver de novo. A tela ainda lista os jogos instalados (Steam, Epic, GOG e Ubisoft) com a média de cada um, tem o botão de jogar e o **Modo Jogo**, que fecha o que roda por trás e limpa a memória antes de começar.
+
+**Agora dá para saber o que o OTIMIZAR faz.** Embaixo do botão tem o link "O que o OTIMIZAR faz?". Ele abre uma explicação com os três passos e o que cada um faria no seu PC naquele momento: quanto de memória está em uso, quais programas seriam fechados e quantos GB de arquivos inúteis seriam apagados. Nada acontece sem você confirmar.
+
+A Visão geral também ganhou as cores novas nos gráficos.
 
 ## LemesTech 1.2
 
-**Nova tela INÍCIO** (abre nela): nota do PC de 0 a 100, memória, processador, espaço livre e há quanto tempo o PC está ligado,
-a lista **O que está pesando agora** (por memória ou processador, com botão FECHAR) e **O que fazer**: recomendações com botão de ação
-(limpar memória, limpar disco, reiniciar, revisar inicialização).
+Essa foi a versão que deu uma tela de verdade para o LemesTech.
 
-**Ações rápidas**: limpar memória, limpar disco, inicialização, atualizar todos os programas (winget), limpar DNS, destravar a barra de
-tarefas, reparar o Windows (DISM + SFC) e criar ponto de restauração. Tudo roda escondido, sem janela de console.
+**Tela inicial nova.** O programa agora abre no Início, que mostra de cara como o PC está. Tem uma nota de 0 a 100, quanto de memória, processador e disco está em uso e há quanto tempo o PC está ligado sem reiniciar. Logo abaixo aparece a lista do que está pesando naquele momento, com um botão para fechar cada programa, e as recomendações do que fazer, cada uma com o seu botão.
 
-**Automático**: limpa a memória sozinho quando passa de 85% (no máximo a cada 10 minutos).
+**Mais coisas para fazer com um clique.** Limpar a memória, limpar o disco, atualizar todos os programas de uma vez, limpar o DNS quando a internet engasga, destravar a barra de tarefas sem reiniciar, reparar arquivos do Windows e criar um ponto de restauração. Tudo roda escondido, sem abrir aquelas janelas pretas.
 
-**Atualização automática**: o LemesTech procura versão nova ao abrir e a cada 6 horas. Ao ligar o PC, instala sozinho; com o programa
-aberto, mostra um aviso com o botão ATUALIZAR AGORA. O download é conferido (SHA-256) antes de trocar o .exe.
+**Ele se cuida sozinho.** Se a memória passar de 85%, ele limpa por conta própria (no máximo uma vez a cada 10 minutos). E o mais importante: o LemesTech passou a se atualizar sozinho. Quando sai versão nova, ele baixa, confere se o arquivo veio certinho e se troca, tudo ao ligar o PC. Se o programa estiver aberto, ele só avisa e você escolhe a hora.
 
 ## LemesTech 1.1
 
