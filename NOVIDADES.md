@@ -1,3 +1,12 @@
+## LemesTech 1.3.2
+
+**O layout agora é o do vídeo de referência.** Na versão anterior eu tinha feito um menu de vidro largo, e não era isso. Agora ficou como no vídeo:
+
+- **Barra de vidro no topo, só com ícones.** A tela aberta vira uma pílula colorida que se abre mostrando o nome, com um pulinho. Passando o mouse em qualquer ícone, aparece o nome dele.
+- **Trilho fino à esquerda.** Lá ficam o logo, três atalhos (otimizar agora, limpar memória e modo jogo) e a bolinha do seu PC, que fica verde, amarela ou vermelha conforme a nota. Embaixo aparecem a temperatura da CPU e da placa de vídeo, e os botões Tema, Ajustes e Atualizar.
+- **Bolinhas de cor.** No meio do trilho dá para trocar a cor do app (lima, laranja, azul, rosa, roxo ou verde). Tudo muda na hora e fica salvo.
+- **Fundo em degradê.** Por trás de tudo passam luzes coloridas que se mexem devagar, na cor do app, em verde e em azul. Os cartões ficaram translúcidos, então o degradê aparece através deles, como vidro.
+
 ## LemesTech 1.3.1
 
 **Menu novo, de vidro.** O menu da esquerda ganhou cara de iPhone: ficou translúcido, com um brilho na borda e umas luzes coloridas bem suaves passando por trás, que se mexem devagar. Cada item agora tem o seu ícone num quadradinho, e o que está aberto fica com o ícone em verde-limão.

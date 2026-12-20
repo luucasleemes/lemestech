@@ -27,7 +27,7 @@ public partial class MainWindow
 
     private void InitHome()
     {
-        SideVersion.Text = $"LemesTech {Updater.CurrentText}";
+        SideVersion.Text = Updater.CurrentText;
         HomeVersion.Text = $"Versão instalada: {Updater.CurrentText}";
         ChkAutoRam.IsChecked = _settings.AutoRamClean;
         ChkAutoUpdate.IsChecked = _settings.AutoUpdate;
@@ -100,6 +100,7 @@ public partial class MainWindow
         var (score, tips) = HomeAnalyzer.Evaluate(s, Math.Max(0, _startupOn), JunkBytes(), _update != null, _update?.Tag);
         HomeScore.Text = score.ToString();
         DrawScoreArc(score);
+        SetRailStatus(score);
         HomeScoreArc.Stroke = ThemeManager.B(score >= 85 ? "Accent" : score >= 65 ? "Warn" : "Danger");
         (HomeStatus.Text, HomeSummary.Text) = score switch
         {

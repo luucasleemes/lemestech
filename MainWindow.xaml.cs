@@ -200,6 +200,7 @@ public partial class MainWindow : Window
             SensorMonitor.CpuSensorProblem.ReadFailed => "O driver não respondeu.",
             _ => ""
         };
+        CpuSensorWarn.ToolTip = "Sem temperatura e consumo da CPU: " + CpuSensorWarnText.Text + " Clique para corrigir.";
     }
 
     private void BtnFixCpuSensors_Click(object sender, RoutedEventArgs e)
@@ -259,7 +260,6 @@ public partial class MainWindow : Window
             name = $"{group.Content} · {name}";
         }
         TitlePage.Text = name;
-        Dispatcher.BeginInvoke(() => MovePill(animate: true), System.Windows.Threading.DispatcherPriority.Loaded);
 
         // Algumas páginas carregam dados só quando abertas.
         switch (page)

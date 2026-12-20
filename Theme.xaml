@@ -224,39 +224,44 @@
     </Style>
 
     <!-- ===== Navegação lateral ===== -->
+    <!-- Item da barra de vidro do topo: só o ícone; o selecionado vira uma pílula na cor do app e abre com o nome (animado) -->
     <Style x:Key="NavItem" TargetType="RadioButton">
         <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
-        <Setter Property="FontSize" Value="13.5"/>
+        <Setter Property="FontSize" Value="13"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="GroupName" Value="Nav"/>
-        <Setter Property="Margin" Value="10,1"/>
+        <Setter Property="Margin" Value="1,0"/>
+        <Setter Property="ToolTip" Value="{Binding Content, RelativeSource={RelativeSource Self}}"/>
         <Setter Property="Template">
             <Setter.Value>
-                <!-- Item de vidro: ícone num quadrado arredondado + nome. A pílula do selecionado é uma peça só que desliza
-                     entre os itens (NavPill, no MainWindow); aqui ficam o brilho de hover e a animação do ícone. -->
                 <ControlTemplate TargetType="RadioButton">
-                    <Grid x:Name="root" Height="42" Background="Transparent">
-                        <Grid.RenderTransform><TranslateTransform x:Name="shift"/></Grid.RenderTransform>
-                        <Border x:Name="hover" CornerRadius="14" Background="{DynamicResource GlassIcon}" Opacity="0"/>
-                        <StackPanel Orientation="Horizontal" Margin="7,0,10,0">
-                            <Border x:Name="ico" Width="28" Height="28" CornerRadius="9" Background="{DynamicResource GlassIcon}"
-                                    BorderBrush="{DynamicResource GlassLine}" BorderThickness="1" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
-                                <Border.RenderTransform><ScaleTransform x:Name="pop" ScaleX="1" ScaleY="1"/></Border.RenderTransform>
-                                <TextBlock x:Name="glyph" Text="{Binding (local:Nav.Icon), RelativeSource={RelativeSource TemplatedParent}}"
-                                           FontFamily="{StaticResource Icons}" FontSize="13" Foreground="{DynamicResource Muted}"
-                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                            </Border>
-                            <ContentPresenter Margin="12,0,0,0" VerticalAlignment="Center"/>
+                    <Border x:Name="bg" Height="38" MinWidth="38" CornerRadius="19" Background="Transparent" Padding="11,0" RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform><ScaleTransform x:Name="pop" ScaleX="1" ScaleY="1"/></Border.RenderTransform>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <TextBlock x:Name="glyph" Text="{Binding (local:Nav.Icon), RelativeSource={RelativeSource TemplatedParent}}"
+                                       FontFamily="{StaticResource Icons}" FontSize="15" Foreground="{DynamicResource Muted}" VerticalAlignment="Center"/>
+                            <ContentPresenter x:Name="label" MaxWidth="0" Opacity="0" Margin="8,0,2,0" VerticalAlignment="Center"
+                                              TextElement.FontWeight="SemiBold"/>
                         </StackPanel>
-                    </Grid>
+                    </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="bg" Property="Background" Value="{DynamicResource GlassIcon}"/>
+                            <Setter TargetName="glyph" Property="Foreground" Value="{DynamicResource Fg}"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
                             <Trigger.EnterActions>
                                 <BeginStoryboard>
                                     <Storyboard>
-                                        <DoubleAnimation Storyboard.TargetName="hover" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.18"/>
-                                        <DoubleAnimation Storyboard.TargetName="shift" Storyboard.TargetProperty="X" To="3" Duration="0:0:0.22">
+                                        <DoubleAnimation Storyboard.TargetName="label" Storyboard.TargetProperty="MaxWidth" To="170" Duration="0:0:0.38">
                                             <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="label" Storyboard.TargetProperty="Opacity" To="1" BeginTime="0:0:0.08" Duration="0:0:0.25"/>
+                                        <DoubleAnimation Storyboard.TargetName="pop" Storyboard.TargetProperty="ScaleX" From="0.86" To="1" Duration="0:0:0.45">
+                                            <DoubleAnimation.EasingFunction><ElasticEase Oscillations="1" Springiness="6" EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="pop" Storyboard.TargetProperty="ScaleY" From="0.86" To="1" Duration="0:0:0.45">
+                                            <DoubleAnimation.EasingFunction><ElasticEase Oscillations="1" Springiness="6" EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
                                         </DoubleAnimation>
                                     </Storyboard>
                                 </BeginStoryboard>
@@ -264,37 +269,105 @@
                             <Trigger.ExitActions>
                                 <BeginStoryboard>
                                     <Storyboard>
-                                        <DoubleAnimation Storyboard.TargetName="hover" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.25"/>
-                                        <DoubleAnimation Storyboard.TargetName="shift" Storyboard.TargetProperty="X" To="0" Duration="0:0:0.3">
+                                        <DoubleAnimation Storyboard.TargetName="label" Storyboard.TargetProperty="MaxWidth" To="0" Duration="0:0:0.28">
                                             <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
                                         </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="label" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.15"/>
                                     </Storyboard>
                                 </BeginStoryboard>
                             </Trigger.ExitActions>
-                            <Setter Property="Foreground" Value="{DynamicResource Fg}"/>
-                            <Setter TargetName="glyph" Property="Foreground" Value="{DynamicResource Fg}"/>
-                        </Trigger>
-                        <Trigger Property="IsChecked" Value="True">
-                            <Trigger.EnterActions>
-                                <BeginStoryboard>
-                                    <Storyboard>
-                                        <DoubleAnimation Storyboard.TargetName="pop" Storyboard.TargetProperty="ScaleX" From="0.7" To="1" Duration="0:0:0.45">
-                                            <DoubleAnimation.EasingFunction><ElasticEase Oscillations="1" Springiness="5" EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
-                                        </DoubleAnimation>
-                                        <DoubleAnimation Storyboard.TargetName="pop" Storyboard.TargetProperty="ScaleY" From="0.7" To="1" Duration="0:0:0.45">
-                                            <DoubleAnimation.EasingFunction><ElasticEase Oscillations="1" Springiness="5" EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
-                                        </DoubleAnimation>
-                                    </Storyboard>
-                                </BeginStoryboard>
-                            </Trigger.EnterActions>
-                            <Setter Property="Foreground" Value="{DynamicResource Fg}"/>
-                            <Setter Property="FontWeight" Value="Medium"/>
-                            <Setter TargetName="ico" Property="Background" Value="{DynamicResource Accent}"/>
-                            <Setter TargetName="ico" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+                            <Setter TargetName="bg" Property="Background" Value="{DynamicResource Accent}"/>
                             <Setter TargetName="glyph" Property="Foreground" Value="{DynamicResource AccentInk}"/>
-                            <Setter TargetName="ico" Property="Effect">
-                                <Setter.Value><DropShadowEffect Color="#D0F466" BlurRadius="14" ShadowDepth="0" Opacity="0.55"/></Setter.Value>
-                            </Setter>
+                            <Setter Property="Foreground" Value="{DynamicResource AccentInk}"/>
+                            <Setter Property="ToolTip" Value="{x:Null}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Botão redondo do trilho da esquerda (só ícone) -->
+    <Style x:Key="RailButton" TargetType="Button">
+        <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+        <Setter Property="FontFamily" Value="{StaticResource Icons}"/>
+        <Setter Property="FontSize" Value="15"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Margin" Value="0,3"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="b" Width="40" Height="40" CornerRadius="14" Background="Transparent" RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform><ScaleTransform x:Name="s" ScaleX="1" ScaleY="1"/></Border.RenderTransform>
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="b" Property="Background" Value="{DynamicResource GlassIcon}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource Fg}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard><Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="s" Storyboard.TargetProperty="ScaleX" To="0.88" Duration="0:0:0.08"/>
+                                    <DoubleAnimation Storyboard.TargetName="s" Storyboard.TargetProperty="ScaleY" To="0.88" Duration="0:0:0.08"/>
+                                </Storyboard></BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard><Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="s" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.3">
+                                        <DoubleAnimation.EasingFunction><BackEase Amplitude="0.6" EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                                    </DoubleAnimation>
+                                    <DoubleAnimation Storyboard.TargetName="s" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.3">
+                                        <DoubleAnimation.EasingFunction><BackEase Amplitude="0.6" EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                                    </DoubleAnimation>
+                                </Storyboard></BeginStoryboard>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Botão do trilho com ícone e nome embaixo, na cor do app (Tema, Ajustes, Atualizar). O nome vai no Tag. -->
+    <Style x:Key="RailLabelButton" TargetType="Button">
+        <Setter Property="Foreground" Value="{DynamicResource AccentText}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Margin" Value="0,2"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="b" Width="58" Padding="0,6" CornerRadius="14" Background="Transparent" RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform><ScaleTransform x:Name="s" ScaleX="1" ScaleY="1"/></Border.RenderTransform>
+                        <StackPanel>
+                            <TextBlock Text="{TemplateBinding Content}" FontFamily="{StaticResource Icons}" FontSize="15" HorizontalAlignment="Center"
+                                       Foreground="{TemplateBinding Foreground}"/>
+                            <TextBlock Text="{TemplateBinding Tag}" FontSize="10" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,3,0,0"
+                                       Foreground="{TemplateBinding Foreground}"/>
+                        </StackPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="b" Property="Background" Value="{DynamicResource GlassIcon}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard><Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="s" Storyboard.TargetProperty="ScaleX" To="0.9" Duration="0:0:0.08"/>
+                                    <DoubleAnimation Storyboard.TargetName="s" Storyboard.TargetProperty="ScaleY" To="0.9" Duration="0:0:0.08"/>
+                                </Storyboard></BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard><Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="s" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.3">
+                                        <DoubleAnimation.EasingFunction><BackEase Amplitude="0.6" EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                                    </DoubleAnimation>
+                                    <DoubleAnimation Storyboard.TargetName="s" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.3">
+                                        <DoubleAnimation.EasingFunction><BackEase Amplitude="0.6" EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                                    </DoubleAnimation>
+                                </Storyboard></BeginStoryboard>
+                            </Trigger.ExitActions>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

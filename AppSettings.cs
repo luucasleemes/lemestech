@@ -71,6 +71,8 @@ public sealed class AppSettings
 
     // Aparência
     public bool LightTheme { get; set; }
+    /// <summary>Cor do app escolhida nas bolinhas do trilho (hex).</summary>
+    public string AccentColor { get; set; } = "#D0F466";
 
     // Jogos: sessões gravadas sozinhas (mais recente primeiro)
     public List<GameSession> GameSessions { get; set; } = new();

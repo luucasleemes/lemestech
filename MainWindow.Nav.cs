@@ -1,77 +1,100 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using System.Windows.Shapes;
 
 namespace ResetExplode;
 
 /// <summary>
-/// Movimento do menu lateral de vidro: pílula que desliza até o item selecionado, categorias que abrem com os itens
-/// entrando em cascata, troca de página com fade + subida e as luzes de fundo que flutuam devagar.
+/// Navegação no estilo da referência: trilho estreito de vidro à esquerda (logo, atalhos, o PC, bolinhas que trocam a cor
+/// do app e botões rotulados) e barra de vidro no topo, só com ícones, em que o selecionado abre com o nome.
+/// Também: troca de página com fade + subida e o degradê de fundo que se move devagar.
 /// </summary>
 public partial class MainWindow
 {
     private static readonly IEasingFunction EaseOut = new CubicEase { EasingMode = EasingMode.EaseOut };
-    private static readonly IEasingFunction Spring = new BackEase { Amplitude = 0.25, EasingMode = EasingMode.EaseOut };
 
     private void InitNavFx()
     {
-        foreach (var items in new[] { GrpToolsItems, GrpExplodeItems, GrpPerfItems })
-            items.IsVisibleChanged += (s, e) => { if ((bool)e.NewValue) Cascade((Panel)s); };
-        NavStack.SizeChanged += (_, _) => MovePill(animate: true);
-        NavHost.Loaded += (_, _) => MovePill(animate: false);
+        ThemeManager.AccentHex = _settings.AccentColor;
+        ThemeManager.Apply(_settings.LightTheme);
+        string m = Environment.MachineName;
+        RailAvatar.Text = m.Length >= 2 ? m[..2].ToUpperInvariant() : m.ToUpperInvariant();
+        RailPc.ToolTip = $"{m} · {Environment.UserName}";
+        BuildAccentDots();
         StartOrbs();
     }
 
-    /// <summary>Leva a pílula de vidro até o item marcado (some se o item está dentro de uma categoria fechada).</summary>
-    private void MovePill(bool animate)
+    // ---------------- bolinhas de cor ----------------
+
+    private void BuildAccentDots()
     {
-        var rb = NavStack.FindDescendants<RadioButton>().FirstOrDefault(r => r.IsChecked == true);
-        if (rb == null || !rb.IsVisible || rb.ActualHeight == 0)
+        AccentDots.Children.Clear();
+        foreach (var (hex, name) in ThemeManager.Accents)
         {
-            NavPill.BeginAnimation(OpacityProperty, new DoubleAnimation(0, TimeSpan.FromMilliseconds(180)));
-            return;
+            var color = (Color)ColorConverter.ConvertFromString(hex);
+            bool on = hex.Equals(ThemeManager.AccentHex, StringComparison.OrdinalIgnoreCase);
+            var dot = new Grid { Width = 26, Height = 26, Margin = new Thickness(0, 3, 0, 3), Cursor = Cursors.Hand, ToolTip = $"Cor do app: {name}", Background = Brushes.Transparent };
+            var ring = new Ellipse { Width = 24, Height = 24, StrokeThickness = 2, Stroke = new SolidColorBrush(color), Opacity = on ? 1 : 0 };
+            var core = new Ellipse { Width = 14, Height = 14, Fill = new SolidColorBrush(color), RenderTransformOrigin = new Point(0.5, 0.5), RenderTransform = new ScaleTransform(1, 1) };
+            if (on) core.Effect = new System.Windows.Media.Effects.DropShadowEffect { Color = color, BlurRadius = 12, ShadowDepth = 0, Opacity = 0.8 };
+            dot.Children.Add(ring);
+            dot.Children.Add(core);
+            dot.MouseEnter += (_, _) => Grow(core, 1.25);
+            dot.MouseLeave += (_, _) => Grow(core, 1);
+            dot.MouseLeftButtonUp += (_, _) => SetAccent(hex);
+            AccentDots.Children.Add(dot);
         }
-        var p = rb.TranslatePoint(new Point(0, 0), NavHost);
-        NavPill.Margin = new Thickness(p.X, 0, 0, 0);
-        NavPill.Width = rb.ActualWidth;
-        NavPill.Height = rb.ActualHeight;
-        if (!animate || NavPill.Opacity < 0.05)
-        {
-            NavPillMove.BeginAnimation(TranslateTransform.YProperty, null);
-            NavPillMove.Y = p.Y;
-        }
-        else
-            NavPillMove.BeginAnimation(TranslateTransform.YProperty,
-                new DoubleAnimation(p.Y, TimeSpan.FromMilliseconds(420)) { EasingFunction = Spring });
-        NavPill.BeginAnimation(OpacityProperty, new DoubleAnimation(1, TimeSpan.FromMilliseconds(220)));
     }
 
-    /// <summary>Itens da categoria entram um depois do outro (fade + desliza da esquerda).</summary>
-    private static void Cascade(Panel items)
+    private static void Grow(FrameworkElement e, double to)
     {
-        int i = 0;
-        foreach (UIElement child in items.Children)
-        {
-            var t = new TranslateTransform(-10, 0);
-            child.RenderTransform = t;
-            child.Opacity = 0;
-            var delay = TimeSpan.FromMilliseconds(40 * i++);
-            child.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(260)) { BeginTime = delay });
-            t.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(-10, 0, TimeSpan.FromMilliseconds(320)) { BeginTime = delay, EasingFunction = EaseOut });
-        }
+        var s = (ScaleTransform)e.RenderTransform;
+        var a = new DoubleAnimation(to, TimeSpan.FromMilliseconds(220)) { EasingFunction = new BackEase { Amplitude = 0.5, EasingMode = EasingMode.EaseOut } };
+        s.BeginAnimation(ScaleTransform.ScaleXProperty, a);
+        s.BeginAnimation(ScaleTransform.ScaleYProperty, a);
     }
+
+    private void SetAccent(string hex)
+    {
+        _settings.AccentColor = hex;
+        _settings.Save();
+        ThemeManager.AccentHex = hex;
+        ThemeManager.Apply(ThemeManager.IsLight);
+        BuildAccentDots();
+        HomeTick(force: true);
+        if (PageGames.IsVisible) UpdateGamesLive();
+        if (PageDash.IsVisible) UpdateDashboard();
+    }
+
+    // ---------------- botões do trilho ----------------
+
+    private void RailPc_Click(object sender, MouseButtonEventArgs e) => NavSystem.IsChecked = true;
+    private void RailTweaks_Click(object sender, RoutedEventArgs e) => NavOptimize.IsChecked = true;
+
+    private void RailUpdate_Click(object sender, RoutedEventArgs e)
+    {
+        NavHome.IsChecked = true;
+        _ = CheckUpdateAsync(silent: false);
+    }
+
+    /// <summary>Ponto do PC no trilho na cor da nota (verde, âmbar, vermelho).</summary>
+    private void SetRailStatus(int score) => RailStatus.Fill = ThemeManager.B(score >= 85 ? "Ok" : score >= 65 ? "Warn" : "Danger");
+
+    // ---------------- transições ----------------
 
     /// <summary>Página nova entra com fade e uma leve subida.</summary>
     private static void AnimatePageIn(FrameworkElement page)
     {
-        var t = new TranslateTransform(0, 14);
+        var t = new TranslateTransform(0, 16);
         page.RenderTransform = t;
-        page.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(260)));
-        t.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(14, 0, TimeSpan.FromMilliseconds(340)) { EasingFunction = EaseOut });
+        page.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(280)));
+        t.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(16, 0, TimeSpan.FromMilliseconds(360)) { EasingFunction = EaseOut });
     }
 
-    /// <summary>Luzes de fundo flutuando devagar (ida e volta), atrás do vidro do menu.</summary>
+    /// <summary>Degradê de fundo flutuando devagar (ida e volta), atrás do vidro.</summary>
     private void StartOrbs()
     {
         void Float(FrameworkElement orb, double dx, double dy, double seconds)
@@ -82,24 +105,10 @@ public partial class MainWindow
             t.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(0, dx, d) { AutoReverse = true, RepeatBehavior = RepeatBehavior.Forever, EasingFunction = ease });
             t.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(0, dy, d) { AutoReverse = true, RepeatBehavior = RepeatBehavior.Forever, EasingFunction = ease });
         }
-        Float(Orb1, 90, 140, 14);
-        Float(Orb2, 120, -160, 18);
-        Float(Orb3, -140, 120, 22);
-        // Some com a janela minimizada (não gasta GPU à toa).
+        Float(Orb1, 160, 120, 16);
+        Float(Orb2, 140, -120, 20);
+        Float(Orb3, -180, -100, 24);
+        // Parado com a janela minimizada (não gasta placa de vídeo à toa).
         StateChanged += (_, _) => Orbs.Visibility = WindowState == WindowState.Minimized ? Visibility.Hidden : Visibility.Visible;
-    }
-}
-
-internal static class VisualTreeExt
-{
-    public static IEnumerable<T> FindDescendants<T>(this DependencyObject root) where T : DependencyObject
-    {
-        int n = VisualTreeHelper.GetChildrenCount(root);
-        for (int i = 0; i < n; i++)
-        {
-            var c = VisualTreeHelper.GetChild(root, i);
-            if (c is T t) yield return t;
-            foreach (var d in FindDescendants<T>(c)) yield return d;
-        }
     }
 }

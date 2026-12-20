@@ -17,7 +17,7 @@ public static class ThemeManager
     {
         ("Bg", "#0B0D0F", "#E9EAED"),          // mesa atrás do app
         ("Panel", "#121518", "#F4F5F7"),       // menu lateral
-        ("Card", "#1A1E22", "#FFFFFF"),        // surface
+        ("Card", "#B8161A1E", "#C7FFFFFF"),    // cartões translúcidos: o degradê do fundo aparece através (vidro)
         ("Hover", "#23282D", "#F0F1F3"),       // surface-2
         ("Line", "#2E343A", "#DFE1E4"),
         ("LineStrong", "#454C53", "#B9BEC3"),
@@ -25,10 +25,6 @@ public static class ThemeManager
         ("Muted", "#A3AAB2", "#575C61"),       // mute
         ("Faint", "#78808A", "#6E747A"),
         ("Ink", "#0B0D0F", "#FFFFFF"),         // texto sobre Fg
-        ("Accent", "#D0F466", "#D0F466"),
-        ("AccentInk", "#181A1C", "#181A1C"),   // texto sobre o lima
-        ("AccentSoft", "#2C3517", "#EEF9CF"),
-        ("AccentText", "#D0F466", "#4F6B0E"),  // lima legível como texto (no claro, oliva)
         ("Data2", "#5D9DFF", "#3D7BE0"),
         ("Data3", "#FF7CB5", "#D6478A"),
         ("Data4", "#F3B65C", "#C98419"),
@@ -40,7 +36,7 @@ public static class ThemeManager
         ("Danger", "#FF7A7A", "#D93A3F"),
         ("DangerSoft", "#3A1A1C", "#FBE0E1"),
         // Vidro do menu lateral (estilo iPhone): fundo translúcido, borda clara e pílula do item ativo
-        ("GlassBg", "#B3171B1F", "#B8FFFFFF"),
+        ("GlassBg", "#A6111417", "#A6FFFFFF"),
         ("GlassLine", "#22FFFFFF", "#CCFFFFFF"),
         ("GlassIcon", "#14FFFFFF", "#99FFFFFF"),
         ("PillBg", "#1CFFFFFF", "#F2FFFFFF"),
@@ -74,11 +70,43 @@ public static class ThemeManager
         sheen.Freeze();
         res["GlassSheen"] = sheen;
 
-        // Luzes de fundo (lima, azul e rosa do DS), bem suaves, que aparecem através do vidro
-        res["Orb1"] = Orb("#D0F466", light ? 0x55 : 0x38);
-        res["Orb2"] = Orb("#5D9DFF", light ? 0x45 : 0x30);
-        res["Orb3"] = Orb("#FF7CB5", light ? 0x30 : 0x22);
+        // Cor do app (escolhida nas bolinhas do trilho): destaque, texto sobre ele, fundo suave e versão legível como texto
+        var a = (Color)ColorConverter.ConvertFromString(AccentHex);
+        var bg = (Color)ColorConverter.ConvertFromString(light ? "#FFFFFF" : "#121518");
+        double lum = (0.299 * a.R + 0.587 * a.G + 0.114 * a.B) / 255;
+        Put(res, "Accent", a);
+        Put(res, "AccentInk", lum > 0.55 ? Color.FromRgb(0x18, 0x1A, 0x1C) : Colors.White);
+        Put(res, "AccentSoft", Mix(bg, a, light ? 0.22 : 0.2));
+        Put(res, "AccentText", light && lum > 0.45 ? Mix(a, Colors.Black, 0.5) : a);
+        AccentColor = a;
+
+        // Fundo em degradê forte (como a referência): cor do app no canto de cima, verde no meio, azul embaixo à direita.
+        // Os cartões e o vidro são translúcidos, então essas luzes aparecem através deles.
+        res["Orb1"] = Orb(AccentHex, light ? 0x80 : 0x90);
+        res["Orb2"] = Orb("#22B573", light ? 0x70 : 0xB0);
+        res["Orb3"] = Orb("#2F5BFF", light ? 0x78 : 0xC8);
     }
+
+    /// <summary>Cor do app em hex (as bolinhas do trilho trocam). Padrão: lima do DS.</summary>
+    public static string AccentHex { get; set; } = "#D0F466";
+    public static Color AccentColor { get; private set; } = Color.FromRgb(0xD0, 0xF4, 0x66);
+
+    /// <summary>Cores oferecidas nas bolinhas do trilho.</summary>
+    public static readonly (string Hex, string Name)[] Accents =
+    {
+        ("#D0F466", "Lima"), ("#FF8A3D", "Laranja"), ("#5D9DFF", "Azul"),
+        ("#FF7CB5", "Rosa"), ("#A98BFF", "Roxo"), ("#4CC38A", "Verde"),
+    };
+
+    private static void Put(ResourceDictionary res, string key, Color c)
+    {
+        var b = new SolidColorBrush(c);
+        b.Freeze();
+        res[key] = b;
+    }
+
+    private static Color Mix(Color x, Color y, double t)
+        => Color.FromRgb((byte)(x.R + (y.R - x.R) * t), (byte)(x.G + (y.G - x.G) * t), (byte)(x.B + (y.B - x.B) * t));
 
     private static Brush Orb(string hex, int alpha)
     {
@@ -86,7 +114,7 @@ public static class ThemeManager
         var b = new RadialGradientBrush(new GradientStopCollection
         {
             new(Color.FromArgb((byte)alpha, c.R, c.G, c.B), 0),
-            new(Color.FromArgb((byte)(alpha / 3), c.R, c.G, c.B), 0.45),
+            new(Color.FromArgb((byte)(alpha * 0.55), c.R, c.G, c.B), 0.45),
             new(Color.FromArgb(0, c.R, c.G, c.B), 1),
         });
         b.Freeze();

@@ -145,14 +145,14 @@
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
-                <ColumnDefinition x:Name="SideCol" Width="256"/>
+                <ColumnDefinition x:Name="SideCol" Width="92"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
             <!-- Luzes de fundo que se movem devagar: é o que aparece através do vidro do menu -->
             <Canvas x:Name="Orbs" Grid.RowSpan="2" Grid.ColumnSpan="2" ClipToBounds="True" IsHitTestVisible="False">
-                <Ellipse x:Name="Orb1" Width="560" Height="560" Fill="{DynamicResource Orb1}" Canvas.Left="-200" Canvas.Top="-120"><Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform></Ellipse>
-                <Ellipse x:Name="Orb2" Width="520" Height="520" Fill="{DynamicResource Orb2}" Canvas.Left="-140" Canvas.Top="420"><Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform></Ellipse>
-                <Ellipse x:Name="Orb3" Width="640" Height="640" Fill="{DynamicResource Orb3}" Canvas.Left="900" Canvas.Top="-260"><Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform></Ellipse>
+                <Ellipse x:Name="Orb1" Width="1000" Height="1000" Fill="{DynamicResource Orb1}" Canvas.Left="-560" Canvas.Top="-560"><Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform></Ellipse>
+                <Ellipse x:Name="Orb2" Width="900" Height="900" Fill="{DynamicResource Orb2}" Canvas.Left="-60" Canvas.Top="260"><Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform></Ellipse>
+                <Ellipse x:Name="Orb3" Width="1100" Height="1100" Fill="{DynamicResource Orb3}" Canvas.Left="620" Canvas.Top="180"><Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform></Ellipse>
             </Canvas>
 
             <!-- ===== Barra de título (marca + página atual + botões da janela) ===== -->
@@ -171,96 +171,91 @@
                 <Button Style="{StaticResource CloseButton}" Content="&#xE8BB;" Click="Close_Click" ToolTip="Fechar"/>
             </StackPanel>
 
-            <!-- ===== Menu lateral por categorias (painel arredondado, sempre visível) ===== -->
-            <Border x:Name="Sidebar" Grid.Row="1" Margin="14,0,0,14" Background="{DynamicResource GlassBg}"
-                    BorderBrush="{DynamicResource GlassLine}" BorderThickness="1" CornerRadius="24">
+            <!-- ===== Trilho da esquerda (estilo da referência): logo, atalhos, PC, cores do app e botões rotulados ===== -->
+            <Border x:Name="Sidebar" Grid.Row="1" Margin="14,0,0,14" Width="74" HorizontalAlignment="Left"
+                    Background="{DynamicResource GlassBg}" BorderBrush="{DynamicResource GlassLine}" BorderThickness="1" CornerRadius="28">
                 <Border.Effect><DropShadowEffect BlurRadius="40" ShadowDepth="10" Direction="270" Opacity="0.35" Color="Black"/></Border.Effect>
                 <Grid>
-                <!-- Brilho de vidro na borda de cima (como os painéis do iPhone) -->
-                <Border CornerRadius="23" Background="{DynamicResource GlassSheen}" IsHitTestVisible="False"/>
-                <DockPanel>
-                    <!-- Rodapé: aviso de sensores + leitura ao vivo compacta -->
-                    <StackPanel DockPanel.Dock="Bottom" Margin="16,6,16,16">
-                        <Border x:Name="CpuSensorWarn" Visibility="Collapsed" BorderBrush="{DynamicResource Fg}" BorderThickness="1"
-                                CornerRadius="12" Padding="12,10" Margin="0,0,0,12">
-                            <StackPanel>
-                                <TextBlock Text="Sem temperatura e consumo da CPU" FontWeight="SemiBold" FontSize="12" TextWrapping="Wrap"/>
-                                <TextBlock x:Name="CpuSensorWarnText" Foreground="{DynamicResource Muted}" FontSize="11" TextWrapping="Wrap" Margin="0,3,0,8"/>
-                                <Button Style="{StaticResource PrimaryButton}" Content="CORRIGIR" Padding="10,5" FontSize="11"
-                                        Click="BtnFixCpuSensors_Click"/>
-                            </StackPanel>
-                        </Border>
-                        <Border Background="{DynamicResource GlassIcon}" BorderBrush="{DynamicResource GlassLine}" BorderThickness="1" CornerRadius="16" Padding="14,10">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="46"/>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition/>
-                                    <RowDefinition/>
-                                    <RowDefinition/>
-                                </Grid.RowDefinitions>
-                                <TextBlock Text="CPU" Foreground="{DynamicResource Faint}" FontSize="10.5" FontWeight="Bold" Margin="0,3" VerticalAlignment="Center"/>
-                                <TextBlock x:Name="SideTemp" Grid.Column="1" Text="—" FontFamily="{StaticResource Mono}" FontSize="12" Margin="0,3"/>
-                                <TextBlock x:Name="SideLoad" Grid.Column="2" Text="—" FontFamily="{StaticResource Mono}" FontSize="12" Foreground="{DynamicResource Muted}" Margin="0,3"/>
-                                <TextBlock Grid.Row="1" Text="GPU" Foreground="{DynamicResource Faint}" FontSize="10.5" FontWeight="Bold" Margin="0,3" VerticalAlignment="Center"/>
-                                <TextBlock x:Name="SideGpuTemp" Grid.Row="1" Grid.Column="1" Text="—" FontFamily="{StaticResource Mono}" FontSize="12" Margin="0,3"/>
-                                <TextBlock x:Name="SideGpuLoad" Grid.Row="1" Grid.Column="2" Text="—" FontFamily="{StaticResource Mono}" FontSize="12" Foreground="{DynamicResource Muted}" Margin="0,3"/>
-                                <TextBlock Grid.Row="2" Text="TESTE" Foreground="{DynamicResource Faint}" FontSize="10.5" FontWeight="Bold" Margin="0,3" VerticalAlignment="Center"/>
-                                <TextBlock x:Name="SideStress" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Text="parado" FontFamily="{StaticResource Mono}" FontSize="12" Margin="0,3"/>
-                            </Grid>
-                        </Border>
-                        <TextBlock x:Name="SideVersion" Text="v1.0" Foreground="{DynamicResource Faint}" FontSize="11" Margin="4,10,0,0"/>
-                    </StackPanel>
-
-                    <!-- Navegação por categorias -->
-                    <ScrollViewer x:Name="NavScroll" VerticalScrollBarVisibility="Auto" Margin="0,2,0,0">
-                        <Grid x:Name="NavHost">
-                        <!-- Pílula de vidro que desliza até o item selecionado (animada no código) -->
-                        <Border x:Name="NavPill" VerticalAlignment="Top" HorizontalAlignment="Left" Height="40" Width="10" Opacity="0"
-                                CornerRadius="14" Background="{DynamicResource PillBg}" BorderBrush="{DynamicResource GlassLine}" BorderThickness="1"
-                                IsHitTestVisible="False">
-                            <Border.RenderTransform><TranslateTransform x:Name="NavPillMove"/></Border.RenderTransform>
-                            <Border Width="3" Height="16" CornerRadius="2" Background="{DynamicResource Accent}" HorizontalAlignment="Left" Margin="-1,0,0,0">
-                                <Border.Effect><DropShadowEffect Color="#D0F466" BlurRadius="12" ShadowDepth="0" Opacity="0.9"/></Border.Effect>
+                    <Border CornerRadius="27" Background="{DynamicResource GlassSheen}" IsHitTestVisible="False"/>
+                    <DockPanel Margin="0,14,0,12">
+                        <!-- topo: logo + atalhos + o PC -->
+                        <StackPanel DockPanel.Dock="Top" HorizontalAlignment="Center">
+                            <Border Width="46" Height="46" CornerRadius="23" Background="{DynamicResource Bg}" BorderBrush="{DynamicResource GlassLine}"
+                                    BorderThickness="1" Margin="0,0,0,14">
+                                <Image Source="Assets/logo-badge.png" Width="26" Height="26" RenderOptions.BitmapScalingMode="HighQuality"/>
                             </Border>
-                        </Border>
-                        <StackPanel x:Name="NavStack" Margin="0,0,0,10">
+                            <Button Style="{StaticResource RailButton}" Content="&#xE945;" ToolTip="Otimizar agora" Click="HomeOptimize_Click"/>
+                            <Button Style="{StaticResource RailButton}" Content="&#xE964;" ToolTip="Limpar a memória" Tag="ram" Click="HomeAction_Click"/>
+                            <Button Style="{StaticResource RailButton}" Content="&#xE7FC;" ToolTip="Modo jogo: fecha o que roda por trás e limpa a memória" Click="BtnGameMode_Click"/>
+                            <Grid x:Name="RailPc" Width="42" Height="42" Margin="0,12,0,0" Cursor="Hand" MouseLeftButtonUp="RailPc_Click">
+                                <Ellipse Fill="{DynamicResource Hover}" Stroke="{DynamicResource GlassLine}" StrokeThickness="1"/>
+                                <TextBlock x:Name="RailAvatar" Text="PC" FontWeight="SemiBold" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <Ellipse x:Name="RailStatus" Width="12" Height="12" Fill="{DynamicResource Ok}" Stroke="{DynamicResource Bg}" StrokeThickness="2"
+                                         HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
+                            </Grid>
+                        </StackPanel>
+
+                        <!-- base: sensores, aviso e botões rotulados na cor do app -->
+                        <StackPanel DockPanel.Dock="Bottom" HorizontalAlignment="Center">
+                            <Border x:Name="CpuSensorWarn" Visibility="Collapsed" Margin="0,0,0,8">
+                                <Button Style="{StaticResource RailLabelButton}" Tag="Sensor" Content="&#xE7BA;" Click="BtnFixCpuSensors_Click" Foreground="{DynamicResource Warn}"/>
+                            </Border>
+                            <TextBlock x:Name="CpuSensorWarnText" Visibility="Collapsed"/>
+                            <StackPanel Margin="0,0,0,10" ToolTip="Temperatura agora (carga em %)">
+                                <TextBlock Text="CPU" FontSize="9" FontWeight="SemiBold" Foreground="{DynamicResource Faint}" HorizontalAlignment="Center"/>
+                                <TextBlock x:Name="SideTemp" Text="—" FontFamily="{StaticResource Mono}" FontSize="11" HorizontalAlignment="Center"/>
+                                <TextBlock x:Name="SideLoad" Text="—" FontFamily="{StaticResource Mono}" FontSize="9.5" Foreground="{DynamicResource Muted}" HorizontalAlignment="Center"/>
+                                <TextBlock Text="GPU" FontSize="9" FontWeight="SemiBold" Foreground="{DynamicResource Faint}" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+                                <TextBlock x:Name="SideGpuTemp" Text="—" FontFamily="{StaticResource Mono}" FontSize="11" HorizontalAlignment="Center"/>
+                                <TextBlock x:Name="SideGpuLoad" Text="—" FontFamily="{StaticResource Mono}" FontSize="9.5" Foreground="{DynamicResource Muted}" HorizontalAlignment="Center"/>
+                                <TextBlock x:Name="SideStress" Visibility="Collapsed"/>
+                            </StackPanel>
+                            <Button Style="{StaticResource RailLabelButton}" Tag="Tema" Content="&#xE793;" Click="Theme_Click"/>
+                            <Button Style="{StaticResource RailLabelButton}" Tag="Ajustes" Content="&#xE713;" Click="RailTweaks_Click"/>
+                            <Button Style="{StaticResource RailLabelButton}" Tag="Atualizar" Content="&#xE895;" Click="RailUpdate_Click"/>
+                            <TextBlock x:Name="SideVersion" Text="v1" Foreground="{DynamicResource Faint}" FontSize="9" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+                        </StackPanel>
+
+                        <!-- meio: bolinhas que trocam a cor do app -->
+                        <StackPanel x:Name="AccentDots" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    </DockPanel>
+                </Grid>
+            </Border>
+
+            <!-- ===== Conteúdo: barra de vidro no topo (ícones; o selecionado abre com o nome) + páginas ===== -->
+            <Grid Grid.Row="1" Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Border x:Name="NavBar" Margin="16,0,24,8" HorizontalAlignment="Left" Padding="6"
+                        Background="{DynamicResource GlassBg}" BorderBrush="{DynamicResource GlassLine}" BorderThickness="1" CornerRadius="24">
+                    <Border.Effect><DropShadowEffect BlurRadius="30" ShadowDepth="6" Direction="270" Opacity="0.3" Color="Black"/></Border.Effect>
+                    <Grid>
+                        <Border CornerRadius="23" Background="{DynamicResource GlassSheen}" IsHitTestVisible="False" Margin="-6"/>
+                        <StackPanel x:Name="NavStack" Orientation="Horizontal">
                             <RadioButton x:Name="NavHome" Style="{StaticResource NavItem}" Tag="PageHome" Checked="Nav_Checked" IsChecked="True" local:Nav.Icon="&#xE80F;" Content="Início"/>
                             <RadioButton x:Name="NavDash" Style="{StaticResource NavItem}" Tag="PageDash" Checked="Nav_Checked" local:Nav.Icon="&#xE9D2;" Content="Visão geral"/>
                             <RadioButton x:Name="NavGames" Style="{StaticResource NavItem}" Tag="PageGames" Checked="Nav_Checked" local:Nav.Icon="&#xE7FC;" Content="Jogos e FPS"/>
-                            <ToggleButton x:Name="GrpTools" Style="{StaticResource NavGroup}" Content="FERRAMENTAS" IsChecked="True"/>
-                            <StackPanel x:Name="GrpToolsItems" Margin="10,0,0,4" Visibility="{Binding IsChecked, ElementName=GrpTools, Converter={StaticResource BoolVis}}">
+                            <Rectangle Width="1" Height="20" Fill="{DynamicResource GlassLine}" Margin="6,0" VerticalAlignment="Center"/>
                             <RadioButton x:Name="NavOptimize" Style="{StaticResource NavItem}" Tag="PageOptimize" Checked="Nav_Checked" local:Nav.Icon="&#xE9F3;" Content="Otimização"/>
                             <RadioButton x:Name="NavStartup" Style="{StaticResource NavItem}" Tag="PageStartup" Checked="Nav_Checked" local:Nav.Icon="&#xE823;" Content="Inicialização"/>
                             <RadioButton x:Name="NavApps" Style="{StaticResource NavItem}" Tag="PageApps" Checked="Nav_Checked" local:Nav.Icon="&#xE719;" Content="Instalar apps"/>
                             <RadioButton x:Name="NavDriver" Style="{StaticResource NavItem}" Tag="PageDriver" Checked="Nav_Checked" local:Nav.Icon="&#xE896;" Content="Drivers"/>
-                            </StackPanel>
-                            <ToggleButton x:Name="GrpExplode" Style="{StaticResource NavGroup}" Content="SISTEMA"/>
-                            <StackPanel x:Name="GrpExplodeItems" Margin="10,0,0,4" Visibility="{Binding IsChecked, ElementName=GrpExplode, Converter={StaticResource BoolVis}}">
+                            <Rectangle Width="1" Height="20" Fill="{DynamicResource GlassLine}" Margin="6,0" VerticalAlignment="Center"/>
                             <RadioButton x:Name="NavSystem" Style="{StaticResource NavItem}" Tag="PageSystem" Checked="Nav_Checked" local:Nav.Icon="&#xE7F8;" Content="Sistema"/>
                             <RadioButton x:Name="NavSensors" Style="{StaticResource NavItem}" Tag="PageSensors" Checked="Nav_Checked" local:Nav.Icon="&#xE9D9;" Content="Sensores"/>
                             <RadioButton x:Name="NavGpu" Style="{StaticResource NavItem}" Tag="PageGpu" Checked="Nav_Checked" local:Nav.Icon="&#xE7F4;" Content="Placa de vídeo"/>
                             <RadioButton x:Name="NavDisks" Style="{StaticResource NavItem}" Tag="PageDisks" Checked="Nav_Checked" local:Nav.Icon="&#xEDA2;" Content="Discos"/>
                             <RadioButton x:Name="NavEnergy" Style="{StaticResource NavItem}" Tag="PageEnergy" Checked="Nav_Checked" local:Nav.Icon="&#xE7E8;" Content="Energia"/>
                             <RadioButton x:Name="NavNet" Style="{StaticResource NavItem}" Tag="PageNet" Checked="Nav_Checked" local:Nav.Icon="&#xE839;" Content="Rede"/>
-                            </StackPanel>
-                            <ToggleButton x:Name="GrpPerf" Style="{StaticResource NavGroup}" Content="DESEMPENHO"/>
-                            <StackPanel x:Name="GrpPerfItems" Margin="10,0,0,4" Visibility="{Binding IsChecked, ElementName=GrpPerf, Converter={StaticResource BoolVis}}">
+                            <Rectangle Width="1" Height="20" Fill="{DynamicResource GlassLine}" Margin="6,0" VerticalAlignment="Center"/>
                             <RadioButton x:Name="NavBench" Style="{StaticResource NavItem}" Tag="PageBench" Checked="Nav_Checked" local:Nav.Icon="&#xE8B9;" Content="Benchmark"/>
                             <RadioButton x:Name="NavStress" Style="{StaticResource NavItem}" Tag="PageStress" Checked="Nav_Checked" local:Nav.Icon="&#xE945;" Content="Stress test"/>
-                            </StackPanel>
                         </StackPanel>
-                        </Grid>
-                    </ScrollViewer>
-                </DockPanel>
-                </Grid>
-            </Border>
-
-            <!-- ===== Conteúdo ===== -->
-            <Grid Grid.Row="1" Grid.Column="1">
+                    </Grid>
+                </Border>
+            <Grid Grid.Row="1">
 
                 <!-- ===== INÍCIO: tudo o que pesa no PC, num lugar só ===== -->
                 <ScrollViewer x:Name="PageHome" VerticalScrollBarVisibility="Auto">
@@ -2311,6 +2306,7 @@
                         </DockPanel>
                     </Border>
                 </Grid>
+            </Grid>
             </Grid>
         </Grid>
     </Border>
