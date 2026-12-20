@@ -71,6 +71,7 @@ public partial class MainWindow : Window
         InitializeComponent();
         ThemeManager.Apply(_settings.LightTheme);
         UpdateThemeButton();
+        InitNavFx();
         ShowPage("PageHome"); // o app abre na tela Início (tudo o que pesa no PC, num lugar só)
 
         // Sensores: a lista começa vazia e é preenchida quando a detecção do hardware termina (LoadHardwareAsync).
@@ -249,8 +250,8 @@ public partial class MainWindow : Window
 
         // Abre a categoria da página (ex.: quando o painel pula direto para o Benchmark)
         // e mostra "CATEGORIA · página" na barra de título.
-        string name = item is ContentControl { Content: Panel panel }
-            ? panel.Children.OfType<TextBlock>().LastOrDefault()?.Text ?? "" : "";
+        string name = item is ContentControl { Content: string s } ? s
+                    : item is ContentControl { Content: Panel panel } ? panel.Children.OfType<TextBlock>().LastOrDefault()?.Text ?? "" : "";
         if (item.Parent is FrameworkElement { Name: var items } && items.EndsWith("Items")
             && FindName(items[..^5]) is System.Windows.Controls.Primitives.ToggleButton group)
         {
@@ -258,6 +259,7 @@ public partial class MainWindow : Window
             name = $"{group.Content} · {name}";
         }
         TitlePage.Text = name;
+        Dispatcher.BeginInvoke(() => MovePill(animate: true), System.Windows.Threading.DispatcherPriority.Loaded);
 
         // Algumas páginas carregam dados só quando abertas.
         switch (page)
@@ -278,6 +280,7 @@ public partial class MainWindow : Window
     {
         foreach (var p in new FrameworkElement[] { PageHome, PageGames, PageDash, PageSystem, PageSensors, PageGpu, PageBench, PageOptimize, PageDriver, PageStartup, PageApps, PageDisks, PageEnergy, PageNet, PageStress })
             p.Visibility = p.Name == name ? Visibility.Visible : Visibility.Collapsed;
+        if (FindName(name) is FrameworkElement shown) AnimatePageIn(shown);
     }
 
     // ---------------- Sistema ----------------

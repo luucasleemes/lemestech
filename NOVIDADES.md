@@ -1,3 +1,11 @@
+## LemesTech 1.3.1
+
+**Menu novo, de vidro.** O menu da esquerda ganhou cara de iPhone: ficou translúcido, com um brilho na borda e umas luzes coloridas bem suaves passando por trás, que se mexem devagar. Cada item agora tem o seu ícone num quadradinho, e o que está aberto fica com o ícone em verde-limão.
+
+**Tudo se mexe.** Quando você troca de tela, uma pílula de vidro desliza até o item que você clicou. Passando o mouse, o item dá um leve empurrãozinho para o lado. As categorias abrem com a setinha girando e os itens entrando um atrás do outro, e cada página aparece com um fade e uma pequena subida.
+
+**Instalar apps sem nada marcado.** Antes alguns apps já vinham marcados para instalar. Agora a lista começa toda desmarcada e você escolhe o que quer.
+
 ## LemesTech 1.3
 
 Essa versão mudou a cara do LemesTech e trouxe o que faltava para quem joga.

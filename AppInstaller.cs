@@ -15,7 +15,7 @@ public sealed class InstallableApp : INotifyPropertyChanged
     public string WingetId { get; init; } = "";
     /// <summary>Começo do nome em "Aplicativos instalados" (Painel de Controle), para saber se já está instalado.</summary>
     public string DisplayPrefix { get; init; } = "";
-    public bool PreSelect { get; init; } = true;
+    public bool PreSelect { get; init; } = false;
 
     private bool _selected, _installed;
     private string _status = "";

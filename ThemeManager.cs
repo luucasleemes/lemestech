@@ -39,6 +39,11 @@ public static class ThemeManager
         ("WarnSoft", "#3A2D14", "#FBEBD2"),
         ("Danger", "#FF7A7A", "#D93A3F"),
         ("DangerSoft", "#3A1A1C", "#FBE0E1"),
+        // Vidro do menu lateral (estilo iPhone): fundo translúcido, borda clara e pílula do item ativo
+        ("GlassBg", "#B3171B1F", "#B8FFFFFF"),
+        ("GlassLine", "#22FFFFFF", "#CCFFFFFF"),
+        ("GlassIcon", "#14FFFFFF", "#99FFFFFF"),
+        ("PillBg", "#1CFFFFFF", "#F2FFFFFF"),
         ("ThumbBrush", "#2E343A", "#CFD3D7"),
         ("ThumbHover", "#5A626A", "#A5ABB1"),
         ("ThumbDrag", "#8A929A", "#7A8086"),
@@ -58,6 +63,34 @@ public static class ThemeManager
             brush.Freeze();
             res[key] = brush;
         }
+
+        // Brilho do vidro: faixa clara no topo do painel que some para baixo
+        var sheen = new LinearGradientBrush(
+            new GradientStopCollection
+            {
+                new(Color.FromArgb(light ? (byte)0x99 : (byte)0x14, 255, 255, 255), 0),
+                new(Color.FromArgb(0, 255, 255, 255), 0.35),
+            }, 90);
+        sheen.Freeze();
+        res["GlassSheen"] = sheen;
+
+        // Luzes de fundo (lima, azul e rosa do DS), bem suaves, que aparecem através do vidro
+        res["Orb1"] = Orb("#D0F466", light ? 0x55 : 0x38);
+        res["Orb2"] = Orb("#5D9DFF", light ? 0x45 : 0x30);
+        res["Orb3"] = Orb("#FF7CB5", light ? 0x30 : 0x22);
+    }
+
+    private static Brush Orb(string hex, int alpha)
+    {
+        var c = (Color)ColorConverter.ConvertFromString(hex);
+        var b = new RadialGradientBrush(new GradientStopCollection
+        {
+            new(Color.FromArgb((byte)alpha, c.R, c.G, c.B), 0),
+            new(Color.FromArgb((byte)(alpha / 3), c.R, c.G, c.B), 0.45),
+            new(Color.FromArgb(0, c.R, c.G, c.B), 1),
+        });
+        b.Freeze();
+        return b;
     }
 
     /// <summary>Pincel do tema pelo nome (para código que pinta gráficos).</summary>

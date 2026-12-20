@@ -17,7 +17,7 @@ public partial class MainWindow
             _installApps = AppInstaller.Catalog();
             AppsList.ItemsSource = _installApps;
             AppInstaller.RefreshInstalled(_installApps);
-            foreach (var a in _installApps) a.Selected = a.PreSelect && !a.Installed;
+            // Nada vem marcado: a pessoa escolhe o que quer instalar.
         }
         else AppInstaller.RefreshInstalled(_installApps);
 
