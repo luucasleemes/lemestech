@@ -1,0 +1,44 @@
+LemesTech
+=========
+
+Otimizador e diagnóstico de PCs para escritórios, notebooks antigos e computadores fracos:
+limpeza de memória e de disco, fechar o que não precisa, ajustes do Windows, inicialização,
+instalação de apps essenciais, drivers, sensores e benchmarks de CPU, memória e disco.
+
+REQUISITOS
+- Windows 10 ou 11, 64 bits. Não precisa instalar o .NET (já vem dentro do .exe).
+- Aceite o pedido de administrador ao abrir (necessário para limpar pastas do sistema).
+- Opcional, para temperatura e consumo da CPU: driver PawnIO (uma vez só):
+      winget install namazso.PawnIO
+
+COMO USAR
+- Abra o LemesTech.exe. Ele abre na tela INÍCIO: nota do PC, memória, processador, disco, o que está pesando
+  agora (com botão FECHAR) e o que fazer. Para instalar em outro PC, basta copiar o .exe.
+- Clique em ANALISAR para ver quanto espaço pode ser liberado, confira os itens marcados e clique em OTIMIZAR.
+- Para ficar seguro: clique em CRIAR PONTO DE RESTAURAÇÃO antes de mudar os ajustes do Windows.
+  Todos os ajustes podem ser desfeitos em RESTAURAR ORIGINAIS.
+- Se o Windows mostrar "O Windows protegeu o computador", clique em "Mais informações" e depois em
+  "Executar assim mesmo" (o programa não tem assinatura digital paga).
+
+INICIAR COM O WINDOWS (versão 1.1)
+- Basta abrir o LemesTech uma vez: ele se registra sozinho no Agendador de Tarefas (tarefa "LemesTech",
+  no logon, com permissão de administrador, sem pedir confirmação e sem janela de console).
+- No logon ele abre MINIMIZADO na barra de tarefas, sem roubar o foco.
+- Durante 3 minutos ele vigia os programas marcados como MINIMIZADO e minimiza na hora qualquer janela
+  deles que abrir na tela, mesmo dos programas que ignoram o pedido do Windows.
+  Se você restaurar a janela de propósito, ele não mexe mais nela.
+- Registro do que foi feito no último logon: %AppData%\LemesTech\inicializacao.log
+- Se mudar o .exe de pasta, abra-o uma vez no novo lugar para atualizar a tarefa.
+- Para desligar: Agendador de Tarefas > tarefa "LemesTech" > Desabilitar.
+
+ATUALIZAÇÃO AUTOMÁTICA (versão 1.2)
+- O LemesTech procura versão nova ao abrir e a cada 6 horas (precisa de internet).
+- Ao ligar o PC, instala a versão nova sozinho. Com o programa aberto, mostra um aviso no INÍCIO com ATUALIZAR AGORA.
+- Para desligar: INÍCIO > AUTOMÁTICO > "Atualizar o LemesTech sozinho".
+
+OBSERVAÇÕES
+- A limpeza só apaga arquivos descartáveis (temporários, caches, relatórios de erro). Documentos, fotos e programas nunca são tocados.
+- Feche o navegador antes de limpar o cache dele, senão parte dos arquivos é pulada.
+- Configurações ficam em %AppData%\LemesTech (não vão junto com o .exe).
+
+Baseado no RESET EXPLODE (MIT), de Gustavo (GustavoReset). Veja LICENSE.

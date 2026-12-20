@@ -1,0 +1,62 @@
+name: Publicar
+
+# Ao criar uma tag de versão (ex.: v1.3.0), gera o LemesTech.exe com essa versão e publica uma Release.
+# O LemesTech instalado nos PCs lê a Release mais nova (releases/latest) e se atualiza sozinho.
+# Arquivos da Release: LemesTech.exe, LemesTech.exe.sha256 (conferência do download) e LemesTech.zip (com o LEIA-ME).
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      versao:
+        description: 'Versão (ex.: 1.3.0). Vira a tag v1.3.0.'
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Descobrir a versão
+        id: v
+        shell: pwsh
+        run: |
+          $tag = if ("${{ github.event_name }}" -eq "workflow_dispatch") { "v${{ inputs.versao }}" } else { "$env:GITHUB_REF_NAME" }
+          $ver = $tag.TrimStart('v')
+          if ($ver -notmatch '^\d+\.\d+\.\d+$') { throw "Tag inválida: $tag (use v1.2.3)" }
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+          "ver=$ver" >> $env:GITHUB_OUTPUT
+
+      - name: Publicar (arquivo único, com o .NET embutido)
+        run: dotnet publish LemesTech.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None -p:Version=${{ steps.v.outputs.ver }} -o dist -nologo
+
+      - name: Montar pacote
+        shell: pwsh
+        run: |
+          Copy-Item LEIA-ME.txt dist/LEIA-ME.txt
+          $hash = (Get-FileHash dist/LemesTech.exe -Algorithm SHA256).Hash.ToLower()
+          "$hash  LemesTech.exe" | Out-File -Encoding ascii -NoNewline dist/LemesTech.exe.sha256
+          Compress-Archive -Path dist/LemesTech.exe, dist/LEIA-ME.txt -DestinationPath LemesTech.zip
+
+      - name: Criar a Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "${{ steps.v.outputs.tag }}"
+          $notes = if (Test-Path NOVIDADES.md) { "NOVIDADES.md" } else { $null }
+          $ghArgs = @($tag, "dist/LemesTech.exe", "dist/LemesTech.exe.sha256", "LemesTech.zip", "--title", "LemesTech $tag", "--latest", "--target", "$env:GITHUB_SHA")
+          if ($notes) { $ghArgs += @("--notes-file", $notes) } else { $ghArgs += "--generate-notes" }
+          gh release create @ghArgs

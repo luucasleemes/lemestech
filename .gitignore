@@ -1,0 +1,19 @@
+# Build
+bin/
+obj/
+publish/
+LemesTech-dist/
+*.exe
+*.dll
+*.pdb
+
+# IDE
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Local
+*.log
+
+publish-tmp/
