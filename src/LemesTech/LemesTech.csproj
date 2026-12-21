@@ -11,10 +11,10 @@
     <AssemblyName>LemesTech</AssemblyName>
     <Product>LemesTech</Product>
     <Version>1.4.0</Version>
-    <!-- Sempre otimizado: o BENCH e os stress tests precisam do JIT otimizado tambÃ©m em Debug -->
+    <!-- Sempre otimizado: o BENCH e os stress tests precisam do JIT otimizado também em Debug -->
     <Optimize>true</Optimize>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <!-- SÃ³ vale na publicaÃ§Ã£o em arquivo Ãºnico: comprime o .exe (bem menor para copiar entre PCs). -->
+    <!-- Só vale na publicação em arquivo único: comprime o .exe (bem menor para copiar entre PCs). -->
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
   </PropertyGroup>

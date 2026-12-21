@@ -10,7 +10,7 @@ if "%~1"=="" (
     exit /b 1
 )
 set VER=%~1
-powershell -NoProfile -Command "$p='src\LemesTech\LemesTech.csproj'; $x=Get-Content $p -Raw; $x=$x -replace '<Version>[^<]+</Version>','<Version>%VER%</Version>'; [IO.File]::WriteAllText((Resolve-Path $p), $x)"
+powershell -NoProfile -Command "$p='src\LemesTech\LemesTech.csproj'; $x=[IO.File]::ReadAllText((Resolve-Path $p), [Text.Encoding]::UTF8); $x=$x -replace '<Version>[^<]+</Version>','<Version>%VER%</Version>'; [IO.File]::WriteAllText((Resolve-Path $p), $x)"
 git add -A
 git commit -m "LemesTech v%VER%"
 git tag v%VER%
