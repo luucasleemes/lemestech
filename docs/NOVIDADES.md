@@ -1,3 +1,11 @@
+## LemesTech 1.4.0
+
+**Tela de Boas-Vindas.** Na primeira vez que você abre o programa, aparece uma tela explicando o mais importante: o OTIMIZAR (limpa a memória RAM, fecha o que pesa à toa e apaga arquivos descartáveis), os programas que abrem minimizados quando o PC liga, a nota do PC na tela Início e como desfazer qualquer ajuste. Ali você escolhe se o LemesTech inicia com o Windows, se limpa a memória sozinho e se se atualiza sozinho.
+
+**Iniciar com o Windows agora é escolha sua.** Antes o programa se colocava para abrir com o Windows sem perguntar. Agora ele só faz isso se você deixar ligado, e dá para mudar quando quiser no novo interruptor **Iniciar com o Windows**, na tela Início.
+
+**Letra nova, maior e mais fácil de ler.** Trocamos a fonte do programa pela Inter, feita para ler em tela. Os textos pequenos ficaram um pouco maiores e as palavras não grudam mais umas nas outras.
+
 ## LemesTech 1.3.3
 
 **Hover melhor nos botões do trilho.** Passando o mouse num botão da esquerda, ele cresce um pouquinho com um pulinho, ganha um fundo na cor do app que aparece suave e o ícone fica colorido. Nos botões Tema, Ajustes e Atualizar, o ícone sobe de leve.
