@@ -40,12 +40,12 @@ jobs:
           "ver=$ver" >> $env:GITHUB_OUTPUT
 
       - name: Publicar (arquivo único, com o .NET embutido)
-        run: dotnet publish LemesTech.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None -p:Version=${{ steps.v.outputs.ver }} -o dist -nologo
+        run: dotnet publish src/LemesTech/LemesTech.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None -p:Version=${{ steps.v.outputs.ver }} -o dist -nologo
 
       - name: Montar pacote
         shell: pwsh
         run: |
-          Copy-Item LEIA-ME.txt dist/LEIA-ME.txt
+          Copy-Item docs/LEIA-ME.txt dist/LEIA-ME.txt
           $hash = (Get-FileHash dist/LemesTech.exe -Algorithm SHA256).Hash.ToLower()
           "$hash  LemesTech.exe" | Out-File -Encoding ascii -NoNewline dist/LemesTech.exe.sha256
           Compress-Archive -Path dist/LemesTech.exe, dist/LEIA-ME.txt -DestinationPath LemesTech.zip
@@ -56,7 +56,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $tag = "${{ steps.v.outputs.tag }}"
-          $notes = if (Test-Path NOVIDADES.md) { "NOVIDADES.md" } else { $null }
+          $notes = if (Test-Path docs/NOVIDADES.md) { "docs/NOVIDADES.md" } else { $null }
           $ghArgs = @($tag, "dist/LemesTech.exe", "dist/LemesTech.exe.sha256", "LemesTech.zip", "--title", "LemesTech $tag", "--latest", "--target", "$env:GITHUB_SHA")
           if ($notes) { $ghArgs += @("--notes-file", $notes) } else { $ghArgs += "--generate-notes" }
           gh release create @ghArgs

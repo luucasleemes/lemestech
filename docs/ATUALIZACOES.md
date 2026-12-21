@@ -3,7 +3,7 @@
 ## Como funciona
 
 1. O código fica num repositório **público** do GitHub: `luucasleemes/lemestech`
-   (o nome está em `Updater.cs`, constantes `Owner` e `Repo`).
+   (o nome está em `src/LemesTech/Core/Updater.cs`, constantes `Owner` e `Repo`).
 2. Quando você cria uma tag de versão (`v1.3.0`), o GitHub Actions (`.github/workflows/publicar.yml`) compila o
    `LemesTech.exe` e publica uma **Release** com 3 arquivos: `LemesTech.exe`, `LemesTech.exe.sha256` e `LemesTech.zip`.
 3. Cada LemesTech instalado consulta `https://api.github.com/repos/luucasleemes/lemestech/releases/latest`
@@ -42,12 +42,12 @@ Confira em `https://github.com/luucasleemes/lemestech/releases`: deve aparecer *
 
 ## Lançar uma versão nova (sempre)
 
-1. Mude o código e teste (`dotnet run` ou `publicar.bat`).
-2. Escreva o que mudou no topo do `NOVIDADES.md` (vira o texto da Release e do aviso no app).
-3. Na pasta do código, rode:
+1. Mude o código e teste (`dotnet run --project src/LemesTech` ou `scripts\publicar.bat`).
+2. Escreva o que mudou no topo do `docs/NOVIDADES.md` (vira o texto da Release e do aviso no app).
+3. Na raiz do repositório, rode:
 
 ```bat
-lancar-versao.bat 1.3.0
+scripts\lancar-versao.bat 1.3.0
 ```
 
 Pronto: os PCs se atualizam ao ligar ou em até 6 horas. A versão precisa ser sempre maior que a anterior.
@@ -63,12 +63,12 @@ Configure a atualização automática do LemesTech seguindo o ATUALIZACOES.md de
 2. Confira que o .gitignore exclui bin/, obj/ e *.exe e que não há senha ou token no código.
 3. git init -b main, commit de tudo, e crie o repositório PÚBLICO luucasleemes/lemestech com
    "gh repo create luucasleemes/lemestech --public --source . --push". Se o nome já existir, me pergunte.
-4. Leia a <Version> do LemesTech.csproj, crie a tag v<versão> e envie (git push origin v<versão>).
+4. Leia a <Version> do src/LemesTech/LemesTech.csproj, crie a tag v<versão> e envie (git push origin v<versão>).
 5. Acompanhe com "gh run watch" até terminar. Se falhar, leia o log (gh run view --log-failed), corrija e repita.
 6. Confirme que a Release tem LemesTech.exe, LemesTech.exe.sha256 e LemesTech.zip e que
    https://api.github.com/repos/luucasleemes/lemestech/releases/latest responde com a tag certa.
 7. Teste a atualização: baixe o .exe da Release para uma pasta temporária, depois lance uma versão
-   de teste (versão +0.0.1, com uma linha no NOVIDADES.md) usando lancar-versao.bat e confirme que
+   de teste (versão +0.0.1, com uma linha no docs/NOVIDADES.md) usando scripts\lancar-versao.bat e confirme que
    o .exe antigo detecta a nova (tela Início > PROCURAR ATUALIZAÇÃO).
 8. Atualize a nota projetos/lemestech.md no meu cérebro com o que foi feito.
 ```
