@@ -5,8 +5,8 @@
         Title="LemesTech" Icon="Assets/app.ico" Width="1320" Height="840" MinWidth="1120" MinHeight="660"
         WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="CanResize"
         Background="{DynamicResource Bg}" Foreground="{DynamicResource Fg}"
-        FontFamily="{StaticResource Ui}" FontSize="13.5"
-        UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+        FontFamily="{StaticResource Ui}" FontSize="14"
+        UseLayoutRounding="True" TextOptions.TextFormattingMode="Ideal" TextOptions.TextRenderingMode="ClearType">
 
     <WindowChrome.WindowChrome>
         <WindowChrome CaptionHeight="44" ResizeBorderThickness="6" GlassFrameThickness="0"
@@ -44,7 +44,7 @@
         <DataTemplate x:Key="GpuTile">
             <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="0,10,18,10">
                 <StackPanel>
-                    <TextBlock Text="{Binding Header}" Foreground="{DynamicResource Muted}" FontSize="11"/>
+                    <TextBlock Text="{Binding Header}" Foreground="{DynamicResource Muted}" FontSize="12"/>
                     <TextBlock Text="{Binding Value}" FontSize="14" TextWrapping="Wrap" Margin="0,3,0,0"/>
                 </StackPanel>
             </Border>
@@ -119,8 +119,8 @@
                     </Border>
                     <StackPanel Grid.Column="1">
                         <TextBlock Text="{Binding Title}" FontWeight="Medium" FontSize="14" TextWrapping="Wrap"/>
-                        <TextBlock Text="{Binding Detail}" Foreground="{DynamicResource Muted}" FontSize="12.5" TextWrapping="Wrap" Margin="0,2,0,8"/>
-                        <Button Content="{Binding ActionLabel}" Tag="{Binding Action}" Click="HomeAction_Click" Padding="14,6" FontSize="11"
+                        <TextBlock Text="{Binding Detail}" Foreground="{DynamicResource Muted}" FontSize="13.5" TextWrapping="Wrap" Margin="0,2,0,8"/>
+                        <Button Content="{Binding ActionLabel}" Tag="{Binding Action}" Click="HomeAction_Click" Padding="14,6" FontSize="12"
                                 HorizontalAlignment="Left">
                             <Button.Style>
                                 <Style TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
@@ -159,9 +159,9 @@
             <StackPanel Grid.ColumnSpan="2" Orientation="Horizontal" Margin="30,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center">
                 <Image x:Name="TitleLogo" Source="Assets/logo.png" Width="24" Height="24" Margin="0,0,10,0" VerticalAlignment="Center"
                        RenderOptions.BitmapScalingMode="HighQuality"/>
-                <TextBlock Text="LEMES" FontWeight="Bold" FontSize="13" VerticalAlignment="Center"/>
-                <TextBlock Text="TECH" FontWeight="Light" FontSize="13" VerticalAlignment="Center"/>
-                <TextBlock x:Name="TitlePage" Foreground="{DynamicResource Faint}" FontSize="13" Margin="16,0,0,0" VerticalAlignment="Center"/>
+                <TextBlock Text="LEMES" FontWeight="Bold" FontSize="14" VerticalAlignment="Center"/>
+                <TextBlock Text="TECH" FontWeight="Light" FontSize="14" VerticalAlignment="Center"/>
+                <TextBlock x:Name="TitlePage" Foreground="{DynamicResource Faint}" FontSize="14" Margin="16,0,0,0" VerticalAlignment="Center"/>
             </StackPanel>
             <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right"
                         WindowChrome.IsHitTestVisibleInChrome="True">
@@ -189,7 +189,7 @@
                             <Button Style="{StaticResource RailButton}" Content="&#xE7FC;" ToolTip="Modo jogo: fecha o que roda por trás e limpa a memória" Click="BtnGameMode_Click"/>
                             <Grid x:Name="RailPc" Width="42" Height="42" Margin="0,12,0,0" Cursor="Hand" MouseLeftButtonUp="RailPc_Click">
                                 <Ellipse Fill="{DynamicResource Hover}" Stroke="{DynamicResource GlassLine}" StrokeThickness="1"/>
-                                <TextBlock x:Name="RailAvatar" Text="PC" FontWeight="SemiBold" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="RailAvatar" Text="PC" FontWeight="SemiBold" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 <Ellipse x:Name="RailStatus" Width="12" Height="12" Fill="{DynamicResource Ok}" Stroke="{DynamicResource Bg}" StrokeThickness="2"
                                          HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
                             </Grid>
@@ -202,18 +202,18 @@
                             </Border>
                             <TextBlock x:Name="CpuSensorWarnText" Visibility="Collapsed"/>
                             <StackPanel Margin="0,0,0,10" ToolTip="Temperatura agora (carga em %)">
-                                <TextBlock Text="CPU" FontSize="9" FontWeight="SemiBold" Foreground="{DynamicResource Faint}" HorizontalAlignment="Center"/>
-                                <TextBlock x:Name="SideTemp" Text="—" FontFamily="{StaticResource Mono}" FontSize="11" HorizontalAlignment="Center"/>
-                                <TextBlock x:Name="SideLoad" Text="—" FontFamily="{StaticResource Mono}" FontSize="9.5" Foreground="{DynamicResource Muted}" HorizontalAlignment="Center"/>
-                                <TextBlock Text="GPU" FontSize="9" FontWeight="SemiBold" Foreground="{DynamicResource Faint}" HorizontalAlignment="Center" Margin="0,6,0,0"/>
-                                <TextBlock x:Name="SideGpuTemp" Text="—" FontFamily="{StaticResource Mono}" FontSize="11" HorizontalAlignment="Center"/>
-                                <TextBlock x:Name="SideGpuLoad" Text="—" FontFamily="{StaticResource Mono}" FontSize="9.5" Foreground="{DynamicResource Muted}" HorizontalAlignment="Center"/>
+                                <TextBlock Text="CPU" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource Faint}" HorizontalAlignment="Center"/>
+                                <TextBlock x:Name="SideTemp" Text="—" FontFamily="{StaticResource Mono}" FontSize="12" HorizontalAlignment="Center"/>
+                                <TextBlock x:Name="SideLoad" Text="—" FontFamily="{StaticResource Mono}" FontSize="10.5" Foreground="{DynamicResource Muted}" HorizontalAlignment="Center"/>
+                                <TextBlock Text="GPU" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource Faint}" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+                                <TextBlock x:Name="SideGpuTemp" Text="—" FontFamily="{StaticResource Mono}" FontSize="12" HorizontalAlignment="Center"/>
+                                <TextBlock x:Name="SideGpuLoad" Text="—" FontFamily="{StaticResource Mono}" FontSize="10.5" Foreground="{DynamicResource Muted}" HorizontalAlignment="Center"/>
                                 <TextBlock x:Name="SideStress" Visibility="Collapsed"/>
                             </StackPanel>
                             <Button Style="{StaticResource RailLabelButton}" Tag="Tema" Content="&#xE793;" Click="Theme_Click"/>
                             <Button Style="{StaticResource RailLabelButton}" Tag="Ajustes" Content="&#xE713;" Click="RailTweaks_Click"/>
                             <Button Style="{StaticResource RailLabelButton}" Tag="Atualizar" Content="&#xE895;" Click="RailUpdate_Click"/>
-                            <TextBlock x:Name="SideVersion" Text="v1" Foreground="{DynamicResource Faint}" FontSize="9" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+                            <TextBlock x:Name="SideVersion" Text="v1" Foreground="{DynamicResource Faint}" FontSize="10" HorizontalAlignment="Center" Margin="0,6,0,0"/>
                         </StackPanel>
 
                         <!-- meio: bolinhas que trocam a cor do app -->
@@ -274,7 +274,7 @@
                                            VerticalAlignment="Center" Margin="0,0,16,0"/>
                                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                     <TextBlock x:Name="HomeUpdateText" Foreground="{DynamicResource AccentInk}" FontWeight="SemiBold" FontSize="14"/>
-                                    <TextBlock x:Name="HomeUpdateNotes" Foreground="{DynamicResource AccentInk}" Opacity="0.7" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                    <TextBlock x:Name="HomeUpdateNotes" Foreground="{DynamicResource AccentInk}" Opacity="0.7" FontSize="13" TextWrapping="Wrap" Margin="0,2,0,0"/>
                                 </StackPanel>
                                 <Button x:Name="BtnHomeUpdate" Grid.Column="2" Content="ATUALIZAR AGORA" Click="BtnHomeUpdate_Click" Padding="20,10"
                                         Style="{StaticResource PrimaryButton}" Background="{DynamicResource AccentInk}" Foreground="{DynamicResource Accent}"
@@ -304,7 +304,7 @@
                                         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                                             <TextBlock x:Name="HomeScore" Text="—" FontSize="32" FontWeight="SemiBold" FontFamily="{StaticResource Mono}"
                                                        HorizontalAlignment="Center"/>
-                                            <TextBlock Text="DE 100" Foreground="{DynamicResource Faint}" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                            <TextBlock Text="DE 100" Foreground="{DynamicResource Faint}" FontSize="10.5" FontWeight="Bold" HorizontalAlignment="Center"/>
                                         </StackPanel>
                                     </Grid>
                                     <StackPanel Grid.Column="1">
@@ -324,9 +324,9 @@
                                             <ToggleButton.Template>
                                                 <ControlTemplate TargetType="ToggleButton">
                                                     <StackPanel Orientation="Horizontal" Background="Transparent">
-                                                        <TextBlock Text="&#xE946;" FontFamily="{StaticResource Icons}" FontSize="13" Foreground="{DynamicResource AccentText}"
+                                                        <TextBlock Text="&#xE946;" FontFamily="{StaticResource Icons}" FontSize="14" Foreground="{DynamicResource AccentText}"
                                                                    VerticalAlignment="Center" Margin="0,0,6,0"/>
-                                                        <TextBlock x:Name="t" Text="O que o OTIMIZAR faz?" Foreground="{DynamicResource AccentText}" FontSize="12.5"
+                                                        <TextBlock x:Name="t" Text="O que o OTIMIZAR faz?" Foreground="{DynamicResource AccentText}" FontSize="13.5"
                                                                    TextDecorations="Underline" VerticalAlignment="Center"/>
                                                     </StackPanel>
                                                     <ControlTemplate.Triggers>
@@ -346,7 +346,7 @@
                                     <StackPanel>
                                         <TextBlock Text="MEMÓRIA RAM" Style="{StaticResource Label}"/>
                                         <TextBlock x:Name="HomeRamValue" Text="—" Style="{StaticResource Big}" FontSize="26"/>
-                                        <TextBlock x:Name="HomeRamSub" Foreground="{DynamicResource Faint}" FontSize="11" Margin="0,2,0,10"/>
+                                        <TextBlock x:Name="HomeRamSub" Foreground="{DynamicResource Faint}" FontSize="12" Margin="0,2,0,10"/>
                                         <Grid Height="6" Background="{DynamicResource Track}">
                                             <Border x:Name="HomeRamFill" Background="{DynamicResource Ok}" CornerRadius="3" RenderTransformOrigin="0,0.5">
                                                 <Border.RenderTransform><ScaleTransform x:Name="HomeRamBar" ScaleX="0"/></Border.RenderTransform>
@@ -358,7 +358,7 @@
                                     <StackPanel>
                                         <TextBlock Text="PROCESSADOR" Style="{StaticResource Label}"/>
                                         <TextBlock x:Name="HomeCpuValue" Text="—" Style="{StaticResource Big}" FontSize="26"/>
-                                        <TextBlock x:Name="HomeCpuSub" Foreground="{DynamicResource Faint}" FontSize="11" Margin="0,2,0,10"/>
+                                        <TextBlock x:Name="HomeCpuSub" Foreground="{DynamicResource Faint}" FontSize="12" Margin="0,2,0,10"/>
                                         <Grid Height="6" Background="{DynamicResource Track}">
                                             <Border x:Name="HomeCpuFill" Background="{DynamicResource Ok}" CornerRadius="3" RenderTransformOrigin="0,0.5">
                                                 <Border.RenderTransform><ScaleTransform x:Name="HomeCpuBar" ScaleX="0"/></Border.RenderTransform>
@@ -370,7 +370,7 @@
                                     <StackPanel>
                                         <TextBlock x:Name="HomeDiskLabel" Text="LIVRE NO C:" Style="{StaticResource Label}"/>
                                         <TextBlock x:Name="HomeDiskValue" Text="—" Style="{StaticResource Big}" FontSize="26"/>
-                                        <TextBlock x:Name="HomeDiskSub" Foreground="{DynamicResource Faint}" FontSize="11" Margin="0,2,0,10"/>
+                                        <TextBlock x:Name="HomeDiskSub" Foreground="{DynamicResource Faint}" FontSize="12" Margin="0,2,0,10"/>
                                         <Grid Height="6" Background="{DynamicResource Track}">
                                             <Border x:Name="HomeDiskFill" Background="{DynamicResource Ok}" CornerRadius="3" RenderTransformOrigin="0,0.5">
                                                 <Border.RenderTransform><ScaleTransform x:Name="HomeDiskBar" ScaleX="0"/></Border.RenderTransform>
@@ -382,7 +382,7 @@
                                     <StackPanel>
                                         <TextBlock Text="LIGADO HÁ" Style="{StaticResource Label}"/>
                                         <TextBlock x:Name="HomeUpValue" Text="—" Style="{StaticResource Big}" FontSize="26"/>
-                                        <TextBlock x:Name="HomeUpSub" Foreground="{DynamicResource Faint}" FontSize="11" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                                        <TextBlock x:Name="HomeUpSub" Foreground="{DynamicResource Faint}" FontSize="12" Margin="0,2,0,0" TextWrapping="Wrap"/>
                                     </StackPanel>
                                 </Border>
                             </UniformGrid>
@@ -399,22 +399,22 @@
                                                             <Grid Margin="0,4,18,8">
                                                                 <Grid.ColumnDefinitions><ColumnDefinition Width="30"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                                                                 <Border Width="22" Height="22" CornerRadius="11" Background="{DynamicResource AccentSoft}" VerticalAlignment="Top">
-                                                                    <TextBlock Text="{Binding N}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource AccentText}"
+                                                                    <TextBlock Text="{Binding N}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentText}"
                                                                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                                                 </Border>
                                                                 <StackPanel Grid.Column="1">
                                                                     <Grid>
                                                                         <TextBlock Text="{Binding Title}" FontWeight="Medium" Margin="0,0,90,0" TextWrapping="Wrap"/>
-                                                                        <TextBlock Text="{Binding Value}" FontFamily="{StaticResource Mono}" FontSize="12" Foreground="{DynamicResource AccentText}"
+                                                                        <TextBlock Text="{Binding Value}" FontFamily="{StaticResource Mono}" FontSize="13" Foreground="{DynamicResource AccentText}"
                                                                                    HorizontalAlignment="Right"/>
                                                                     </Grid>
-                                                                    <TextBlock Text="{Binding Detail}" Foreground="{DynamicResource Muted}" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                                                    <TextBlock Text="{Binding Detail}" Foreground="{DynamicResource Muted}" FontSize="13" TextWrapping="Wrap" Margin="0,2,0,0"/>
                                                                 </StackPanel>
                                                             </Grid>
                                                         </DataTemplate>
                                                     </ItemsControl.ItemTemplate>
                                                 </ItemsControl>
-                                                <TextBlock Foreground="{DynamicResource Faint}" FontSize="11.5" TextWrapping="Wrap" Margin="0,4,0,0"
+                                                <TextBlock Foreground="{DynamicResource Faint}" FontSize="12.5" TextWrapping="Wrap" Margin="0,4,0,0"
                                                            Text="Antes de fazer qualquer coisa, ele mostra a lista e pede confirmação. Nunca apaga documentos, fotos ou programas. Para escolher o que entra, abra FERRAMENTAS › Otimização."/>
                                             </StackPanel>
                                         </Border>
@@ -432,7 +432,7 @@
                                     <Grid Margin="0,0,0,2">
                                         <StackPanel>
                                             <TextBlock Text="O QUE ESTÁ PESANDO AGORA" Style="{StaticResource Label}" Margin="0,0,0,2"/>
-                                            <TextBlock x:Name="HomeProcSum" Foreground="{DynamicResource Faint}" FontSize="11"/>
+                                            <TextBlock x:Name="HomeProcSum" Foreground="{DynamicResource Faint}" FontSize="12"/>
                                         </StackPanel>
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
                                             <RadioButton x:Name="HomeSortMem" Style="{StaticResource Chip}" GroupName="HomeSort" Content="Memória" Tag="mem"
@@ -453,7 +453,7 @@
                                                         </Grid.ColumnDefinitions>
                                                         <StackPanel Margin="0,0,12,0">
                                                             <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" FontWeight="SemiBold"/>
-                                                            <TextBlock Text="{Binding Detail}" Foreground="{DynamicResource Faint}" FontSize="11" TextTrimming="CharacterEllipsis"/>
+                                                            <TextBlock Text="{Binding Detail}" Foreground="{DynamicResource Faint}" FontSize="12" TextTrimming="CharacterEllipsis"/>
                                                             <Grid Height="3" Background="{DynamicResource Line}" Margin="0,6,0,0">
                                                                 <Border Background="{DynamicResource Muted}" HorizontalAlignment="Stretch" RenderTransformOrigin="0,0.5">
                                                                     <Border.RenderTransform><ScaleTransform ScaleX="{Binding Fraction}"/></Border.RenderTransform>
@@ -462,10 +462,10 @@
                                                         </StackPanel>
                                                         <TextBlock Grid.Column="1" Text="{Binding ValueText}" FontFamily="{StaticResource Mono}" FontSize="14"
                                                                    HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0"/>
-                                                        <Button Grid.Column="2" Style="{StaticResource OutlineButton}" Content="FECHAR" Padding="10,5" FontSize="10.5"
+                                                        <Button Grid.Column="2" Style="{StaticResource OutlineButton}" Content="FECHAR" Padding="10,5" FontSize="11.5"
                                                                 Tag="{Binding}" Click="HomeClose_Click" VerticalAlignment="Center"
                                                                 Visibility="{Binding CanClose, Converter={StaticResource BoolVis}}"/>
-                                                        <TextBlock Grid.Column="2" Text="sistema" Foreground="{DynamicResource Faint}" FontSize="11"
+                                                        <TextBlock Grid.Column="2" Text="sistema" Foreground="{DynamicResource Faint}" FontSize="12"
                                                                    HorizontalAlignment="Center" VerticalAlignment="Center"
                                                                    ToolTip="Processo do Windows ou de segurança: o LemesTech não fecha.">
                                                             <TextBlock.Style>
@@ -504,9 +504,9 @@
                                 <Grid Margin="0,0,10,8">
                                     <TextBlock Text="AÇÕES RÁPIDAS" Style="{StaticResource Label}" Margin="0"/>
                                     <Button x:Name="BtnCancelReboot" Visibility="Collapsed" Style="{StaticResource PrimaryButton}" Content="CANCELAR REINÍCIO"
-                                            Padding="12,5" FontSize="10.5" HorizontalAlignment="Right" Tag="cancelreboot" Click="HomeAction_Click"/>
+                                            Padding="12,5" FontSize="11.5" HorizontalAlignment="Right" Tag="cancelreboot" Click="HomeAction_Click"/>
                                 </Grid>
-                                <TextBlock x:Name="HomeResult" TextWrapping="Wrap" Margin="0,0,10,12" FontFamily="{StaticResource Mono}" FontSize="12"/>
+                                <TextBlock x:Name="HomeResult" TextWrapping="Wrap" Margin="0,0,10,12" FontFamily="{StaticResource Mono}" FontSize="13"/>
                                 <UniformGrid x:Name="HomeActions" Columns="4">
                                     <UniformGrid.Resources>
                                         <Style TargetType="TextBlock" x:Key="TileIcon">
@@ -516,7 +516,7 @@
                                         </Style>
                                         <Style TargetType="TextBlock" x:Key="TileDesc">
                                             <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
-                                            <Setter Property="FontSize" Value="11.5"/>
+                                            <Setter Property="FontSize" Value="12.5"/>
                                             <Setter Property="TextWrapping" Value="Wrap"/>
                                             <Setter Property="Margin" Value="0,3,0,0"/>
                                         </Style>
@@ -572,7 +572,7 @@
                                         <CheckBox x:Name="ChkAutoRam" Click="ChkAutoRam_Click" VerticalAlignment="Top" Margin="0,1,12,0"/>
                                         <StackPanel Grid.Column="1">
                                             <TextBlock x:Name="ChkAutoRamText" Text="Limpar a memória sozinho" FontWeight="SemiBold" TextWrapping="Wrap"/>
-                                            <TextBlock Foreground="{DynamicResource Muted}" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,0"
+                                            <TextBlock Foreground="{DynamicResource Muted}" FontSize="13" TextWrapping="Wrap" Margin="0,2,0,0"
                                                        Text="Enquanto o LemesTech estiver aberto (ele inicia minimizado com o Windows). No máximo uma vez a cada 10 minutos."/>
                                         </StackPanel>
                                     </Grid>
@@ -581,7 +581,7 @@
                                         <CheckBox x:Name="ChkAutoUpdate" Click="ChkAutoUpdate_Click" VerticalAlignment="Top" Margin="0,1,12,0"/>
                                         <StackPanel Grid.Column="1">
                                             <TextBlock Text="Atualizar o LemesTech sozinho" FontWeight="SemiBold"/>
-                                            <TextBlock Foreground="{DynamicResource Muted}" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,0"
+                                            <TextBlock Foreground="{DynamicResource Muted}" FontSize="13" TextWrapping="Wrap" Margin="0,2,0,0"
                                                        Text="Ao ligar o PC, instala a versão nova em silêncio. Com o programa aberto, só avisa aqui em cima."/>
                                         </StackPanel>
                                     </Grid>
@@ -591,9 +591,9 @@
                                 <StackPanel>
                                     <TextBlock Text="ATUALIZAÇÕES DO LEMESTECH" Style="{StaticResource Label}"/>
                                     <TextBlock x:Name="HomeVersion" FontFamily="{StaticResource Mono}" Margin="0,4,0,4"/>
-                                    <TextBlock x:Name="HomeUpdateStatus" Foreground="{DynamicResource Muted}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,12"
+                                    <TextBlock x:Name="HomeUpdateStatus" Foreground="{DynamicResource Muted}" FontSize="13" TextWrapping="Wrap" Margin="0,0,0,12"
                                                Text="A verificação roda sozinha ao abrir e a cada 6 horas."/>
-                                    <Button x:Name="BtnCheckUpdate" Style="{StaticResource OutlineButton}" Content="PROCURAR ATUALIZAÇÃO" Padding="14,7" FontSize="11"
+                                    <Button x:Name="BtnCheckUpdate" Style="{StaticResource OutlineButton}" Content="PROCURAR ATUALIZAÇÃO" Padding="14,7" FontSize="12"
                                             HorizontalAlignment="Left" Click="BtnCheckUpdate_Click"/>
                                 </StackPanel>
                             </Border>
@@ -609,13 +609,13 @@
                             <StackPanel>
                                 <TextBlock Text="Jogos e FPS" Style="{StaticResource H1}"/>
                                 <TextBlock x:Name="GameMonitorInfo" Style="{StaticResource Sub}" TextWrapping="Wrap" Margin="0,4,320,0"/>
-                                <TextBlock x:Name="GameResult" Foreground="{DynamicResource AccentText}" FontSize="12.5" TextWrapping="Wrap" Margin="0,6,320,0"/>
+                                <TextBlock x:Name="GameResult" Foreground="{DynamicResource AccentText}" FontSize="13.5" TextWrapping="Wrap" Margin="0,6,320,0"/>
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
                                 <Border Style="{StaticResource Pill}" VerticalAlignment="Center" Margin="0,0,10,0">
                                     <StackPanel Orientation="Horizontal">
                                         <Ellipse x:Name="GameStatusDot" Width="8" Height="8" Fill="{DynamicResource Faint}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <TextBlock x:Name="GameStatusText" Text="Nenhum jogo na tela" FontSize="12.5"/>
+                                        <TextBlock x:Name="GameStatusText" Text="Nenhum jogo na tela" FontSize="13.5"/>
                                     </StackPanel>
                                 </Border>
                                 <Button x:Name="BtnGameMode" Style="{StaticResource PrimaryButton}" Content="MODO JOGO" Padding="22,10" Click="BtnGameMode_Click"
@@ -634,23 +634,23 @@
                             </Grid.ColumnDefinitions>
                             <Border CornerRadius="14" Background="{DynamicResource Accent}" Padding="22,16" Margin="0,0,12,0">
                                 <StackPanel>
-                                    <TextBlock Text="FPS AGORA" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource AccentInk}" Opacity="0.75"/>
+                                    <TextBlock Text="FPS AGORA" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource AccentInk}" Opacity="0.75"/>
                                     <TextBlock x:Name="GameFps" Text="—" FontSize="52" FontWeight="Light" Foreground="{DynamicResource AccentInk}" Margin="0,-2,0,-4"/>
-                                    <TextBlock x:Name="GameFpsSub" FontSize="12" Foreground="{DynamicResource AccentInk}" Opacity="0.75" TextWrapping="Wrap"/>
+                                    <TextBlock x:Name="GameFpsSub" FontSize="13" Foreground="{DynamicResource AccentInk}" Opacity="0.75" TextWrapping="Wrap"/>
                                 </StackPanel>
                             </Border>
                             <Border Grid.Column="1" Style="{StaticResource CardBorder}" Padding="18,16" Margin="0,0,12,0">
                                 <StackPanel>
                                     <TextBlock Text="1% LOW" Style="{StaticResource Label}" ToolTip="FPS dos 1% piores frames: quanto mais perto da média, mais liso."/>
                                     <TextBlock x:Name="GameLow1" Text="—" Style="{StaticResource Big}"/>
-                                    <TextBlock Text="FPS nos piores momentos" Foreground="{DynamicResource Faint}" FontSize="11"/>
+                                    <TextBlock Text="FPS nos piores momentos" Foreground="{DynamicResource Faint}" FontSize="12"/>
                                 </StackPanel>
                             </Border>
                             <Border Grid.Column="2" Style="{StaticResource CardBorder}" Padding="18,16" Margin="0,0,12,0">
                                 <StackPanel>
                                     <TextBlock Text="0,1% LOW" Style="{StaticResource Label}"/>
                                     <TextBlock x:Name="GameLow01" Text="—" Style="{StaticResource Big}"/>
-                                    <TextBlock Text="os picos de travada" Foreground="{DynamicResource Faint}" FontSize="11"/>
+                                    <TextBlock Text="os picos de travada" Foreground="{DynamicResource Faint}" FontSize="12"/>
                                 </StackPanel>
                             </Border>
                             <Border Grid.Column="3" Style="{StaticResource CardBorder}" Padding="18,16" Margin="0,0,12,0">
@@ -660,14 +660,14 @@
                                         <TextBlock x:Name="GameFrameMs" Text="—" Style="{StaticResource Big}"/>
                                         <TextBlock Text=" ms" Foreground="{DynamicResource Muted}" VerticalAlignment="Bottom" Margin="0,0,0,5"/>
                                     </StackPanel>
-                                    <TextBlock Text="tempo de cada frame" Foreground="{DynamicResource Faint}" FontSize="11"/>
+                                    <TextBlock Text="tempo de cada frame" Foreground="{DynamicResource Faint}" FontSize="12"/>
                                 </StackPanel>
                             </Border>
                             <Border Grid.Column="4" Style="{StaticResource CardBorder}" Padding="18,16">
                                 <StackPanel>
                                     <TextBlock Text="ENGASGOS" Style="{StaticResource Label}" ToolTip="Frames que demoraram mais de 2,5x o normal (e mais de 25 ms)."/>
                                     <TextBlock x:Name="GameStutter" Text="—" Style="{StaticResource Big}"/>
-                                    <TextBlock Text="na sessão" Foreground="{DynamicResource Faint}" FontSize="11"/>
+                                    <TextBlock Text="na sessão" Foreground="{DynamicResource Faint}" FontSize="12"/>
                                 </StackPanel>
                             </Border>
                         </Grid>
@@ -682,21 +682,21 @@
                                 <StackPanel>
                                     <TextBlock Text="PROCESSADOR" Style="{StaticResource Label}"/>
                                     <TextBlock x:Name="GameCpuT" Text="—" Style="{StaticResource Big}"/>
-                                    <TextBlock x:Name="GameCpuL" Foreground="{DynamicResource Faint}" FontSize="11"/>
+                                    <TextBlock x:Name="GameCpuL" Foreground="{DynamicResource Faint}" FontSize="12"/>
                                 </StackPanel>
                             </Border>
                             <Border Grid.Column="1" Style="{StaticResource CardBorder}" Padding="18,16" Margin="0,0,12,0">
                                 <StackPanel>
                                     <TextBlock Text="PLACA DE VÍDEO" Style="{StaticResource Label}"/>
                                     <TextBlock x:Name="GameGpuT" Text="—" Style="{StaticResource Big}"/>
-                                    <TextBlock x:Name="GameGpuL" Foreground="{DynamicResource Faint}" FontSize="11"/>
+                                    <TextBlock x:Name="GameGpuL" Foreground="{DynamicResource Faint}" FontSize="12"/>
                                 </StackPanel>
                             </Border>
                             <Border Grid.Column="2" Style="{StaticResource CardBorder}" Padding="18,16">
                                 <StackPanel>
                                     <TextBlock Text="O QUE ESTÁ SEGURANDO O FPS" Style="{StaticResource Label}"/>
                                     <TextBlock x:Name="GameLimit" Text="—" Style="{StaticResource Big}"/>
-                                    <TextBlock x:Name="GameLimitSub" Foreground="{DynamicResource Faint}" FontSize="11" TextWrapping="Wrap"/>
+                                    <TextBlock x:Name="GameLimitSub" Foreground="{DynamicResource Faint}" FontSize="12" TextWrapping="Wrap"/>
                                 </StackPanel>
                             </Border>
                         </Grid>
@@ -712,7 +712,7 @@
                                 <StackPanel>
                                     <TextBlock Text="FRAMETIME AO VIVO" Style="{StaticResource Label}" Margin="0,0,0,2"/>
                                     <TextBlock Text="Cada barra é um frame (últimos ~120). Barras baixas e iguais = jogo liso; vermelhas = engasgo."
-                                               Foreground="{DynamicResource Faint}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                                               Foreground="{DynamicResource Faint}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,12"/>
                                     <Canvas x:Name="GameFrameChart" Height="170" ClipToBounds="True" SizeChanged="GameChart_SizeChanged"/>
                                 </StackPanel>
                             </Border>
@@ -730,10 +730,10 @@
                         <Border Style="{StaticResource CardBorder}" Padding="22,18" Margin="0,0,0,16">
                             <StackPanel>
                                 <TextBlock x:Name="GameSessTitle" Text="ANÁLISE DA SESSÃO" Style="{StaticResource Label}" Margin="0,0,0,2"/>
-                                <TextBlock x:Name="GameSessSub" Foreground="{DynamicResource Faint}" FontSize="11" Margin="0,0,0,14"/>
+                                <TextBlock x:Name="GameSessSub" Foreground="{DynamicResource Faint}" FontSize="12" Margin="0,0,0,14"/>
                                 <UniformGrid Columns="8" Margin="0,0,0,16">
                                     <UniformGrid.Resources>
-                                        <Style TargetType="TextBlock" x:Key="SL"><Setter Property="FontSize" Value="10.5"/><Setter Property="FontWeight" Value="Medium"/><Setter Property="Foreground" Value="{DynamicResource Muted}"/></Style>
+                                        <Style TargetType="TextBlock" x:Key="SL"><Setter Property="FontSize" Value="11.5"/><Setter Property="FontWeight" Value="Medium"/><Setter Property="Foreground" Value="{DynamicResource Muted}"/></Style>
                                         <Style TargetType="TextBlock" x:Key="SV"><Setter Property="FontSize" Value="22"/><Setter Property="FontWeight" Value="Light"/><Setter Property="Margin" Value="0,2,0,0"/></Style>
                                     </UniformGrid.Resources>
                                     <StackPanel><TextBlock Text="FPS MÉDIO" Style="{StaticResource SL}"/><TextBlock x:Name="SessAvg" Text="—" Style="{StaticResource SV}" Foreground="{DynamicResource AccentText}"/></StackPanel>
@@ -748,16 +748,16 @@
                                 <Canvas x:Name="GameFpsChart" Height="180" ClipToBounds="True" SizeChanged="GameChart_SizeChanged"/>
                                 <StackPanel Orientation="Horizontal" Margin="0,8,0,14">
                                     <Rectangle Width="14" Height="3" Fill="{DynamicResource Accent}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                                    <TextBlock Text="FPS" Foreground="{DynamicResource Muted}" FontSize="11"/>
+                                    <TextBlock Text="FPS" Foreground="{DynamicResource Muted}" FontSize="12"/>
                                 </StackPanel>
                                 <Canvas x:Name="GameTempChart" Height="110" ClipToBounds="True" SizeChanged="GameChart_SizeChanged"/>
                                 <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
                                     <Rectangle Width="14" Height="3" Fill="{DynamicResource Data4}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                                    <TextBlock Text="CPU °C" Foreground="{DynamicResource Muted}" FontSize="11" Margin="0,0,16,0"/>
+                                    <TextBlock Text="CPU °C" Foreground="{DynamicResource Muted}" FontSize="12" Margin="0,0,16,0"/>
                                     <Rectangle Width="14" Height="3" Fill="{DynamicResource Data3}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                                    <TextBlock Text="GPU °C" Foreground="{DynamicResource Muted}" FontSize="11" Margin="0,0,16,0"/>
+                                    <TextBlock Text="GPU °C" Foreground="{DynamicResource Muted}" FontSize="12" Margin="0,0,16,0"/>
                                     <Line X1="0" X2="14" Stroke="{DynamicResource Danger}" StrokeDashArray="3 2" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                                    <TextBlock Text="85 °C" Foreground="{DynamicResource Muted}" FontSize="11"/>
+                                    <TextBlock Text="85 °C" Foreground="{DynamicResource Muted}" FontSize="12"/>
                                 </StackPanel>
                             </StackPanel>
                         </Border>
@@ -768,13 +768,13 @@
                             <Border Style="{StaticResource CardBorder}" Padding="22,18" VerticalAlignment="Top">
                                 <StackPanel>
                                     <TextBlock Text="SESSÕES GRAVADAS" Style="{StaticResource Label}" Margin="0,0,0,2"/>
-                                    <TextBlock x:Name="GameHistorySum" Foreground="{DynamicResource Faint}" FontSize="11" Margin="0,0,0,10"/>
+                                    <TextBlock x:Name="GameHistorySum" Foreground="{DynamicResource Faint}" FontSize="12" Margin="0,0,0,10"/>
                                     <Grid Margin="10,0,10,6">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*"/><ColumnDefinition Width="120"/><ColumnDefinition Width="90"/>
                                             <ColumnDefinition Width="70"/><ColumnDefinition Width="80"/><ColumnDefinition Width="100"/><ColumnDefinition Width="140"/>
                                         </Grid.ColumnDefinitions>
-                                        <Grid.Resources><Style TargetType="TextBlock"><Setter Property="FontSize" Value="10.5"/><Setter Property="FontWeight" Value="Medium"/><Setter Property="Foreground" Value="{DynamicResource Faint}"/></Style></Grid.Resources>
+                                        <Grid.Resources><Style TargetType="TextBlock"><Setter Property="FontSize" Value="11.5"/><Setter Property="FontWeight" Value="Medium"/><Setter Property="Foreground" Value="{DynamicResource Faint}"/></Style></Grid.Resources>
                                         <TextBlock Text="JOGO"/><TextBlock Grid.Column="1" Text="QUANDO"/><TextBlock Grid.Column="2" Text="TEMPO"/>
                                         <TextBlock Grid.Column="3" Text="FPS"/><TextBlock Grid.Column="4" Text="1% LOW"/><TextBlock Grid.Column="5" Text="CPU/GPU"/><TextBlock Grid.Column="6" Text="LIMITE"/>
                                     </Grid>
@@ -790,12 +790,12 @@
                                                             <ColumnDefinition Width="70"/><ColumnDefinition Width="80"/><ColumnDefinition Width="100"/><ColumnDefinition Width="140"/>
                                                         </Grid.ColumnDefinitions>
                                                         <TextBlock Text="{Binding Game}" FontWeight="Medium" TextTrimming="CharacterEllipsis" Margin="0,0,8,0"/>
-                                                        <TextBlock Grid.Column="1" Text="{Binding When}" Foreground="{DynamicResource Muted}" FontFamily="{StaticResource Mono}" FontSize="12"/>
-                                                        <TextBlock Grid.Column="2" Text="{Binding Duration}" Foreground="{DynamicResource Muted}" FontSize="12.5"/>
+                                                        <TextBlock Grid.Column="1" Text="{Binding When}" Foreground="{DynamicResource Muted}" FontFamily="{StaticResource Mono}" FontSize="13"/>
+                                                        <TextBlock Grid.Column="2" Text="{Binding Duration}" Foreground="{DynamicResource Muted}" FontSize="13.5"/>
                                                         <TextBlock Grid.Column="3" Text="{Binding Fps}" Foreground="{DynamicResource AccentText}" FontFamily="{StaticResource Mono}"/>
                                                         <TextBlock Grid.Column="4" Text="{Binding Low}" FontFamily="{StaticResource Mono}"/>
-                                                        <TextBlock Grid.Column="5" Text="{Binding Temps}" Foreground="{DynamicResource Muted}" FontFamily="{StaticResource Mono}" FontSize="12"/>
-                                                        <TextBlock Grid.Column="6" Text="{Binding Limit}" Foreground="{DynamicResource Muted}" FontSize="12.5" TextTrimming="CharacterEllipsis"/>
+                                                        <TextBlock Grid.Column="5" Text="{Binding Temps}" Foreground="{DynamicResource Muted}" FontFamily="{StaticResource Mono}" FontSize="13"/>
+                                                        <TextBlock Grid.Column="6" Text="{Binding Limit}" Foreground="{DynamicResource Muted}" FontSize="13.5" TextTrimming="CharacterEllipsis"/>
                                                     </Grid>
                                                 </Button>
                                             </DataTemplate>
@@ -808,9 +808,9 @@
                                     <Grid Margin="0,0,0,10">
                                         <StackPanel>
                                             <TextBlock Text="JOGOS INSTALADOS" Style="{StaticResource Label}" Margin="0,0,0,2"/>
-                                            <TextBlock x:Name="GameLibSum" Foreground="{DynamicResource Faint}" FontSize="11"/>
+                                            <TextBlock x:Name="GameLibSum" Foreground="{DynamicResource Faint}" FontSize="12"/>
                                         </StackPanel>
-                                        <Button Style="{StaticResource OutlineButton}" Content="ATUALIZAR" Padding="10,4" FontSize="10.5"
+                                        <Button Style="{StaticResource OutlineButton}" Content="ATUALIZAR" Padding="10,4" FontSize="11.5"
                                                 HorizontalAlignment="Right" VerticalAlignment="Top" Click="BtnLibRefresh_Click"/>
                                     </Grid>
                                     <ScrollViewer MaxHeight="360" VerticalScrollBarVisibility="Auto">
@@ -822,7 +822,7 @@
                                                             <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                                             <StackPanel Margin="0,0,10,0">
                                                                 <TextBlock Text="{Binding Name}" FontWeight="Medium" TextTrimming="CharacterEllipsis"/>
-                                                                <TextBlock Foreground="{DynamicResource Faint}" FontSize="11" TextTrimming="CharacterEllipsis">
+                                                                <TextBlock Foreground="{DynamicResource Faint}" FontSize="12" TextTrimming="CharacterEllipsis">
                                                                     <Run Text="{Binding Store, Mode=OneWay}"/><Run Text=" · "/><Run Text="{Binding Stats, Mode=OneWay}"/>
                                                                 </TextBlock>
                                                                 <Grid Height="3" Background="{DynamicResource Track}" Margin="0,6,0,0">
@@ -831,7 +831,7 @@
                                                                     </Border>
                                                                 </Grid>
                                                             </StackPanel>
-                                                            <Button Grid.Column="1" Style="{StaticResource OutlineButton}" Content="JOGAR" Padding="12,5" FontSize="10.5"
+                                                            <Button Grid.Column="1" Style="{StaticResource OutlineButton}" Content="JOGAR" Padding="12,5" FontSize="11.5"
                                                                     Tag="{Binding}" Click="GamePlay_Click" VerticalAlignment="Center"/>
                                                         </Grid>
                                                     </Border>
@@ -862,7 +862,7 @@
                                     <Grid>
                                         <StackPanel>
                                             <TextBlock x:Name="DashChartLabel" Text="CPU · TEMPERATURA" Style="{StaticResource Label}" Margin="0,0,0,4"/>
-                                            <TextBlock x:Name="DashChartDelta" Foreground="{DynamicResource Muted}" FontSize="12"/>
+                                            <TextBlock x:Name="DashChartDelta" Foreground="{DynamicResource Muted}" FontSize="13"/>
                                             <TextBlock x:Name="DashChartValue" Text="—" Style="{StaticResource Hero}" FontFamily="{StaticResource Mono}" Margin="0,6,0,0"/>
                                         </StackPanel>
                                         <StackPanel HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,0,6">
@@ -886,9 +886,9 @@
                                     <Canvas x:Name="DashChart" Height="210" ClipToBounds="True" SizeChanged="DashChart_SizeChanged"/>
                                     <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
                                         <Rectangle Width="14" Height="2" Fill="{DynamicResource Accent}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                                        <TextBlock Text="CPU" Foreground="{DynamicResource Muted}" FontSize="11" Margin="0,0,16,0"/>
+                                        <TextBlock Text="CPU" Foreground="{DynamicResource Muted}" FontSize="12" Margin="0,0,16,0"/>
                                         <Line X1="0" X2="14" Stroke="{DynamicResource Data2}" StrokeDashArray="3 2" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                                        <TextBlock Text="GPU" Foreground="{DynamicResource Muted}" FontSize="11"/>
+                                        <TextBlock Text="GPU" Foreground="{DynamicResource Muted}" FontSize="12"/>
                                     </StackPanel>
                                 </StackPanel>
                             </Border>
@@ -902,10 +902,10 @@
                                         <TextBlock Text="DESEMPENHO · BENCH" Style="{StaticResource Label}" Margin="0,0,0,4"/>
                                         <Grid>
                                             <TextBlock x:Name="DashScore" Text="—" Style="{StaticResource Hero}" FontFamily="{StaticResource Mono}"/>
-                                            <TextBlock x:Name="DashScoreDelta" Foreground="{DynamicResource Muted}" FontSize="12"
+                                            <TextBlock x:Name="DashScoreDelta" Foreground="{DynamicResource Muted}" FontSize="13"
                                                        HorizontalAlignment="Right" VerticalAlignment="Center"/>
                                         </Grid>
-                                        <TextBlock x:Name="DashScoreSub" Text="multi-core · nenhum teste ainda" Foreground="{DynamicResource Faint}" FontSize="11" Margin="0,2,0,0"/>
+                                        <TextBlock x:Name="DashScoreSub" Text="multi-core · nenhum teste ainda" Foreground="{DynamicResource Faint}" FontSize="12" Margin="0,2,0,0"/>
                                         <Border Height="1" Background="{DynamicResource Line}" Margin="0,16"/>
                                         <ItemsControl x:Name="DashScores" ItemTemplate="{StaticResource KeyValueRow}"/>
                                         <!-- Caixa interna, como o widget de troca da referência -->
@@ -962,12 +962,12 @@
                                                     </Grid.ColumnDefinitions>
                                                     <StackPanel Orientation="Horizontal">
                                                         <Border Width="28" Height="28" CornerRadius="8" Background="{DynamicResource Hover}" Margin="0,0,12,0">
-                                                            <TextBlock Text="{Binding Icon}" FontFamily="{StaticResource Icons}" FontSize="13"
+                                                            <TextBlock Text="{Binding Icon}" FontFamily="{StaticResource Icons}" FontSize="14"
                                                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                                         </Border>
                                                         <StackPanel VerticalAlignment="Center">
-                                                            <TextBlock Text="{Binding Name}" FontSize="13"/>
-                                                            <TextBlock Text="{Binding Model}" Foreground="{DynamicResource Faint}" FontSize="11" TextTrimming="CharacterEllipsis"/>
+                                                            <TextBlock Text="{Binding Name}" FontSize="14"/>
+                                                            <TextBlock Text="{Binding Model}" Foreground="{DynamicResource Faint}" FontSize="12" TextTrimming="CharacterEllipsis"/>
                                                         </StackPanel>
                                                     </StackPanel>
                                                     <TextBlock Grid.Column="1" Text="{Binding Temp}" FontFamily="{StaticResource Mono}" VerticalAlignment="Center"/>
@@ -999,7 +999,7 @@
                                 <StackPanel>
                                     <TextBlock Text="MEMÓRIA E DISCO" Style="{StaticResource Label}" Margin="0,0,0,4"/>
                                     <TextBlock x:Name="DashMemHero" Text="—" Style="{StaticResource Hero}" FontFamily="{StaticResource Mono}" FontSize="28"/>
-                                    <TextBlock x:Name="DashMemSub" Foreground="{DynamicResource Faint}" FontSize="11" Margin="0,2,0,8"/>
+                                    <TextBlock x:Name="DashMemSub" Foreground="{DynamicResource Faint}" FontSize="12" Margin="0,2,0,8"/>
                                     <Canvas x:Name="DashRings" Width="190" Height="190" HorizontalAlignment="Center" Margin="0,4,0,8"/>
                                     <ItemsControl x:Name="DashRingLegend">
                                         <ItemsControl.ItemTemplate>
@@ -1007,9 +1007,9 @@
                                                 <Grid Margin="0,3">
                                                     <StackPanel Orientation="Horizontal">
                                                         <Ellipse Width="8" Height="8" Fill="{Binding Swatch}" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                                                        <TextBlock Text="{Binding Label}" Foreground="{DynamicResource Muted}" FontSize="12"/>
+                                                        <TextBlock Text="{Binding Label}" Foreground="{DynamicResource Muted}" FontSize="13"/>
                                                     </StackPanel>
-                                                    <TextBlock Text="{Binding Value}" FontFamily="{StaticResource Mono}" FontSize="12" HorizontalAlignment="Right"/>
+                                                    <TextBlock Text="{Binding Value}" FontFamily="{StaticResource Mono}" FontSize="13" HorizontalAlignment="Right"/>
                                                 </Grid>
                                             </DataTemplate>
                                         </ItemsControl.ItemTemplate>
@@ -1022,7 +1022,7 @@
                                 <StackPanel>
                                     <TextBlock Text="Eventos recentes" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,10"/>
                                     <TextBlock x:Name="DashEventsEmpty" Text="Nada ainda. Benchmarks, testes e dispositivos conectados aparecem aqui."
-                                               Foreground="{DynamicResource Faint}" TextWrapping="Wrap" FontSize="12"/>
+                                               Foreground="{DynamicResource Faint}" TextWrapping="Wrap" FontSize="13"/>
                                     <ItemsControl x:Name="DashEvents">
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
@@ -1039,11 +1039,11 @@
                                                         </Border>
                                                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                                             <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
-                                                            <TextBlock Text="{Binding Detail}" Foreground="{DynamicResource Muted}" FontSize="12" TextTrimming="CharacterEllipsis"/>
+                                                            <TextBlock Text="{Binding Detail}" Foreground="{DynamicResource Muted}" FontSize="13" TextTrimming="CharacterEllipsis"/>
                                                         </StackPanel>
                                                         <StackPanel Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="10,0,0,0">
                                                             <TextBlock Text="{Binding Value}" FontFamily="{StaticResource Mono}" FontWeight="SemiBold" HorizontalAlignment="Right"/>
-                                                            <TextBlock Text="{Binding When}" Foreground="{DynamicResource Muted}" FontSize="11" HorizontalAlignment="Right"/>
+                                                            <TextBlock Text="{Binding When}" Foreground="{DynamicResource Muted}" FontSize="12" HorizontalAlignment="Right"/>
                                                         </StackPanel>
                                                     </Grid>
                                                 </Border>
@@ -1073,7 +1073,7 @@
                                                                        Margin="0,0,12,0" VerticalAlignment="Top"/>
                                                             <StackPanel Grid.Column="1">
                                                                 <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap"/>
-                                                                <TextBlock Text="{Binding Detail}" Foreground="{DynamicResource Muted}" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                                                <TextBlock Text="{Binding Detail}" Foreground="{DynamicResource Muted}" FontSize="13" TextWrapping="Wrap" Margin="0,2,0,0"/>
                                                             </StackPanel>
                                                         </Grid>
                                                     </Border>
@@ -1131,7 +1131,7 @@
                                     <StackPanel x:Name="DrivesPanel" Visibility="Collapsed" Margin="0,4,0,8">
                                         <Grid Margin="0,0,0,10">
                                             <TextBlock Text="UNIDADES" Style="{StaticResource Label}" Margin="0"/>
-                                            <TextBlock x:Name="DrivesSummary" Foreground="{DynamicResource Muted}" FontSize="12" HorizontalAlignment="Right"/>
+                                            <TextBlock x:Name="DrivesSummary" Foreground="{DynamicResource Muted}" FontSize="13" HorizontalAlignment="Right"/>
                                         </Grid>
                                         <ItemsControl x:Name="DriveCards">
                                             <ItemsControl.ItemsPanel>
@@ -1157,8 +1157,8 @@
                                                             </Grid>
                                                             <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                                                 <TextBlock Text="{Binding Title}" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
-                                                                <TextBlock Text="{Binding Sizes}" Foreground="{DynamicResource Muted}" FontSize="12" Margin="0,4,0,0" TextWrapping="Wrap"/>
-                                                                <TextBlock Text="{Binding Meta}" Foreground="{DynamicResource Faint}" FontSize="11" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                                                <TextBlock Text="{Binding Sizes}" Foreground="{DynamicResource Muted}" FontSize="13" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                                                <TextBlock Text="{Binding Meta}" Foreground="{DynamicResource Faint}" FontSize="12" Margin="0,4,0,0" TextWrapping="Wrap"/>
                                                             </StackPanel>
                                                         </Grid>
                                                     </Border>
@@ -1195,7 +1195,7 @@
                                             <Grid>
                                                 <StackPanel Margin="0,0,130,0">
                                                     <TextBlock Text="{Binding Title}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
-                                                    <TextBlock Text="{Binding Meta}" Foreground="{DynamicResource Muted}" FontSize="12" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                                                    <TextBlock Text="{Binding Meta}" Foreground="{DynamicResource Muted}" FontSize="13" Margin="0,3,0,0" TextWrapping="Wrap"/>
                                                 </StackPanel>
                                                 <Border HorizontalAlignment="Right" VerticalAlignment="Top" BorderBrush="{DynamicResource Fg}" BorderThickness="1" Padding="12,4">
                                                     <Border.Style>
@@ -1208,7 +1208,7 @@
                                                             </Style.Triggers>
                                                         </Style>
                                                     </Border.Style>
-                                                    <TextBlock Text="{Binding VerdictText}" FontSize="11" FontWeight="SemiBold">
+                                                    <TextBlock Text="{Binding VerdictText}" FontSize="12" FontWeight="SemiBold">
                                                         <TextBlock.Style>
                                                             <Style TargetType="TextBlock">
                                                                 <Setter Property="Foreground" Value="{DynamicResource Fg}"/>
@@ -1233,7 +1233,7 @@
                                                     <DataTemplate>
                                                         <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="0,8,16,8">
                                                             <StackPanel>
-                                                                <TextBlock Text="{Binding Key}" Foreground="{DynamicResource Muted}" FontSize="11"/>
+                                                                <TextBlock Text="{Binding Key}" Foreground="{DynamicResource Muted}" FontSize="12"/>
                                                                 <TextBlock Text="{Binding Value}" FontFamily="{StaticResource Mono}" TextWrapping="Wrap" Margin="0,2,0,0"/>
                                                             </StackPanel>
                                                         </Border>
@@ -1246,7 +1246,7 @@
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
 
-                        <TextBlock Foreground="{DynamicResource Faint}" FontSize="11" TextWrapping="Wrap">
+                        <TextBlock Foreground="{DynamicResource Faint}" FontSize="12" TextWrapping="Wrap">
                             Os dados vêm do Windows (S.M.A.R.T. e API de armazenamento) e dos sensores do disco. Pendrives e alguns HDs externos
                             não informam saúde. O veredito é uma estimativa: faça backup de qualquer disco com aviso, não só dos críticos.
                         </TextBlock>
@@ -1265,7 +1265,7 @@
                                     HorizontalAlignment="Right" VerticalAlignment="Top" Click="BtnEnergyRefresh_Click"/>
                         </Grid>
                         <ItemsControl x:Name="EnergyCards" ItemTemplate="{StaticResource CardTemplate}"/>
-                        <TextBlock Foreground="{DynamicResource Faint}" FontSize="11" TextWrapping="Wrap">
+                        <TextBlock Foreground="{DynamicResource Faint}" FontSize="12" TextWrapping="Wrap">
                             Os dados vêm do Windows (WMI). Alguns notebooks não informam ciclos de carga ou a capacidade de projeto.
                             O consumo mostrado vem dos sensores de CPU e GPU, não da fonte (PSU) do PC.
                         </TextBlock>
@@ -1290,7 +1290,7 @@
                         </Grid>
                         <TextBlock x:Name="NetStatus" Text="Pronto. O teste leva cerca de 30 segundos." Foreground="{DynamicResource Muted}" TextWrapping="Wrap" Margin="0,0,0,16"/>
                         <ItemsControl x:Name="NetCards" ItemTemplate="{StaticResource CardTemplate}"/>
-                        <TextBlock Foreground="{DynamicResource Faint}" FontSize="11" TextWrapping="Wrap">
+                        <TextBlock Foreground="{DynamicResource Faint}" FontSize="12" TextWrapping="Wrap">
                             O teste envia pacotes de ping ao roteador e aos DNS públicos 1.1.1.1 e 8.8.8.8 e baixa/envia dados de teste do servidor público
                             speed.cloudflare.com (cerca de 100 MB no total). Feche downloads, streaming e jogos antes para um resultado fiel.
                         </TextBlock>
@@ -1323,7 +1323,7 @@
                                         <DataTemplate>
                                             <StackPanel Margin="0,12,0,0">
                                                 <TextBlock Text="{Binding GpuName}" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap"/>
-                                                <TextBlock Foreground="{DynamicResource Muted}" FontSize="12" Margin="0,2,0,0">
+                                                <TextBlock Foreground="{DynamicResource Muted}" FontSize="13" Margin="0,2,0,0">
                                                     <Run Text="Instalado: "/><Run Text="{Binding Installed, Mode=OneWay}"/>
                                                     <Run Text="  ·  Mais recente: "/><Run Text="{Binding Latest, Mode=OneWay}"/>
                                                 </TextBlock>
@@ -1337,7 +1337,7 @@
                                     <Button x:Name="BtnDrvInstall" Style="{StaticResource PrimaryButton}" Content="BAIXAR E INSTALAR" Padding="18,8" Margin="0,0,10,8" Click="BtnDrvInstall_Click" IsEnabled="False"/>
                                     <Button x:Name="BtnDrvGpuPage" Style="{StaticResource OutlineButton}" Content="ABRIR PÁGINA OFICIAL" Padding="18,8" Margin="0,0,10,8" Click="BtnDrvGpuPage_Click"/>
                                 </WrapPanel>
-                                <TextBlock Foreground="{DynamicResource Faint}" FontSize="11" TextWrapping="Wrap">
+                                <TextBlock Foreground="{DynamicResource Faint}" FontSize="12" TextWrapping="Wrap">
                                     NVIDIA: o instalador é baixado do servidor oficial, a assinatura digital é conferida e um ponto de restauração é criado antes de abrir.
                                     AMD: o programa procura o instalador na página oficial do seu modelo (RX série 4000 a 9000); se o site bloquear, use ABRIR PÁGINA OFICIAL. Intel: só a página oficial.
                                 </TextBlock>
@@ -1350,7 +1350,7 @@
                                 <TextBlock x:Name="DrvBoard" Margin="0,10,0,0" TextWrapping="Wrap"/>
                                 <Button x:Name="BtnDrvBoardPage" Style="{StaticResource OutlineButton}" Content="ABRIR SUPORTE DO FABRICANTE" Padding="18,8" Margin="0,14,0,8"
                                         HorizontalAlignment="Left" Click="BtnDrvBoardPage_Click" IsEnabled="False"/>
-                                <TextBlock Foreground="{DynamicResource Faint}" FontSize="11" TextWrapping="Wrap">
+                                <TextBlock Foreground="{DynamicResource Faint}" FontSize="12" TextWrapping="Wrap">
                                     ASUS, MSI, Gigabyte e outros não têm API pública de versões. Abrimos o suporte oficial do fabricante detectado
                                     (chipset, áudio, rede, BIOS). Se a página não abrir no seu modelo, digite o modelo mostrado acima na busca do site.
                                 </TextBlock>
@@ -1391,11 +1391,11 @@
                                                 </Grid.ColumnDefinitions>
                                                 <StackPanel>
                                                     <TextBlock Text="{Binding Device}" TextWrapping="Wrap"/>
-                                                    <TextBlock Foreground="{DynamicResource Muted}" FontSize="11">
+                                                    <TextBlock Foreground="{DynamicResource Muted}" FontSize="12">
                                                         <Run Text="{Binding Class, Mode=OneWay}"/><Run Text=" · "/><Run Text="{Binding Vendor, Mode=OneWay}"/>
                                                     </TextBlock>
                                                 </StackPanel>
-                                                <TextBlock Grid.Column="1" Foreground="{DynamicResource Muted}" FontSize="11" TextAlignment="Right" Margin="12,0,0,0">
+                                                <TextBlock Grid.Column="1" Foreground="{DynamicResource Muted}" FontSize="12" TextAlignment="Right" Margin="12,0,0,0">
                                                     <Run Text="{Binding Version, Mode=OneWay}"/><LineBreak/><Run Text="{Binding Date, Mode=OneWay}"/><Run Text=" · "/><Run Text="{Binding SignedText, Mode=OneWay}"/>
                                                 </TextBlock>
                                             </Grid>
@@ -1591,7 +1591,7 @@
                                             <RadioButton Style="{StaticResource Chip}" GroupName="BenchDur" Content="Mínimo 10 min" Tag="10"/>
                                         </WrapPanel>
                                         <Button x:Name="BtnBench" Style="{StaticResource PrimaryButton}" Content="INICIAR" Margin="0,12,0,0" Click="BtnBench_Click"/>
-                                        <TextBlock x:Name="BenchHint" Foreground="{DynamicResource Muted}" FontSize="12" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                                        <TextBlock x:Name="BenchHint" Foreground="{DynamicResource Muted}" FontSize="13" TextWrapping="Wrap" Margin="0,8,0,0"/>
                                     </StackPanel>
                                 </Border>
 
@@ -1612,7 +1612,7 @@
                                                 <TextBlock Text=" pts" Foreground="{DynamicResource Muted}" VerticalAlignment="Bottom" Margin="0,0,0,6"/>
                                             </StackPanel>
                                         </Grid>
-                                        <TextBlock x:Name="BenchRatio" Foreground="{DynamicResource Muted}" FontSize="12" Margin="0,8,0,0" TextWrapping="Wrap"/>
+                                        <TextBlock x:Name="BenchRatio" Foreground="{DynamicResource Muted}" FontSize="13" Margin="0,8,0,0" TextWrapping="Wrap"/>
                                     </StackPanel>
                                 </Border>
 
@@ -1660,7 +1660,7 @@
                                                 <Grid>
                                                     <StackPanel>
                                                         <TextBlock Text="{Binding Label}" FontSize="14"/>
-                                                        <TextBlock Text="{Binding Hint}" Foreground="{DynamicResource Faint}" FontSize="11" TextWrapping="Wrap" Margin="0,2,140,0"/>
+                                                        <TextBlock Text="{Binding Hint}" Foreground="{DynamicResource Faint}" FontSize="12" TextWrapping="Wrap" Margin="0,2,140,0"/>
                                                     </StackPanel>
                                                     <TextBlock Text="{Binding Value}" FontFamily="{StaticResource Mono}" FontSize="20" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                                                 </Grid>
@@ -1680,7 +1680,7 @@
                             <StackPanel>
                                 <Border Style="{StaticResource CardBorder}" Margin="0,0,0,12">
                                     <StackPanel>
-                                        <TextBlock Foreground="{DynamicResource Muted}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,12">
+                                        <TextBlock Foreground="{DynamicResource Muted}" FontSize="13" TextWrapping="Wrap" Margin="0,0,0,12">
                                             Mede a latência e a banda da RAM e simula o carregamento de um mapa: um pacote de 512 MB e
                                             mil arquivos de 64 KB, lidos do disco sem o cache do Windows. Os arquivos de teste ficam na
                                             pasta temporária e são apagados no final.
@@ -1715,7 +1715,7 @@
                                                 <Grid>
                                                     <StackPanel>
                                                         <TextBlock Text="{Binding Label}" FontSize="14"/>
-                                                        <TextBlock Text="{Binding Hint}" Foreground="{DynamicResource Faint}" FontSize="11" TextWrapping="Wrap" Margin="0,2,170,0"/>
+                                                        <TextBlock Text="{Binding Hint}" Foreground="{DynamicResource Faint}" FontSize="12" TextWrapping="Wrap" Margin="0,2,170,0"/>
                                                     </StackPanel>
                                                     <TextBlock Text="{Binding Value}" FontFamily="{StaticResource Mono}" FontSize="20" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                                                 </Grid>
@@ -1743,7 +1743,7 @@
                                             <RadioButton Style="{StaticResource Chip}" GroupName="DiskSize" Content="1 GB" Tag="1024" IsChecked="True"/>
                                             <RadioButton Style="{StaticResource Chip}" GroupName="DiskSize" Content="4 GB" Tag="4096"/>
                                         </WrapPanel>
-                                        <TextBlock Foreground="{DynamicResource Muted}" FontSize="12" TextWrapping="Wrap" Margin="0,12,0,12">
+                                        <TextBlock Foreground="{DynamicResource Muted}" FontSize="13" TextWrapping="Wrap" Margin="0,12,0,12">
                                             Mede leitura e escrita sequenciais e acessos aleatórios de 4 KB, direto no disco (sem o cache do Windows).
                                             Grava um arquivo temporário na unidade escolhida e o apaga no final. Feche outros programas pesados antes.
                                         </TextBlock>
@@ -1809,7 +1809,7 @@
                                     <Button x:Name="BtnOptimize" Style="{StaticResource PrimaryButton}" Content="OTIMIZAR"
                                             FontSize="16" Padding="34,16" Click="BtnOptimize_Click"/>
                                     <Button x:Name="BtnRestorePoint" Style="{StaticResource OutlineButton}" Content="CRIAR PONTO DE RESTAURAÇÃO"
-                                            FontSize="10.5" Padding="10,7" Margin="0,10,0,0" Click="BtnRestorePoint_Click"
+                                            FontSize="11.5" Padding="10,7" Margin="0,10,0,0" Click="BtnRestorePoint_Click"
                                             ToolTip="Cria um ponto de restauração do Windows antes de mudar ajustes (uma rede de segurança)."/>
                                 </StackPanel>
 
@@ -1823,16 +1823,16 @@
                                 <Grid Margin="0,0,0,6">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="LIMPEZA DE DISCO" Style="{StaticResource Label}"/>
-                                        <TextBlock x:Name="CleanTotal" Foreground="{DynamicResource Muted}" FontFamily="{StaticResource Mono}" FontSize="11" Margin="14,0,0,0"/>
+                                        <TextBlock x:Name="CleanTotal" Foreground="{DynamicResource Muted}" FontFamily="{StaticResource Mono}" FontSize="12" Margin="14,0,0,0"/>
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
-                                        <Button x:Name="BtnCleanAnalyze" Style="{StaticResource OutlineButton}" Content="ANALISAR" Padding="10,4" FontSize="11"
+                                        <Button x:Name="BtnCleanAnalyze" Style="{StaticResource OutlineButton}" Content="ANALISAR" Padding="10,4" FontSize="12"
                                                 Click="BtnCleanAnalyze_Click"/>
-                                        <Button x:Name="BtnClean" Style="{StaticResource PrimaryButton}" Content="LIMPAR MARCADOS" Padding="12,4" FontSize="11"
+                                        <Button x:Name="BtnClean" Style="{StaticResource PrimaryButton}" Content="LIMPAR MARCADOS" Padding="12,4" FontSize="12"
                                                 Margin="8,0,0,0" Click="BtnClean_Click"/>
                                     </StackPanel>
                                 </Grid>
-                                <TextBlock Foreground="{DynamicResource Faint}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,10">
+                                <TextBlock Foreground="{DynamicResource Faint}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10">
                                     Só arquivos descartáveis: temporários, caches e relatórios de erro. Documentos, fotos e programas nunca são tocados.
                                     Arquivos em uso são pulados. Os itens recomendados já vêm marcados; Lixeira, atualizações e shaders ficam por sua escolha.
                                 </TextBlock>
@@ -1849,7 +1849,7 @@
                                                     <CheckBox IsChecked="{Binding Selected}" Click="CleanCheck_Click" VerticalAlignment="Center" Margin="0,0,12,0"/>
                                                     <StackPanel Grid.Column="1">
                                                         <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis"/>
-                                                        <TextBlock Text="{Binding Detail}" Foreground="{DynamicResource Faint}" FontSize="11" TextWrapping="Wrap"/>
+                                                        <TextBlock Text="{Binding Detail}" Foreground="{DynamicResource Faint}" FontSize="12" TextWrapping="Wrap"/>
                                                     </StackPanel>
                                                     <TextBlock Grid.Column="2" Text="{Binding SizeText}" FontFamily="{StaticResource Mono}"
                                                                Foreground="{DynamicResource Muted}" VerticalAlignment="Center" Margin="12,0,0,0"/>
@@ -1873,10 +1873,10 @@
                                 <StackPanel>
                                     <Grid Margin="0,0,0,6">
                                         <TextBlock Text="PROGRAMAS PARA FECHAR" Style="{StaticResource Label}"/>
-                                        <Button Style="{StaticResource OutlineButton}" Content="ATUALIZAR" Padding="10,4" FontSize="11"
+                                        <Button Style="{StaticResource OutlineButton}" Content="ATUALIZAR" Padding="10,4" FontSize="12"
                                                 HorizontalAlignment="Right" VerticalAlignment="Top" Click="BtnRefreshApps_Click"/>
                                     </Grid>
-                                    <TextBlock Foreground="{DynamicResource Faint}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,10">
+                                    <TextBlock Foreground="{DynamicResource Faint}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10">
                                         Marcados = seguros de fechar durante o jogo. Programas com janela recebem o pedido de
                                         fechar (como clicar no X) e não são forçados, para não perder nada não salvo.
                                     </TextBlock>
@@ -1893,7 +1893,7 @@
                                                         <CheckBox IsChecked="{Binding Selected}" VerticalAlignment="Center" Margin="0,0,12,0"/>
                                                         <StackPanel Grid.Column="1">
                                                             <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis"/>
-                                                            <TextBlock Text="{Binding Detail}" Foreground="{DynamicResource Faint}" FontSize="11" TextTrimming="CharacterEllipsis"/>
+                                                            <TextBlock Text="{Binding Detail}" Foreground="{DynamicResource Faint}" FontSize="12" TextTrimming="CharacterEllipsis"/>
                                                         </StackPanel>
                                                         <TextBlock Grid.Column="2" Text="{Binding MemoryText}" FontFamily="{StaticResource Mono}"
                                                                    Foreground="{DynamicResource Muted}" VerticalAlignment="Center" Margin="12,0,0,0"/>
@@ -1910,10 +1910,10 @@
                                 <StackPanel>
                                     <Grid Margin="0,0,0,6">
                                         <TextBlock Text="AJUSTES DO WINDOWS" Style="{StaticResource Label}"/>
-                                        <Button Style="{StaticResource OutlineButton}" Content="RESTAURAR ORIGINAIS" Padding="10,4" FontSize="11"
+                                        <Button Style="{StaticResource OutlineButton}" Content="RESTAURAR ORIGINAIS" Padding="10,4" FontSize="12"
                                                 HorizontalAlignment="Right" VerticalAlignment="Top" Click="BtnRestoreTweaks_Click"/>
                                     </Grid>
-                                    <TextBlock Foreground="{DynamicResource Faint}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,10">
+                                    <TextBlock Foreground="{DynamicResource Faint}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10">
                                         O interruptor mostra o estado atual e aplica na hora. O valor original é guardado na primeira
                                         alteração. Não mexemos em segurança (Defender, Integridade de Memória, UAC, Windows Update).
                                     </TextBlock>
@@ -1940,12 +1940,12 @@
                                                         <StackPanel Grid.Column="1">
                                                             <Grid>
                                                                 <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,110,0"/>
-                                                                <TextBlock Text="{Binding Badge}" FontSize="9.5" FontWeight="Bold" Foreground="{DynamicResource Muted}"
+                                                                <TextBlock Text="{Binding Badge}" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource Muted}"
                                                                            HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,3,0,0"/>
                                                             </Grid>
-                                                            <TextBlock Text="{Binding Description}" Foreground="{DynamicResource Muted}" FontSize="12" TextWrapping="Wrap" Margin="0,3,0,0"/>
-                                                            <TextBlock Text="{Binding Effect}" Foreground="{DynamicResource Faint}" FontSize="11" TextWrapping="Wrap" Margin="0,3,0,0"/>
-                                                            <TextBlock Text="{Binding Status}" FontSize="11" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                                            <TextBlock Text="{Binding Description}" Foreground="{DynamicResource Muted}" FontSize="13" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                                            <TextBlock Text="{Binding Effect}" Foreground="{DynamicResource Faint}" FontSize="12" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                                            <TextBlock Text="{Binding Status}" FontSize="12" TextWrapping="Wrap" Margin="0,3,0,0"/>
                                                         </StackPanel>
                                                     </Grid>
                                                 </Border>
@@ -1979,10 +1979,10 @@
                             <StackPanel>
                                 <Grid Margin="0,0,0,6">
                                     <TextBlock x:Name="StartupSummary" Text="PROGRAMAS DE INICIALIZAÇÃO" Style="{StaticResource Label}"/>
-                                    <Button x:Name="BtnStartupRestore" Style="{StaticResource OutlineButton}" Content="RESTAURAR REMOVIDOS" Padding="10,4" FontSize="11"
+                                    <Button x:Name="BtnStartupRestore" Style="{StaticResource OutlineButton}" Content="RESTAURAR REMOVIDOS" Padding="10,4" FontSize="12"
                                             HorizontalAlignment="Right" VerticalAlignment="Top" Click="BtnStartupRestore_Click"/>
                                 </Grid>
-                                <TextBlock Foreground="{DynamicResource Faint}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,10">
+                                <TextBlock Foreground="{DynamicResource Faint}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10">
                                     O interruptor da esquerda ativa ou desativa na hora, do mesmo jeito que o Gerenciador de Tarefas.
                                     MINIMIZADO faz o programa abrir na bandeja ou na barra de tarefas, sem subir na tela: usa o atalho com
                                     "Executar: Minimizado" do Windows e, nos programas conhecidos (Steam, Discord, Spotify, Telegram), também o
@@ -2005,22 +2005,22 @@
                                                     <StackPanel Grid.Column="1">
                                                         <Grid>
                                                             <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Margin="0,0,150,0"/>
-                                                            <TextBlock Text="{Binding State}" FontSize="9.5" FontWeight="Bold" Foreground="{DynamicResource Muted}"
+                                                            <TextBlock Text="{Binding State}" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource Muted}"
                                                                        HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,3,0,0"/>
                                                         </Grid>
-                                                        <TextBlock Text="{Binding Detail}" Foreground="{DynamicResource Muted}" FontSize="12" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
-                                                        <TextBlock Text="{Binding Command}" Foreground="{DynamicResource Faint}" FontSize="10.5" TextTrimming="CharacterEllipsis"
+                                                        <TextBlock Text="{Binding Detail}" Foreground="{DynamicResource Muted}" FontSize="13" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                                                        <TextBlock Text="{Binding Command}" Foreground="{DynamicResource Faint}" FontSize="11.5" TextTrimming="CharacterEllipsis"
                                                                    ToolTip="{Binding Command}" Margin="0,2,0,0"/>
-                                                        <TextBlock Text="{Binding Source}" Foreground="{DynamicResource Faint}" FontSize="10.5" Margin="0,1,0,0"/>
+                                                        <TextBlock Text="{Binding Source}" Foreground="{DynamicResource Faint}" FontSize="11.5" Margin="0,1,0,0"/>
                                                     </StackPanel>
                                                     <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="14,0,0,0">
                                                         <StackPanel Margin="0,0,16,0" HorizontalAlignment="Center" ToolTip="{Binding MinimizeHint}">
                                                             <CheckBox IsChecked="{Binding Minimized, Mode=OneWay}" Tag="{Binding}" Click="StartupMinimized_Click"
                                                                       IsEnabled="{Binding CanMinimize}" HorizontalAlignment="Center"/>
-                                                            <TextBlock Text="MINIMIZADO" FontSize="9.5" FontWeight="Bold" Foreground="{DynamicResource Muted}"
+                                                            <TextBlock Text="MINIMIZADO" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource Muted}"
                                                                        HorizontalAlignment="Center" Margin="0,4,0,0"/>
                                                         </StackPanel>
-                                                        <Button Style="{StaticResource OutlineButton}" Content="REMOVER" Padding="12,5" FontSize="11"
+                                                        <Button Style="{StaticResource OutlineButton}" Content="REMOVER" Padding="12,5" FontSize="12"
                                                                 Tag="{Binding}" Click="StartupRemove_Click" VerticalAlignment="Center"/>
                                                     </StackPanel>
                                                 </Grid>
@@ -2057,11 +2057,11 @@
                                 <Grid Margin="0,0,0,6">
                                     <TextBlock Text="APPS" Style="{StaticResource Label}"/>
                                     <WrapPanel HorizontalAlignment="Right" VerticalAlignment="Top">
-                                        <Button Style="{StaticResource OutlineButton}" Content="MARCAR TODOS" Padding="10,4" FontSize="11" Margin="0,0,8,0" Click="BtnAppsAll_Click"/>
-                                        <Button Style="{StaticResource OutlineButton}" Content="DESMARCAR" Padding="10,4" FontSize="11" Click="BtnAppsNone_Click"/>
+                                        <Button Style="{StaticResource OutlineButton}" Content="MARCAR TODOS" Padding="10,4" FontSize="12" Margin="0,0,8,0" Click="BtnAppsAll_Click"/>
+                                        <Button Style="{StaticResource OutlineButton}" Content="DESMARCAR" Padding="10,4" FontSize="12" Click="BtnAppsNone_Click"/>
                                     </WrapPanel>
                                 </Grid>
-                                <TextBlock Foreground="{DynamicResource Faint}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,10">
+                                <TextBlock Foreground="{DynamicResource Faint}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10">
                                     Usa o winget, o instalador de pacotes da Microsoft que já vem no Windows 10/11: baixa do site oficial de
                                     cada fabricante e confere o arquivo antes de instalar. Os apps são instalados um de cada vez, sem janelas.
                                     O que já está instalado aparece marcado como INSTALADO.
@@ -2079,10 +2079,10 @@
                                                     <CheckBox IsChecked="{Binding Selected}" IsEnabled="{Binding CanSelect}" VerticalAlignment="Top" Margin="0,1,12,0"/>
                                                     <StackPanel Grid.Column="1">
                                                         <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
-                                                        <TextBlock Text="{Binding Description}" Foreground="{DynamicResource Muted}" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,0"/>
-                                                        <TextBlock Text="{Binding Status}" FontSize="11" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                                        <TextBlock Text="{Binding Description}" Foreground="{DynamicResource Muted}" FontSize="13" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                                        <TextBlock Text="{Binding Status}" FontSize="12" TextWrapping="Wrap" Margin="0,3,0,0"/>
                                                     </StackPanel>
-                                                    <TextBlock Grid.Column="2" FontSize="9.5" FontWeight="Bold" Foreground="{DynamicResource Muted}"
+                                                    <TextBlock Grid.Column="2" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource Muted}"
                                                                VerticalAlignment="Top" Margin="14,3,0,0">
                                                         <TextBlock.Style>
                                                             <Style TargetType="TextBlock">
@@ -2200,7 +2200,7 @@
                             <StackPanel Grid.Column="1" Grid.RowSpan="2" VerticalAlignment="Center" Margin="20,0,0,0">
                                 <Button x:Name="BtnStress" Style="{StaticResource PrimaryButton}" Content="INICIAR"
                                         MinWidth="150" Click="BtnStress_Click"/>
-                                <TextBlock x:Name="StressHint" Foreground="{DynamicResource Muted}" TextWrapping="Wrap" FontSize="12"
+                                <TextBlock x:Name="StressHint" Foreground="{DynamicResource Muted}" TextWrapping="Wrap" FontSize="13"
                                            MaxWidth="220" Margin="0,10,0,0" TextAlignment="Center"/>
                             </StackPanel>
                         </Grid>
@@ -2218,7 +2218,7 @@
                             </Style>
                             <Style x:Key="StatSub" TargetType="TextBlock">
                                 <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
-                                <Setter Property="FontSize" Value="11"/>
+                                <Setter Property="FontSize" Value="12"/>
                                 <Setter Property="Margin" Value="0,4,0,0"/>
                                 <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
                             </Style>
@@ -2286,11 +2286,11 @@
                                 <TextBlock Text="TEMPERATURAS — ÚLTIMOS 5 MIN" Style="{StaticResource Label}" Margin="0"/>
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                                     <Rectangle Width="14" Height="2" Fill="{DynamicResource Fg}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                                    <TextBlock Text="CPU" Foreground="{DynamicResource Muted}" FontSize="11" Margin="0,0,16,0"/>
+                                    <TextBlock Text="CPU" Foreground="{DynamicResource Muted}" FontSize="12" Margin="0,0,16,0"/>
                                     <Rectangle Width="14" Height="2" Fill="{DynamicResource Muted}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                                    <TextBlock Text="GPU" Foreground="{DynamicResource Muted}" FontSize="11" Margin="0,0,16,0"/>
+                                    <TextBlock Text="GPU" Foreground="{DynamicResource Muted}" FontSize="12" Margin="0,0,16,0"/>
                                     <Line X1="0" X2="14" Stroke="{DynamicResource Muted}" StrokeDashArray="3 2" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                                    <TextBlock Text="limites" Foreground="{DynamicResource Muted}" FontSize="11"/>
+                                    <TextBlock Text="limites" Foreground="{DynamicResource Muted}" FontSize="12"/>
                                 </StackPanel>
                             </Grid>
                             <Canvas x:Name="TempChart" ClipToBounds="True" SizeChanged="TempChart_SizeChanged"/>
@@ -2301,7 +2301,7 @@
                     <Border Grid.Row="4" Style="{StaticResource CardBorder}" Padding="18,14,10,10">
                         <DockPanel>
                             <TextBlock DockPanel.Dock="Top" Text="REGISTRO" Style="{StaticResource Label}"/>
-                            <ListBox x:Name="StressLog" FontFamily="{StaticResource Mono}" FontSize="12"
+                            <ListBox x:Name="StressLog" FontFamily="{StaticResource Mono}" FontSize="13"
                                      Foreground="{DynamicResource Muted}" ItemContainerStyle="{StaticResource PlainItem}"/>
                         </DockPanel>
                     </Border>

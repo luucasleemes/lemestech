@@ -202,7 +202,7 @@ public partial class MainWindow
         if (value > max) return;
         double y = h - value / max * h;
         c.Children.Add(new Line { X1 = 0, X2 = w, Y1 = y, Y2 = y, Stroke = ThemeManager.B("Line"), StrokeDashArray = new DoubleCollection { 3, 3 } });
-        var t = new TextBlock { Text = label, FontSize = 10, Foreground = ThemeManager.B("Faint") };
+        var t = new TextBlock { Text = label, FontSize = 11, Foreground = ThemeManager.B("Faint") };
         Canvas.SetRight(t, 0); Canvas.SetTop(t, y - 14);
         c.Children.Add(t);
     }
@@ -267,7 +267,7 @@ public partial class MainWindow
         {
             double v = min + (max - min) * i / 3, y = h - (v - min) / (max - min) * h;
             c.Children.Add(new Line { X1 = 0, X2 = w, Y1 = y, Y2 = y, Stroke = ThemeManager.B("Line"), StrokeThickness = 1 });
-            var t = new TextBlock { Text = $"{v:0}{(i == 3 ? " " + unit : "")}", FontSize = 10, Foreground = ThemeManager.B("Faint") };
+            var t = new TextBlock { Text = $"{v:0}{(i == 3 ? " " + unit : "")}", FontSize = 11, Foreground = ThemeManager.B("Faint") };
             Canvas.SetLeft(t, 2); Canvas.SetTop(t, Math.Max(0, y - 14));
             c.Children.Add(t);
         }
@@ -303,7 +303,7 @@ public partial class MainWindow
     {
         c.Children.Clear();
         if (text.Length == 0 || c.ActualWidth < 10) return;
-        var t = new TextBlock { Text = text, Width = c.ActualWidth, TextAlignment = TextAlignment.Center, Foreground = ThemeManager.B("Faint"), FontSize = 13 };
+        var t = new TextBlock { Text = text, Width = c.ActualWidth, TextAlignment = TextAlignment.Center, Foreground = ThemeManager.B("Faint"), FontSize = 14 };
         Canvas.SetTop(t, c.ActualHeight / 2 - 10);
         c.Children.Add(t);
     }
