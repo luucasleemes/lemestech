@@ -83,6 +83,10 @@ public sealed class AppSettings
     public int AutoRamThreshold { get; set; } = 85;
     /// <summary>Instala novas versões do LemesTech sozinho quando abre com o Windows (fora disso, só avisa).</summary>
     public bool AutoUpdate { get; set; } = true;
+    /// <summary>Iniciar com o Windows (tarefa de logon). Perguntado na tela de Boas-Vindas.</summary>
+    public bool StartWithWindows { get; set; } = true;
+    /// <summary>A tela de Boas-Vindas já foi respondida. Antes disso a tarefa de logon não é criada nem removida.</summary>
+    public bool WelcomeDone { get; set; }
 
     // Overlay
     public string OverlayCorner { get; set; } = "TL";

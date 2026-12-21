@@ -569,6 +569,15 @@
                                     <TextBlock Text="AUTOMÁTICO" Style="{StaticResource Label}"/>
                                     <Grid Margin="0,4,0,10">
                                         <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <CheckBox x:Name="ChkStartWindows" Click="ChkStartWindows_Click" VerticalAlignment="Top" Margin="0,1,12,0"/>
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock Text="Iniciar com o Windows" FontWeight="SemiBold"/>
+                                            <TextBlock Foreground="{DynamicResource Muted}" FontSize="13" TextWrapping="Wrap" Margin="0,2,0,0"
+                                                       Text="Abre minimizado ao ligar o PC e segura na barra de tarefas os programas marcados como MINIMIZADO."/>
+                                        </StackPanel>
+                                    </Grid>
+                                    <Grid Margin="0,4,0,10">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                                         <CheckBox x:Name="ChkAutoRam" Click="ChkAutoRam_Click" VerticalAlignment="Top" Margin="0,1,12,0"/>
                                         <StackPanel Grid.Column="1">
                                             <TextBlock x:Name="ChkAutoRamText" Text="Limpar a memória sozinho" FontWeight="SemiBold" TextWrapping="Wrap"/>
@@ -2307,6 +2316,119 @@
                     </Border>
                 </Grid>
             </Grid>
+            </Grid>
+
+            <!-- ===== Boas-Vindas: aparece na primeira vez que o programa abre (ou ao abrir com a opção boas-vindas) ===== -->
+            <Grid x:Name="WelcomeOverlay" Grid.RowSpan="2" Grid.ColumnSpan="2" Panel.ZIndex="100" Visibility="Collapsed"
+                  WindowChrome.IsHitTestVisibleInChrome="True">
+                <Border Background="{DynamicResource Bg}" Opacity="0.82"/>
+                <Border x:Name="WelcomeCard" Background="{DynamicResource Panel}" BorderBrush="{DynamicResource Line}" BorderThickness="1"
+                        CornerRadius="20" MaxWidth="860" Margin="40,56,40,40" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Border.RenderTransform><TranslateTransform x:Name="WelcomeShift"/></Border.RenderTransform>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="40,34,40,32">
+                            <StackPanel Orientation="Horizontal">
+                                <Image x:Name="WelcomeLogo" Source="Assets/logo.png" Width="30" Height="30" Margin="0,0,12,0" VerticalAlignment="Center"
+                                       RenderOptions.BitmapScalingMode="HighQuality"/>
+                                <TextBlock Text="BEM-VINDO AO LEMESTECH" Style="{StaticResource Label}" Margin="0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <TextBlock Text="Seu PC mais leve, sem complicação" Style="{StaticResource H1}" FontSize="30" FontWeight="SemiBold" Margin="0,18,0,0"/>
+                            <TextBlock Style="{StaticResource Sub}" FontSize="15" TextWrapping="Wrap" Margin="0,8,0,0"
+                                       Text="O LemesTech limpa, organiza e acompanha o PC para ele não ficar lento. Veja o que é mais importante e escolha como ele deve funcionar."/>
+                            <Grid Margin="0,22,-12,8">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                                <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource CardBorder}" Padding="18,16" Margin="0,0,12,12">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <Border Width="38" Height="38" CornerRadius="10" Background="{DynamicResource AccentSoft}" VerticalAlignment="Top" Margin="0,0,14,0">
+                                            <TextBlock Text="&#xE9F3;" FontFamily="{StaticResource Icons}" FontSize="17" Foreground="{DynamicResource AccentText}"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock Text="OTIMIZAR em um clique" FontWeight="SemiBold" FontSize="15"/>
+                                            <TextBlock Foreground="{DynamicResource Muted}" FontSize="13" TextWrapping="Wrap" Margin="0,4,0,0" LineHeight="19"
+                                                       Text="Limpa a memória RAM, fecha o que pesa à toa (OneDrive, atualizadores, Widgets...) e apaga arquivos descartáveis. Documentos, fotos e programas nunca são tocados."/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                                <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource CardBorder}" Padding="18,16" Margin="0,0,12,12">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <Border Width="38" Height="38" CornerRadius="10" Background="{DynamicResource AccentSoft}" VerticalAlignment="Top" Margin="0,0,14,0">
+                                            <TextBlock Text="&#xE823;" FontFamily="{StaticResource Icons}" FontSize="17" Foreground="{DynamicResource AccentText}"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock Text="Programas abrindo minimizados" FontWeight="SemiBold" FontSize="15"/>
+                                            <TextBlock Foreground="{DynamicResource Muted}" FontSize="13" TextWrapping="Wrap" Margin="0,4,0,0" LineHeight="19"
+                                                       Text="Em Inicialização, marque MINIMIZADO nos programas que abrem com o Windows. Ao religar o PC eles vão direto para a barra de tarefas, sem encher a tela de janelas ao mesmo tempo."/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                                <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource CardBorder}" Padding="18,16" Margin="0,0,12,12">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <Border Width="38" Height="38" CornerRadius="10" Background="{DynamicResource AccentSoft}" VerticalAlignment="Top" Margin="0,0,14,0">
+                                            <TextBlock Text="&#xE80F;" FontFamily="{StaticResource Icons}" FontSize="17" Foreground="{DynamicResource AccentText}"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock Text="Início: a nota do seu PC" FontWeight="SemiBold" FontSize="15"/>
+                                            <TextBlock Foreground="{DynamicResource Muted}" FontSize="13" TextWrapping="Wrap" Margin="0,4,0,0" LineHeight="19"
+                                                       Text="Uma nota de 0 a 100, o que está pesando agora (com botão FECHAR) e o que fazer para melhorar. É a primeira tela, sempre que abrir."/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                                <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource CardBorder}" Padding="18,16" Margin="0,0,12,12">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <Border Width="38" Height="38" CornerRadius="10" Background="{DynamicResource AccentSoft}" VerticalAlignment="Top" Margin="0,0,14,0">
+                                            <TextBlock Text="&#xEA18;" FontFamily="{StaticResource Icons}" FontSize="17" Foreground="{DynamicResource AccentText}"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock Text="Tudo pode ser desfeito" FontWeight="SemiBold" FontSize="15"/>
+                                            <TextBlock Foreground="{DynamicResource Muted}" FontSize="13" TextWrapping="Wrap" Margin="0,4,0,0" LineHeight="19"
+                                                       Text="Os ajustes do Windows guardam o valor original e voltam em RESTAURAR ORIGINAIS. Antes de mexer, crie um ponto de restauração com um clique."/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+
+                            <TextBlock Text="ESCOLHA COMO ELE FUNCIONA" Style="{StaticResource Label}" Margin="0,10,0,14"/>
+                            <Grid Margin="0,0,0,14">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <CheckBox x:Name="WelcomeStartup" IsChecked="True" VerticalAlignment="Top" Margin="0,1,14,0"/>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="Iniciar com o Windows (recomendado)" FontWeight="SemiBold"/>
+                                    <TextBlock Foreground="{DynamicResource Muted}" FontSize="13" TextWrapping="Wrap" Margin="0,2,0,0" Text="Abre minimizado ao ligar o PC, sem pedir confirmação, e segura na barra de tarefas os programas marcados como MINIMIZADO. Sem isso, a limpeza automática só funciona quando você abrir o programa."/>
+                                </StackPanel>
+                            </Grid>
+                            <Grid Margin="0,0,0,14">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <CheckBox x:Name="WelcomeAutoRam" IsChecked="True" VerticalAlignment="Top" Margin="0,1,14,0"/>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="Limpar a memória sozinho" FontWeight="SemiBold"/>
+                                    <TextBlock Foreground="{DynamicResource Muted}" FontSize="13" TextWrapping="Wrap" Margin="0,2,0,0" Text="Quando a memória RAM passar de 85%, ela é limpa sozinha (no máximo uma vez a cada 10 minutos)."/>
+                                </StackPanel>
+                            </Grid>
+                            <Grid Margin="0">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <CheckBox x:Name="WelcomeAutoUpdate" IsChecked="True" VerticalAlignment="Top" Margin="0,1,14,0"/>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="Atualizar o LemesTech sozinho" FontWeight="SemiBold"/>
+                                    <TextBlock Foreground="{DynamicResource Muted}" FontSize="13" TextWrapping="Wrap" Margin="0,2,0,0" Text="Ao ligar o PC, instala a versão nova em silêncio. Dá para mudar tudo isso depois na tela Início."/>
+                                </StackPanel>
+                            </Grid>
+
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,28,0,0">
+                                <Button Content="Ver programas que abrem com o Windows" Style="{StaticResource OutlineButton}" Click="WelcomeStartupPage_Click" Margin="0,0,12,0"/>
+                                <Button Content="COMEÇAR" Style="{StaticResource PrimaryButton}" Click="WelcomeStart_Click" IsDefault="True" MinWidth="150"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
             </Grid>
         </Grid>
     </Border>

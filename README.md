@@ -111,7 +111,7 @@ podem avisar "editor desconhecido". Clique em *Mais informações › Executar a
 - [Vortice.Windows](https://github.com/amerkoleci/Vortice.Windows) (Direct3D 11, usado no stress de GPU): MIT.
 - Medição de FPS por ETW (`FrameMonitor.cs`) e leitura das bibliotecas de jogos (`GameLibrary.cs`, `Vdf.cs`): do RESET EXPLODE (MIT).
 - [Microsoft.Diagnostics.Tracing.TraceEvent](https://github.com/microsoft/perfview): MIT.
-- Fontes [Outfit](https://github.com/Outfitio/Outfit-Fonts) e [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono): SIL OFL 1.1 (licenças em `src/LemesTech/Fonts/`).
+- Fontes [Inter](https://github.com/rsms/inter) e [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono): SIL OFL 1.1 (licenças em `src/LemesTech/Fonts/`).
 - Visual: design system "Painéis" (tema Noturno/Operação) da biblioteca de referências do Lucas.
 
 ## Licença

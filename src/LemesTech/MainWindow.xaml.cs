@@ -91,6 +91,7 @@ public partial class MainWindow : Window
         // A janela aparece já; as coletas pesadas (WMI, sensores, GPU) rodam em paralelo fora da thread da janela.
         Loaded += (_, _) => InitOptimize();
         Loaded += (_, _) => InitHome();
+        Loaded += (_, _) => InitWelcome();
         Loaded += (_, _) => InitGames();
         Loaded += async (_, _) => await LoadHardwareAsync();
 

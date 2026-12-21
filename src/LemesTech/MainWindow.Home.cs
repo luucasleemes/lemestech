@@ -31,6 +31,7 @@ public partial class MainWindow
         HomeVersion.Text = $"Versão instalada: {Updater.CurrentText}";
         ChkAutoRam.IsChecked = _settings.AutoRamClean;
         ChkAutoUpdate.IsChecked = _settings.AutoUpdate;
+        ChkStartWindows.IsChecked = _settings.StartWithWindows;
         ChkAutoRamText.Text = $"Limpar a memória sozinho quando passar de {_settings.AutoRamThreshold}%";
 
         if (Updater.JustUpdated)
@@ -215,6 +216,14 @@ public partial class MainWindow
     {
         _settings.AutoUpdate = ChkAutoUpdate.IsChecked == true;
         _settings.Save();
+    }
+
+    private void ChkStartWindows_Click(object sender, RoutedEventArgs e)
+    {
+        _settings.StartWithWindows = ChkStartWindows.IsChecked == true;
+        _settings.WelcomeDone = true;
+        _settings.Save();
+        StartupBoot.SyncLogonTask(_settings.StartWithWindows);
     }
 
     // ---------------- ações ----------------

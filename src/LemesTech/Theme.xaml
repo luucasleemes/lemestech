@@ -31,7 +31,7 @@
     <SolidColorBrush x:Key="ThumbHover" Color="#5A626A"/>
     <SolidColorBrush x:Key="ThumbDrag" Color="#8A929A"/>
 
-    <!-- Fontes do DS (embutidas no .exe, licença OFL): Outfit para tudo, JetBrains Mono para números e horários -->
+    <!-- Fontes do DS (embutidas no .exe, licença OFL): Inter para tudo, JetBrains Mono para números e horários -->
     <FontFamily x:Key="Ui">pack://application:,,,/Fonts/#Inter</FontFamily>
     <FontFamily x:Key="Mono">pack://application:,,,/Fonts/#JetBrains Mono</FontFamily>
     <FontFamily x:Key="Icons">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>

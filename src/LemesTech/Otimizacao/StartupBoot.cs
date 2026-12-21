@@ -36,8 +36,10 @@ public static class StartupBoot
             new Thread(Minimizer.Run) { IsBackground = true, Name = "LemesTech.Minimizer" }.Start();
         }
 
-        // Garante a tarefa de logon toda vez que o programa abre (corrige caminho se o .exe mudou de lugar).
-        ThreadPool.QueueUserWorkItem(_ => EnsureLogonTask());
+        // Garante a tarefa de logon toda vez que o programa abre (corrige caminho se o .exe mudou de lugar),
+        // mas só depois que a pessoa respondeu nas Boas-Vindas se quer iniciar com o Windows.
+        var s = AppSettings.Load();
+        if (s.WelcomeDone) SyncLogonTask(s.StartWithWindows);
 
         window.Show();
     }
@@ -53,6 +55,31 @@ public static class StartupBoot
             }
         }
         catch { }
+    }
+
+    /// <summary>Cria (ou corrige) a tarefa de logon quando <paramref name="enabled"/>, ou a remove. Roda em segundo plano.</summary>
+    public static void SyncLogonTask(bool enabled)
+        => ThreadPool.QueueUserWorkItem(_ => { if (enabled) EnsureLogonTask(); else RemoveLogonTask(); });
+
+    static void RemoveLogonTask()
+    {
+        try
+        {
+            string? exe = Environment.ProcessPath;
+            // Build de desenvolvimento (pasta bin) nunca mexe na tarefa do .exe instalado.
+            if (string.IsNullOrEmpty(exe) || exe.Contains(@"\bin\", StringComparison.OrdinalIgnoreCase)) return;
+            var psi = new ProcessStartInfo("schtasks.exe")
+            {
+                UseShellExecute = false, CreateNoWindow = true, WindowStyle = ProcessWindowStyle.Hidden,
+                RedirectStandardOutput = true, RedirectStandardError = true
+            };
+            foreach (var a in new[] { "/Delete", "/TN", TaskName, "/F" }) psi.ArgumentList.Add(a);
+            using var p = Process.Start(psi)!;
+            p.StandardError.ReadToEnd(); p.StandardOutput.ReadToEnd();
+            p.WaitForExit(15000);
+            Log("Iniciar com o Windows desligado: tarefa de logon removida.");
+        }
+        catch (Exception ex) { Log("Erro ao remover a tarefa de inicialização: " + ex.Message); }
     }
 
     static void EnsureLogonTask()
