@@ -1,0 +1,31 @@
+name: Teste
+
+# Gera o LemesTech.exe de um branch que não é o main, só para baixar e testar.
+# NÃO cria Release: a atualização automática dos PCs não vê este build.
+# O .exe fica em Actions > (a execução) > Artifacts, por 14 dias.
+on:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Gerar o .exe (arquivo único, com o .NET embutido)
+        run: dotnet publish src/LemesTech/LemesTech.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None -o dist -nologo
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LemesTech-teste-${{ github.ref_name }}
+          path: dist/LemesTech.exe
+          retention-days: 14
