@@ -100,7 +100,7 @@ public partial class MainWindow
             : g.UpdateAvailable
             ? $"Instalar o driver NVIDIA {g.Latest} ({g.SizeText})?\nO instalador oficial será baixado e aberto."
             : $"Você já está com a versão {g.Installed}. Baixar e abrir o instalador {g.Latest} mesmo assim (reinstalação)?";
-        if (MessageBox.Show(this, msg, "DRIVER", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        if (Dialogo.Show(this, msg, "Driver", MessageBoxButton.YesNo, MessageBoxImage.Question, sim: "BAIXAR E ABRIR") != MessageBoxResult.Yes) return;
 
         DrvBusy(true);
         _drvCts = new CancellationTokenSource();
@@ -133,8 +133,8 @@ public partial class MainWindow
     private async void BtnDrvWuInstall_Click(object sender, RoutedEventArgs e)
     {
         if (_drvBusy || _drvWu.Count == 0) return;
-        if (MessageBox.Show(this, $"Instalar {_drvWu.Count} driver(s) do Windows Update? Pode ser preciso reiniciar.", "DRIVER",
-                MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        if (Dialogo.Show(this, $"Instalar {_drvWu.Count} driver(s) do Windows Update? Pode ser preciso reiniciar.", "Driver",
+                MessageBoxButton.YesNo, MessageBoxImage.Question, sim: "INSTALAR") != MessageBoxResult.Yes) return;
         DrvBusy(true);
         try
         {

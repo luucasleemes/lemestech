@@ -172,7 +172,7 @@ public partial class MainWindow
         }
         catch (Exception ex)
         {
-            MessageBox.Show(this, "Não foi possível gerar o relatório:\n" + ex.Message, "LemesTech", MessageBoxButton.OK, MessageBoxImage.Warning);
+            Dialogo.Show(this, "Não foi possível gerar o relatório:\n" + ex.Message, "Relatório", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
         finally
         {

@@ -81,10 +81,10 @@ public partial class MainWindow
         if (todo.Count == 0) { StartupResult.Text = "Nenhum programa ativado precisa ser minimizado."; return; }
         if (todo.Any(x => x.Machine) && !RequireAdmin()) return;
         string names = string.Join("\n", todo.Take(15).Select(x => $"  • {x.Name}")) + (todo.Count > 15 ? $"\n  … e mais {todo.Count - 15}" : "");
-        var r = MessageBox.Show($"Fazer {todo.Count} programas abrirem minimizados quando o Windows iniciar?\n\n{names}\n\n" +
+        var r = Dialogo.Show($"Fazer {todo.Count} programas abrirem minimizados quando o Windows iniciar?\n\n{names}\n\n" +
                                 "Entradas do registro viram atalhos na pasta Inicializar (o valor original fica guardado). " +
                                 "Dá para desfazer um a um no interruptor MINIMIZADO.",
-                                "Inicialização", MessageBoxButton.YesNo, MessageBoxImage.Question);
+                                "Inicialização", MessageBoxButton.YesNo, MessageBoxImage.Question, sim: "MINIMIZAR");
         if (r != MessageBoxResult.Yes) return;
 
         var failed = new List<string>();
@@ -108,11 +108,11 @@ public partial class MainWindow
     {
         if (sender is not FrameworkElement { Tag: StartupEntry item }) return;
         if (item.Machine && !RequireAdmin()) return;
-        var r = MessageBox.Show($"Remover \"{item.Name}\" da inicialização do Windows?\n\n{item.Command}\n\n" +
+        var r = Dialogo.Show($"Remover \"{item.Name}\" da inicialização do Windows?\n\n{item.Command}\n\n" +
                                 "O programa continua instalado, só deixa de abrir sozinho. " +
                                 "Dá para desfazer em \"Restaurar removidos\".\n\n" +
                                 "Se só quiser testar, prefira desligar o interruptor.",
-                                "Inicialização", MessageBoxButton.YesNo, MessageBoxImage.Question);
+                                "Inicialização", MessageBoxButton.YesNo, MessageBoxImage.Question, sim: "REMOVER");
         if (r != MessageBoxResult.Yes) return;
         try
         {
@@ -131,8 +131,8 @@ public partial class MainWindow
         if (removed.Any(b => b.Machine) && !RequireAdmin()) return;
         string names = string.Join("\n", removed.Take(12).Select(b => $"  • {b.Name}"))
                        + (removed.Count > 12 ? $"\n  … e mais {removed.Count - 12}" : "");
-        var r = MessageBox.Show($"Devolver {removed.Count} programas à inicialização do Windows?\n\n{names}",
-                                "Inicialização", MessageBoxButton.YesNo, MessageBoxImage.Question);
+        var r = Dialogo.Show($"Devolver {removed.Count} programas à inicialização do Windows?\n\n{names}",
+                                "Inicialização", MessageBoxButton.YesNo, MessageBoxImage.Question, sim: "DEVOLVER");
         if (r != MessageBoxResult.Yes) return;
 
         var failed = new List<string>();

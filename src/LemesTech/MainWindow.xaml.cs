@@ -210,7 +210,7 @@ public partial class MainWindow : Window
         string why = SensorMonitor.Explain(p);
         if (p != SensorMonitor.CpuSensorProblem.PawnIOMissing)
         {
-            MessageBox.Show(why, "LemesTech", MessageBoxButton.OK, MessageBoxImage.Information);
+            Dialogo.Show(why, "Sensores da CPU", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
 
@@ -219,16 +219,16 @@ public partial class MainWindow : Window
                                                @"Microsoft\WindowsApps\winget.exe");
         if (!System.IO.File.Exists(winget))
         {
-            MessageBox.Show(why + "\n\nO instalador de pacotes do Windows (winget) não foi encontrado neste PC. " +
+            Dialogo.Show(why + "\n\nO instalador de pacotes do Windows (winget) não foi encontrado neste PC. " +
                             "Atualize o \"Instalador de Aplicativo\" pela Microsoft Store e use o botão de novo, " +
                             "ou instale o PawnIO (autor: namazso) manualmente.",
-                            "LemesTech", MessageBoxButton.OK, MessageBoxImage.Warning);
+                            "Sensores da CPU", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
-        var r = MessageBox.Show(why + "\n\nInstalar o PawnIO agora? Vai abrir uma janela com o instalador do Windows (winget). " +
+        var r = Dialogo.Show(why + "\n\nInstalar o PawnIO agora? Vai abrir uma janela com o instalador do Windows (winget). " +
                                 "Quando terminar, feche o LemesTech e abra de novo.",
-                                "LemesTech", MessageBoxButton.YesNo, MessageBoxImage.Question);
+                                "Sensores da CPU", MessageBoxButton.YesNo, MessageBoxImage.Question, sim: "INSTALAR PAWNIO");
         if (r != MessageBoxResult.Yes) return;
         System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("cmd.exe",
             "/k winget install --id namazso.PawnIO -e --accept-package-agreements --accept-source-agreements" +
@@ -668,8 +668,8 @@ public partial class MainWindow : Window
         if (sel.Count == 0) { OptResult.Text = "Nenhuma categoria de limpeza marcada."; return; }
         string list = string.Join("\n", sel.Select(c => $"  • {c.Title} ({c.SizeText})"));
         string warn = sel.Any(c => c.IsRecycleBin) ? "\n\nA Lixeira será esvaziada de vez: o que estiver nela não poderá ser recuperado." : "";
-        var r = MessageBox.Show($"Apagar os arquivos descartáveis destas categorias?\n\n{list}{warn}\n\nArquivos em uso são pulados.",
-                                "Limpeza de disco", MessageBoxButton.YesNo, MessageBoxImage.Question);
+        var r = Dialogo.Show($"Apagar os arquivos descartáveis destas categorias?\n\n{list}{warn}\n\nArquivos em uso são pulados.",
+                                "Limpeza de disco", MessageBoxButton.YesNo, MessageBoxImage.Question, sim: "APAGAR");
         if (r != MessageBoxResult.Yes || _cleanBusy) return;
 
         _cleanBusy = true;
@@ -707,12 +707,12 @@ public partial class MainWindow : Window
         string cleanList = toClean.Count == 0 ? "  nenhuma categoria marcada"
                                               : string.Join("\n", toClean.Select(c => $"  • {c.Title} ({c.SizeText})"));
         string warn = toClean.Any(c => c.IsRecycleBin) ? "\nA Lixeira será esvaziada de vez.\n" : "";
-        var r = MessageBox.Show("O OTIMIZAR vai:\n\n" +
+        var r = Dialogo.Show("O OTIMIZAR vai:\n\n" +
                                 "1. Limpar a memória em espera e enxugar a RAM dos programas.\n" +
                                 $"2. Fechar os programas marcados:\n{list}\n" +
                                 $"3. Apagar arquivos descartáveis do disco:\n{cleanList}\n{warn}\n" +
                                 "Salve o que estiver aberto nesses programas antes. Continuar?",
-                                "OTIMIZAR", MessageBoxButton.YesNo, MessageBoxImage.Question);
+                                "Otimizar", MessageBoxButton.YesNo, MessageBoxImage.Question, sim: "OTIMIZAR");
         if (r != MessageBoxResult.Yes) return;
 
         _cleanBusy = true;
@@ -763,7 +763,7 @@ public partial class MainWindow : Window
     private bool RequireAdmin()
     {
         if (SensorMonitor.IsElevated) return true;
-        MessageBox.Show("Esta ação precisa do LemesTech aberto como administrador.", "LemesTech",
+        Dialogo.Show("Esta ação precisa do LemesTech aberto como administrador.", "Administrador",
                         MessageBoxButton.OK, MessageBoxImage.Warning);
         return false;
     }
@@ -772,17 +772,17 @@ public partial class MainWindow : Window
     {
         if (_settings.TweakBackup.Count == 0)
         {
-            MessageBox.Show("Nenhum ajuste foi alterado pelo LemesTech ainda.", "OTIMIZAR",
+            Dialogo.Show("Nenhum ajuste foi alterado pelo LemesTech ainda.", "Restaurar originais",
                             MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
-        var r = MessageBox.Show("Voltar todos os ajustes do Windows para como estavam antes do LemesTech alterá-los?",
-                                "OTIMIZAR", MessageBoxButton.YesNo, MessageBoxImage.Question);
+        var r = Dialogo.Show("Voltar todos os ajustes do Windows para como estavam antes do LemesTech alterá-los?",
+                                "Restaurar originais", MessageBoxButton.YesNo, MessageBoxImage.Question, sim: "RESTAURAR");
         if (r != MessageBoxResult.Yes) return;
         bool restart = _tweaks.Any(t => t.NeedsRestart && _settings.TweakBackup.ContainsKey(t.Id));
         WindowsTweaks.RestoreAll(_tweaks, _settings);
         foreach (var t in _tweaks) { t.Refresh(); t.Status = "Restaurado."; }
-        if (restart) MessageBox.Show("Alguns ajustes só voltam ao original depois de reiniciar o PC.", "OTIMIZAR");
+        if (restart) Dialogo.Show("Alguns ajustes só voltam ao original depois de reiniciar o PC.", "Restaurar originais", MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
     // ---------------- BENCH: benchmarks de jogo ----------------
@@ -1002,14 +1002,14 @@ public partial class MainWindow : Window
                 ? ""
                 : "\n\nCausa provável: o driver PawnIO não está instalado. Instale com:\n" +
                   "winget install namazso.PawnIO\ne reabra o LemesTech.";
-            var r = MessageBox.Show("Nenhum sensor de temperatura da CPU foi encontrado, então o corte automático " +
+            var r = Dialogo.Show("Nenhum sensor de temperatura da CPU foi encontrado, então o corte automático " +
                                     "por temperatura da CPU NÃO funcionará. Continuar mesmo assim?" + why,
                                     "LemesTech", MessageBoxButton.YesNo, MessageBoxImage.Warning);
             if (r != MessageBoxResult.Yes) return;
         }
         if (gpu && MainGpuTemp() == null)
         {
-            var r = MessageBox.Show("Nenhum sensor de temperatura da GPU foi encontrado, então o corte automático " +
+            var r = Dialogo.Show("Nenhum sensor de temperatura da GPU foi encontrado, então o corte automático " +
                                     "por temperatura da GPU NÃO funcionará. Continuar mesmo assim?",
                                     "LemesTech", MessageBoxButton.YesNo, MessageBoxImage.Warning);
             if (r != MessageBoxResult.Yes) return;

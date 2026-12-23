@@ -59,8 +59,8 @@ public partial class MainWindow
         if (sel.Count == 0) { AppsStatus.Text = "Nenhum app selecionado."; return; }
         if (sel.Any(a => a.WingetId == "RARLab.WinRAR") && sel.Any(a => a.WingetId == "7zip.7zip"))
         {
-            var r = MessageBox.Show("WinRAR e 7-Zip fazem a mesma coisa. Instalar os dois mesmo assim?", "Instalar apps",
-                                    MessageBoxButton.YesNo, MessageBoxImage.Question);
+            var r = Dialogo.Show("WinRAR e 7-Zip fazem a mesma coisa. Instalar os dois mesmo assim?", "Instalar apps",
+                                    MessageBoxButton.YesNo, MessageBoxImage.Question, sim: "INSTALAR OS DOIS");
             if (r != MessageBoxResult.Yes) return;
         }
 

@@ -261,8 +261,8 @@ public partial class MainWindow
                     var sel = _clean.Where(c => c.Recommended && c.SizeBytes != 0).ToList();
                     if (_cleanBusy) { HomeResult.Text = "Aguarde a análise do disco terminar."; return; }
                     string list = string.Join("\n", sel.Select(c => $"  • {c.Title} ({c.SizeText})"));
-                    if (MessageBox.Show($"Apagar os arquivos descartáveis recomendados?\n\n{list}\n\nDocumentos, fotos e programas não são tocados. Arquivos em uso são pulados.",
-                                        "Limpar disco", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+                    if (Dialogo.Show($"Apagar os arquivos descartáveis recomendados?\n\n{list}\n\nDocumentos, fotos e programas não são tocados. Arquivos em uso são pulados.",
+                                        "Limpar disco", MessageBoxButton.YesNo, MessageBoxImage.Question, sim: "APAGAR") != MessageBoxResult.Yes) return;
                     _cleanBusy = true;
                     await HomeRun("Limpando o disco…", () =>
                     {
@@ -276,17 +276,17 @@ public partial class MainWindow
             case "dns": await HomeRun("Limpando o cache de DNS…", QuickActions.FlushDns); return;
             case "explorer": await HomeRun("Reiniciando a barra de tarefas…", QuickActions.RestartExplorer); return;
             case "apps":
-                if (MessageBox.Show("Atualizar todos os programas instalados (Chrome, 7-Zip, etc.) pelo winget, em silêncio?\n\nPode levar alguns minutos. Feche os programas antes.",
-                                    "Atualizar programas", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+                if (Dialogo.Show("Atualizar todos os programas instalados (Chrome, 7-Zip, etc.) pelo winget, em silêncio?\n\nPode levar alguns minutos. Feche os programas antes.",
+                                    "Atualizar programas", MessageBoxButton.YesNo, MessageBoxImage.Question, sim: "ATUALIZAR") != MessageBoxResult.Yes) return;
                 await HomeRun("Atualizando programas…", () => QuickActions.UpdateAllApps(HomeProgress));
                 return;
             case "repair":
-                if (MessageBox.Show("Reparar arquivos do Windows (DISM + SFC)?\n\nLeva de 10 a 30 minutos e usa a internet. Dá para continuar usando o PC enquanto isso.",
-                                    "Reparar Windows", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+                if (Dialogo.Show("Reparar arquivos do Windows (DISM + SFC)?\n\nLeva de 10 a 30 minutos e usa a internet. Dá para continuar usando o PC enquanto isso.",
+                                    "Reparar Windows", MessageBoxButton.YesNo, MessageBoxImage.Question, sim: "REPARAR") != MessageBoxResult.Yes) return;
                 await HomeRun("Reparando o Windows…", () => QuickActions.RepairWindows(HomeProgress));
                 return;
             case "reboot":
-                if (MessageBox.Show("Reiniciar o PC em 1 minuto? Salve o que estiver aberto.", "Reiniciar", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+                if (Dialogo.Show("Reiniciar o PC em 1 minuto? Salve o que estiver aberto.", "Reiniciar", MessageBoxButton.YesNo, MessageBoxImage.Question, sim: "REINICIAR") != MessageBoxResult.Yes) return;
                 HomeResult.Text = QuickActions.Reboot();
                 BtnCancelReboot.Visibility = Visibility.Visible;
                 return;
@@ -319,16 +319,16 @@ public partial class MainWindow
     private async void HomeClose_Click(object sender, RoutedEventArgs e)
     {
         if (sender is not FrameworkElement { Tag: HeavyProcess p }) return;
-        var r = MessageBox.Show($"Fechar {p.Title}?\n\n" +
+        var r = Dialogo.Show($"Fechar {p.Title}?\n\n" +
                                 (p.HasWindow ? "Ele recebe o pedido de fechar, como clicar no X. Salve o que estiver aberto nele antes."
                                              : "Ele roda em segundo plano e será encerrado."),
-                                "Fechar programa", MessageBoxButton.YesNo, MessageBoxImage.Question);
+                                "Fechar programa", MessageBoxButton.YesNo, MessageBoxImage.Question, sim: "FECHAR");
         if (r != MessageBoxResult.Yes) return;
         HomeResult.Text = $"Fechando {p.Title}…";
         bool ok = await Task.Run(() => Optimizer.CloseByName(p.Name, force: !p.HasWindow));
         if (!ok && p.HasWindow &&
-            MessageBox.Show($"{p.Title} não fechou (pode estar pedindo para salvar algo).\n\nForçar o fechamento? O que não foi salvo nele será perdido.",
-                            "Fechar programa", MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes)
+            Dialogo.Show($"{p.Title} não fechou (pode estar pedindo para salvar algo).\n\nForçar o fechamento? O que não foi salvo nele será perdido.",
+                            "Fechar programa", MessageBoxButton.YesNo, MessageBoxImage.Warning, sim: "FORÇAR") == MessageBoxResult.Yes)
             ok = await Task.Run(() => Optimizer.CloseByName(p.Name, force: true));
         HomeResult.Text = ok ? $"{p.Title} fechado: {p.MemoryText} de memória liberados." : $"{p.Title} não fechou.";
         HomeTick(force: true);
@@ -377,8 +377,8 @@ public partial class MainWindow
     private async Task ApplyUpdateAsync(bool ask)
     {
         if (_update == null || _updating) return;
-        if (ask && MessageBox.Show($"Instalar o LemesTech {_update.Tag} agora? O programa fecha e abre de novo sozinho.",
-                                   "Atualizar LemesTech", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        if (ask && Dialogo.Show($"Instalar o LemesTech {_update.Tag} agora? O programa fecha e abre de novo sozinho.",
+                                   "Atualizar LemesTech", MessageBoxButton.YesNo, MessageBoxImage.Question, sim: "INSTALAR") != MessageBoxResult.Yes) return;
         _updating = true;
         BtnHomeUpdate.IsEnabled = false;
         try

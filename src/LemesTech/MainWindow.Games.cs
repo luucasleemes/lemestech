@@ -366,8 +366,8 @@ public partial class MainWindow
     {
         var apps = Optimizer.ListApps().Where(a => a.Selected).ToList();
         string list = apps.Count == 0 ? "  nenhum programa de segundo plano para fechar" : string.Join("\n", apps.Select(a => $"  • {a.Title} ({a.MemoryText})"));
-        if (MessageBox.Show($"MODO JOGO vai:\n\n1. Fechar o que roda por trás:\n{list}\n2. Limpar a memória.\n\nContinuar?",
-                            "Modo jogo", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        if (Dialogo.Show($"MODO JOGO vai:\n\n1. Fechar o que roda por trás:\n{list}\n2. Limpar a memória.\n\nContinuar?",
+                            "Modo jogo", MessageBoxButton.YesNo, MessageBoxImage.Question, sim: "ATIVAR") != MessageBoxResult.Yes) return;
         GameResult.Text = "Preparando o PC para jogar…";
         BtnGameMode.IsEnabled = false;
         var closed = await Task.Run(() => Optimizer.CloseApps(apps));
