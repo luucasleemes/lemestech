@@ -2040,6 +2040,47 @@
                                 <TextBlock x:Name="StartupResult" TextWrapping="Wrap" Margin="0,10,0,0"/>
                             </StackPanel>
                         </Border>
+
+                        <!-- Programas instalados que não abrem com o Windows (Steam, Medal... com a opção deles desligada) -->
+                        <Border Style="{StaticResource CardBorder}" Margin="0,16,0,0">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,6">
+                                    <TextBlock Text="INSTALADOS, MAS FORA DA INICIALIZAÇÃO" Style="{StaticResource Label}"/>
+                                    <Button Style="{StaticResource OutlineButton}" Content="ADICIONAR OUTRO PROGRAMA…" Padding="10,4" FontSize="12"
+                                            HorizontalAlignment="Right" VerticalAlignment="Top" Click="BtnStartupAddOther_Click"/>
+                                </Grid>
+                                <TextBlock Foreground="{DynamicResource Faint}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10">
+                                    Steam, Medal, Discord e afins só entram na inicialização quando a opção "abrir com o Windows" dentro
+                                    deles está ligada. Desligada, o Windows não tem nada registrado e por isso eles não aparecem na lista acima.
+                                    ADICIONAR coloca o programa para abrir minimizado junto com o Windows (dá para tirar depois com REMOVER).
+                                </TextBlock>
+                                <TextBlock x:Name="StartupSuggestEmpty" Foreground="{DynamicResource Muted}" FontSize="13" Visibility="Collapsed"
+                                           Text="Nenhum programa conhecido fora da inicialização. Use ADICIONAR OUTRO PROGRAMA para escolher qualquer .exe."/>
+                                <ItemsControl x:Name="StartupSuggestList">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="0,10">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <StackPanel>
+                                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
+                                                        <TextBlock Text="{Binding Detail}" Foreground="{DynamicResource Muted}" FontSize="13" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                                                        <TextBlock Text="{Binding Command}" Foreground="{DynamicResource Faint}" FontSize="11.5" TextTrimming="CharacterEllipsis"
+                                                                   ToolTip="{Binding Command}" Margin="0,2,0,0"/>
+                                                    </StackPanel>
+                                                    <Button Grid.Column="1" Style="{StaticResource PrimaryButton}" Content="ADICIONAR" Padding="14,6" FontSize="12"
+                                                            Margin="14,0,0,0" VerticalAlignment="Center" Tag="{Binding}" Click="StartupAdd_Click"
+                                                            ToolTip="Abrir junto com o Windows, minimizado"/>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
                     </StackPanel>
                 </ScrollViewer>
 

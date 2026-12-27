@@ -16,9 +16,43 @@ public partial class MainWindow
         int on = list.Count(e => e.Enabled);
         StartupSummary.Text = list.Count == 0 ? "NENHUM PROGRAMA NA INICIALIZAÇÃO"
                             : $"{list.Count} PROGRAMAS · {on} ATIVADOS · {list.Count - on} DESATIVADOS";
+        var sug = StartupManager.Suggestions(list);
+        StartupSuggestList.ItemsSource = sug;
+        StartupSuggestEmpty.Visibility = sug.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         BtnStartupRestore.IsEnabled = _settings.StartupRemoved.Count > 0;
         BtnStartupRestore.Content = _settings.StartupRemoved.Count > 0
             ? $"RESTAURAR REMOVIDOS ({_settings.StartupRemoved.Count})" : "RESTAURAR REMOVIDOS";
+    }
+
+    private void StartupAdd_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not FrameworkElement { Tag: StartupSuggestion s }) return;
+        AddToStartup(s.Name, s.Exe, s.Args);
+    }
+
+    private void BtnStartupAddOther_Click(object sender, RoutedEventArgs e)
+    {
+        var dlg = new Microsoft.Win32.OpenFileDialog
+        {
+            Title = "Programa que deve abrir com o Windows",
+            Filter = "Programas (*.exe)|*.exe",
+            InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
+        };
+        if (dlg.ShowDialog(this) != true) return;
+        string name = System.Diagnostics.FileVersionInfo.GetVersionInfo(dlg.FileName).FileDescription?.Trim() is { Length: > 0 } d
+            ? d : System.IO.Path.GetFileNameWithoutExtension(dlg.FileName);
+        AddToStartup(name, dlg.FileName, "");
+    }
+
+    private void AddToStartup(string name, string exe, string args)
+    {
+        try
+        {
+            StartupManager.AddProgram(name, exe, args, minimized: true);
+            StartupResult.Text = $"{name}: vai abrir minimizado junto com o Windows. Vale na próxima inicialização.";
+        }
+        catch (Exception ex) { StartupResult.Text = $"{name}: não foi possível adicionar ({ex.Message})."; }
+        ScanStartup();
     }
 
     private void BtnStartupScan_Click(object sender, RoutedEventArgs e)

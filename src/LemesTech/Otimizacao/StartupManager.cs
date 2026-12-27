@@ -30,6 +30,16 @@ public sealed class StartupEntry
     public string State => FileMissing ? "ARQUIVO NÃO EXISTE" : (Enabled ? "ATIVADO" : "DESATIVADO") + (Minimized ? " · MINIMIZADO" : "");
 }
 
+/// <summary>Programa instalado que não abre com o Windows (ex.: Steam com a opção dela desligada).</summary>
+public sealed class StartupSuggestion
+{
+    public string Name { get; init; } = "";
+    public string Exe { get; init; } = "";
+    public string Args { get; init; } = "";
+    public string Detail { get; init; } = "";
+    public string Command => string.IsNullOrEmpty(Args) ? Exe : $"\"{Exe}\" {Args}";
+}
+
 /// <summary>Item removido, guardado para "Restaurar removidos".</summary>
 public sealed class StartupBackup
 {
@@ -85,6 +95,7 @@ public static class StartupManager
             using var key = RegistryKey.OpenBaseKey(hive, view).OpenSubKey(RunPath);
             if (key == null) return;
             foreach (var name in key.GetValueNames())
+            try // uma entrada estranha não pode esconder as outras da mesma chave
             {
                 if (string.IsNullOrEmpty(name)) continue;
                 string cmd = key.GetValue(name)?.ToString() ?? "";
@@ -100,6 +111,7 @@ public static class StartupManager
                     MinimizeFlag = split is var (e0, a0) ? FlagFor(e0, a0) : null,
                 });
             }
+            catch { }
         }
         catch { }
     }
@@ -110,6 +122,7 @@ public static class StartupManager
         {
             if (string.IsNullOrEmpty(folder) || !Directory.Exists(folder)) return;
             foreach (var file in Directory.GetFiles(folder))
+            try
             {
                 string fn = Path.GetFileName(file);
                 if (fn.Equals("desktop.ini", StringComparison.OrdinalIgnoreCase)) continue;
@@ -130,8 +143,91 @@ public static class StartupManager
                     MinimizeFlag = sc != null ? FlagFor(sc.Value.Target, sc.Value.Args) : null,
                 });
             }
+            catch { }
         }
         catch { }
+    }
+
+    // ----- programas instalados que NÃO estão na inicialização -----
+
+    /// <summary>
+    /// Programas conhecidos que costumam abrir com o Windows. Steam, Medal, Discord etc. só se colocam na inicialização
+    /// quando a opção deles ("Abrir com o Windows") está ligada; desligada, não existe nada no Windows para listar.
+    /// Match: trecho do comando de uma entrada que já cuida desse programa.
+    /// </summary>
+    private static readonly (string Name, string Match, Func<string?> Exe, string Args)[] Known =
+    {
+        ("Steam", "steam.exe", SteamExe, "-silent"),
+        ("Medal", "medal.exe", () => InLocal(@"Medal\Update.exe"), "--processStart \"Medal.exe\""),
+        ("Discord", "discord.exe", () => InLocal(@"Discord\Update.exe"), "--processStart Discord.exe"),
+        ("Spotify", "spotify.exe", () => InRoaming(@"Spotify\Spotify.exe"), ""),
+        ("Telegram", "telegram.exe", () => InRoaming(@"Telegram Desktop\Telegram.exe"), ""),
+        ("Epic Games", "epicgameslauncher.exe",
+            () => Existing(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86),
+                                        @"Epic Games\Launcher\Portal\Binaries\Win64\EpicGamesLauncher.exe")), "-silent"),
+    };
+
+    private static string? Existing(string p) => File.Exists(p) ? p : null;
+    private static string? InLocal(string rel) => Existing(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), rel));
+    private static string? InRoaming(string rel) => Existing(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), rel));
+
+    private static string? SteamExe()
+    {
+        try
+        {
+            using var k = Registry.CurrentUser.OpenSubKey(@"Software\Valve\Steam");
+            if (k?.GetValue("SteamExe") is string reg)
+            {
+                string p = reg.Replace('/', '\\');
+                if (File.Exists(p)) return Path.GetFullPath(p);
+            }
+        }
+        catch { }
+        return Existing(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), @"Steam\steam.exe"));
+    }
+
+    /// <summary>Programas conhecidos instalados neste PC que não têm nenhuma entrada na inicialização.</summary>
+    public static List<StartupSuggestion> Suggestions(IEnumerable<StartupEntry> current)
+    {
+        var cmds = current.Select(e => e.Command.ToLowerInvariant()).ToList();
+        var list = new List<StartupSuggestion>();
+        foreach (var k in Known)
+        {
+            try
+            {
+                if (cmds.Any(c => c.Contains(k.Match))) continue;
+                string? exe = k.Exe();
+                if (exe == null) continue;
+                list.Add(new StartupSuggestion { Name = k.Name, Exe = exe, Args = k.Args, Detail = Describe(exe) });
+            }
+            catch { }
+        }
+        return list;
+    }
+
+    /// <summary>
+    /// Coloca um programa na inicialização: atalho na pasta Inicializar do usuário. Minimizado: "Executar: Minimizado"
+    /// + o parâmetro do próprio programa, se for conhecido; o vigia do logon minimiza quem ignorar o pedido.
+    /// </summary>
+    public static string AddProgram(string name, string exe, string args, bool minimized)
+    {
+        if (!File.Exists(exe)) throw new FileNotFoundException("O programa não foi encontrado.", exe);
+        string folder = Environment.GetFolderPath(Environment.SpecialFolder.Startup);
+        Directory.CreateDirectory(folder);
+        string lnk = Path.Combine(folder, SafeFileName(name) + ".lnk");
+        if (File.Exists(lnk)) lnk = Path.Combine(folder, SafeFileName(name) + " (LemesTech).lnk");
+
+        string? flag = minimized ? FlagFor(exe, args) : null;
+        dynamic sc = Shell().CreateShortcut(lnk);
+        sc.TargetPath = exe;
+        sc.Arguments = (args + " " + flag).Trim();
+        sc.WorkingDirectory = Path.GetDirectoryName(exe) ?? "";
+        sc.WindowStyle = minimized ? 7 : 1;                // 7 = Executar: Minimizado
+        sc.IconLocation = exe + ",0";
+        sc.Description = "Colocado na inicialização pelo LemesTech";
+        sc.Save();
+        if (!File.Exists(lnk)) throw new InvalidOperationException("O Windows não criou o atalho.");
+        return lnk;
     }
 
     // ----- ativar / desativar (StartupApproved, como o Gerenciador de Tarefas) -----
