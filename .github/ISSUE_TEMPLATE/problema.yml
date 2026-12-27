@@ -1,0 +1,33 @@
+name: Problema
+description: Algo não funcionou como deveria
+labels: [problema]
+body:
+  - type: markdown
+    attributes:
+      value: Obrigado por avisar! Quanto mais detalhe, mais rápido sai a correção.
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do LemesTech
+      description: Aparece na tela Início, em "Versão instalada" (ex.: 1.4.1)
+    validations:
+      required: true
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows
+      options: [Windows 11, Windows 10, Outro]
+    validations:
+      required: true
+  - type: textarea
+    id: oque
+    attributes:
+      label: O que aconteceu
+      description: O que você fez, o que esperava e o que aconteceu de verdade.
+    validations:
+      required: true
+  - type: textarea
+    id: anexos
+    attributes:
+      label: Prints e relatório
+      description: Arraste prints aqui. Se puder, anexe o relatório exportado na tela Sistema e o arquivo %AppData%\LemesTech\inicializacao.log quando o problema for na inicialização.

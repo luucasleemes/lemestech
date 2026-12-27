@@ -56,7 +56,28 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $tag = "${{ steps.v.outputs.tag }}"
-          $notes = if (Test-Path docs/NOVIDADES.md) { "docs/NOVIDADES.md" } else { $null }
+          $ver = "${{ steps.v.outputs.ver }}"
+          # Só a seção desta versão do NOVIDADES.md (## LemesTech 1.4.1, ou ## LemesTech 1.3 para a 1.3.0) vira o texto da Release
+          # e do aviso de atualização no app. Sem seção: notas geradas pelo GitHub.
+          $notes = $null
+          if (Test-Path docs/NOVIDADES.md) {
+            $short = $ver -replace '\.0$', ''
+            $section = New-Object System.Collections.Generic.List[string]
+            $inside = $false
+            foreach ($line in Get-Content docs/NOVIDADES.md -Encoding UTF8) {
+              if ($line -match '^## ') {
+                if ($inside) { break }
+                $h = $line.Substring(3).Trim()
+                $inside = ($h -eq "LemesTech $ver") -or ($h -eq "LemesTech $short")
+                continue
+              }
+              if ($inside) { $section.Add($line) }
+            }
+            if ($section.Count -gt 0 -and ($section -join '').Trim().Length -gt 0) {
+              [IO.File]::WriteAllLines("notas.md", $section, (New-Object System.Text.UTF8Encoding $false))
+              $notes = "notas.md"
+            }
+          }
           $ghArgs = @($tag, "dist/LemesTech.exe", "dist/LemesTech.exe.sha256", "LemesTech.zip", "--title", "LemesTech $tag", "--latest", "--target", "$env:GITHUB_SHA")
           if ($notes) { $ghArgs += @("--notes-file", $notes) } else { $ghArgs += "--generate-notes" }
           gh release create @ghArgs

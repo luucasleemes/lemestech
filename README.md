@@ -1,118 +1,188 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="src/LemesTech/Assets/logo.png">
-  <img src="src/LemesTech/Assets/logo-dark.png" alt="LemesTech" width="96">
-</picture>
+<img src="docs/img/banner.svg" alt="LemesTech: seu PC mais leve, sem complicação" width="100%">
 
-# LemesTech
+<br>
 
-Otimizador e diagnóstico de PCs para **escritórios, notebooks antigos e computadores fracos**.
+[![Baixar LemesTech.exe](https://img.shields.io/badge/BAIXAR-LemesTech.exe-D0F466?style=for-the-badge&logo=windows&logoColor=181A1C&labelColor=181A1C)](https://github.com/luucasleemes/lemestech/releases/latest/download/LemesTech.exe)
 
-[![Baixar LemesTech.exe](https://img.shields.io/badge/BAIXAR-LemesTech.exe-111111?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/luucasleemes/lemestech/releases/latest/download/LemesTech.exe)
+[![Versão](https://img.shields.io/github/v/release/luucasleemes/lemestech?label=vers%C3%A3o&color=181A1C)](https://github.com/luucasleemes/lemestech/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/luucasleemes/lemestech/total?color=181A1C)](https://github.com/luucasleemes/lemestech/releases)
+[![Build](https://img.shields.io/github/actions/workflow/status/luucasleemes/lemestech/publicar.yml?label=build&color=181A1C)](https://github.com/luucasleemes/lemestech/actions/workflows/publicar.yml)
+![Windows 10 | 11](https://img.shields.io/badge/Windows-10%20%7C%2011-181A1C)
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-181A1C)](LICENSE)
 
-[![Versão](https://img.shields.io/github/v/release/luucasleemes/lemestech?label=vers%C3%A3o&color=111111)](https://github.com/luucasleemes/lemestech/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/luucasleemes/lemestech/total?color=111111)](https://github.com/luucasleemes/lemestech/releases)
-![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-111111)
-![.NET 8](https://img.shields.io/badge/.NET-8-111111)
-[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-111111)](LICENSE)
+**Otimizador e diagnóstico de PCs Windows.** Limpa, organiza e acompanha o computador para ele não ficar lento,
+com tudo explicado em português e tudo podendo ser desfeito.
+
+[Baixar](#baixar) · [O que ele faz](#o-que-ele-faz) · [Segurança](#seguro-por-padrão) · [Perguntas frequentes](#perguntas-frequentes) · [Novidades](docs/NOVIDADES.md)
 
 </div>
 
+---
+
 ## Baixar
 
-1. Clique em **[BAIXAR LemesTech.exe](https://github.com/luucasleemes/lemestech/releases/latest/download/LemesTech.exe)** (sempre a versão mais nova).
-2. Abra o arquivo e aceite o pedido de administrador. Não precisa instalar nada: o .NET já vem dentro do .exe.
-3. Se o Windows mostrar "O Windows protegeu o computador", clique em **Mais informações › Executar assim mesmo** (o .exe não tem assinatura digital paga).
+1. Baixe o **[LemesTech.exe](https://github.com/luucasleemes/lemestech/releases/latest/download/LemesTech.exe)**. O link sempre aponta para a versão mais nova.
+2. Abra o arquivo e aceite o pedido de administrador. **Não precisa instalar nada**: o .NET já vem dentro do `.exe`.
+3. Pronto. A partir daí ele **se atualiza sozinho**.
 
-Depois de aberto, ele se atualiza sozinho. Também há o [LemesTech.zip](https://github.com/luucasleemes/lemestech/releases/latest/download/LemesTech.zip)
-(com o [LEIA-ME](docs/LEIA-ME.txt)) e todas as versões em [Releases](https://github.com/luucasleemes/lemestech/releases).
-O que mudou em cada versão: [NOVIDADES](docs/NOVIDADES.md).
+> Também há o [LemesTech.zip](https://github.com/luucasleemes/lemestech/releases/latest/download/LemesTech.zip) (com o [LEIA-ME](docs/LEIA-ME.txt))
+> e o histórico completo em [Releases](https://github.com/luucasleemes/lemestech/releases). Cada download tem um `.sha256` para conferir o arquivo.
 
-## Pastas do repositório
+## O que ele faz
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### Início: a nota do seu PC
+Uma nota de 0 a 100, memória, processador, disco e tempo ligado. Mostra **o que está pesando agora** (com botão FECHAR)
+e **o que fazer** para melhorar, com a ação a um clique.
+
+</td>
+<td width="50%" valign="top">
+
+### OTIMIZAR em um clique
+Limpa a memória RAM, fecha o que roda à toa (OneDrive, atualizadores, Widgets…) e apaga arquivos descartáveis.
+Antes de fazer, mostra a lista exata do que vai acontecer.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### Limpeza de disco
+Temporários, caches de navegador (nunca senhas ou histórico), Windows Update, relatórios de erro, shaders e Lixeira,
+com o tamanho de cada categoria antes de apagar.
+
+</td>
+<td valign="top">
+
+### Inicialização
+Desative, remova ou faça abrir **minimizado** qualquer programa que liga com o Windows. Encontra programas
+instalados que estão fora da lista (Steam, Medal, Discord…) e coloca com um clique.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### Jogos e FPS
+Mede FPS, 1% low, frametime e temperaturas enquanto você joga, grava cada sessão com gráfico e lê a biblioteca
+Steam, Epic, GOG e Ubisoft. O **Modo Jogo** libera o PC antes da partida.
+
+</td>
+<td valign="top">
+
+### Ajustes do Windows
+Plano de energia, efeitos visuais, apps em segundo plano, dicas e anúncios, hibernação, Game DVR, HAGS e mais.
+Cada ajuste mostra o estado real e guarda o valor original.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### Diagnóstico completo
+Sistema, sensores, placa de vídeo, discos (S.M.A.R.T.), bateria e rede, com **relatório HTML/JSON** para exportar.
+Avisa ao conectar ou remover pendrive e HD externo.
+
+</td>
+<td valign="top">
+
+### Testes e manutenção
+Benchmark de CPU, memória e disco, stress test com corte por temperatura, drivers (NVIDIA, AMD e Windows Update),
+reparo do Windows (DISM + SFC) e instalação dos apps essenciais pelo winget.
+
+</td>
+</tr>
+</table>
+
+## Seguro por padrão
+
+- **Nada de mágica escondida.** Toda ação que apaga, fecha ou muda algo pede confirmação e mostra a lista do que será feito.
+- **Tudo pode ser desfeito.** Os ajustes do Windows guardam o valor original (**Restaurar originais**), programas removidos da inicialização
+  podem voltar (**Restaurar removidos**) e há **Criar ponto de restauração** com um clique.
+- **Não mexe no que é seu.** Documentos, fotos, programas, senhas e histórico do navegador nunca são tocados. Arquivos em uso são pulados.
+- **Não reduz a segurança.** Defender, UAC, VBS e Windows Update ficam como estão.
+- **Atualização conferida.** O app só troca o `.exe` se o download bater com o SHA-256 publicado na Release.
+
+## Perguntas frequentes
+
+<details>
+<summary><b>O Windows disse "O Windows protegeu o computador". É vírus?</b></summary>
+
+Não. O aviso aparece porque o `.exe` não tem uma assinatura digital paga. Clique em **Mais informações › Executar assim mesmo**.
+O código é aberto e cada `.exe` é gerado pelo GitHub Actions a partir deste repositório; você pode conferir o SHA-256 de cada versão em Releases.
+</details>
+
+<details>
+<summary><b>Por que ele pede administrador?</b></summary>
+
+Para limpar pastas do sistema, ler sensores de temperatura, medir FPS (ETW) e aplicar ajustes do Windows.
+</details>
+
+<details>
+<summary><b>A temperatura da CPU não aparece.</b></summary>
+
+Instale o driver PawnIO uma vez (`winget install namazso.PawnIO`) e abra o LemesTech de novo. O botão de aviso na tela já oferece isso.
+</details>
+
+<details>
+<summary><b>Como ele se atualiza?</b></summary>
+
+Ao abrir e a cada 6 horas, ele consulta a Release mais nova deste repositório. Aberto pelo Windows, instala sozinho em silêncio;
+aberto por você, mostra o aviso para atualizar. Detalhes em [docs/ATUALIZACOES.md](docs/ATUALIZACOES.md).
+</details>
+
+<details>
+<summary><b>Encontrei um problema ou tenho uma ideia.</b></summary>
+
+Abra uma [issue](https://github.com/luucasleemes/lemestech/issues/new/choose). Para problemas, o relatório exportado na tela Sistema ajuda muito.
+</details>
+
+## Para desenvolvedores
+
+**Requisitos:** Windows 10/11 64 bits e [.NET 8 SDK](https://dotnet.microsoft.com/download) (`winget install Microsoft.DotNet.SDK.8`).
+
+```bat
+dotnet run --project src/LemesTech      :: roda direto do código
+scripts\publicar.bat                    :: gera o .exe único (comprimido, .NET embutido) em ..\LemesTech-dist
+scripts\lancar-versao.bat 1.4.2         :: lança uma versão: tag v1.4.2 -> GitHub Actions -> Release -> todos os PCs
+```
+
+Todo push em um branch que não seja o `main` gera um `.exe` de teste (Actions › Teste › Artifacts), sem criar Release.
+
+<details>
+<summary><b>Estrutura do repositório</b></summary>
 
 ```
 lemestech/
-├── src/LemesTech/        código do app (WPF, .NET 8)
+├── src/LemesTech/        app WPF (.NET 8)
 │   ├── Core/             configurações, tema, atualização, relatórios
-│   ├── Hardware/         leitura de CPU, GPU, discos, sensores e bateria
+│   ├── Hardware/         CPU, GPU, discos, sensores e bateria
 │   ├── Otimizacao/       limpeza, ajustes do Windows, inicialização, apps e drivers
+│   ├── Jogos/            biblioteca de jogos e medição de FPS (ETW)
 │   ├── Testes/           benchmarks, stress test e teste de rede
-│   ├── Jogos/            biblioteca de jogos e medição de FPS
 │   ├── Assets/ e Fonts/  ícone, logos e fontes
 │   └── MainWindow.*      telas (XAML + uma parte do código por tela)
-├── docs/                 LEIA-ME, NOVIDADES e como lançar versões
+├── docs/                 LEIA-ME, NOVIDADES e como funcionam as atualizações
 ├── scripts/              publicar.bat e lancar-versao.bat
-└── .github/workflows/    gera o .exe e publica a Release a cada tag v*
+└── .github/              workflows (Release e build de teste) e modelos de issue
 ```
+</details>
 
-> **Base do projeto:** derivado do [RESET EXPLODE](https://github.com/GustavoReset/ResetExplode), de Gustavo (GustavoReset),
-> licença [MIT](LICENSE). O aviso de copyright original foi mantido no arquivo `LICENSE`, como a licença exige.
+## Créditos e licenças
 
-## O que ele faz (foco: deixar o PC rápido)
+O LemesTech é derivado do [RESET EXPLODE](https://github.com/GustavoReset/ResetExplode), de Gustavo (GustavoReset), sob licença MIT.
+O aviso de copyright original está mantido em [LICENSE](LICENSE).
 
-**Início** (`MainWindow.Home.cs`, `HomeAnalyzer.cs`) — a tela de abertura: nota do PC de 0 a 100, memória, processador, disco e tempo
-ligado, **o que está pesando agora** (programas por memória ou processador, com FECHAR), **o que fazer** (recomendações com ação),
-ações rápidas (`QuickActions.cs`: limpar memória/disco, atualizar programas pelo winget, limpar DNS, destravar a barra de tarefas,
-reparar o Windows com DISM + SFC, ponto de restauração) e limpeza automática da memória acima de 85%.
+| Componente | Uso | Licença |
+|---|---|---|
+| [LibreHardwareMonitorLib](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) | sensores | MPL 2.0 |
+| [Vortice.Windows](https://github.com/amerkoleci/Vortice.Windows) | Direct3D 11 no stress de GPU | MIT |
+| [Microsoft.Diagnostics.Tracing.TraceEvent](https://github.com/microsoft/perfview) | medição de FPS | MIT |
+| [Inter](https://github.com/rsms/inter) e [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) | fontes | SIL OFL 1.1 |
 
-**Atualização automática** (`Updater.cs`) — lê a Release mais nova do GitHub, confere o SHA-256 e troca o .exe. Veja [docs/ATUALIZACOES.md](docs/ATUALIZACOES.md).
-
-**FERRAMENTAS › Otimização** — a tela principal, com um botão **OTIMIZAR** que, de uma vez:
-1. limpa a memória em espera e enxuga a RAM dos programas;
-2. fecha os programas marcados (só os seguros vêm marcados: OneDrive, atualizadores, Widgets, Adobe...; Teams e Skype aparecem desmarcados);
-3. apaga os arquivos descartáveis marcados na **Limpeza de disco**.
-
-**Limpeza de disco** (`DiskCleaner.cs`) — mostra quanto cada categoria ocupa antes de apagar:
-temporários do usuário e do Windows, relatórios de erro, dumps de falha, miniaturas, cache de otimização de entrega, cache de navegadores
-(Chrome, Edge, Brave, Firefox: só cache, nunca senhas ou histórico), logs do CBS, downloads do Windows Update, cache de shaders e Lixeira.
-Nunca toca em documentos, fotos ou programas; não atravessa atalhos de pasta (junctions); pula arquivos em uso; arquivos recentes (menos de 1 h) em pastas Temp são preservados.
-
-**Ajustes do Windows** (`WindowsTweaks.cs`) — interruptor com estado real, valor original guardado e botão **Restaurar originais**:
-- *PC lento e escritório:* plano Alto desempenho, efeitos visuais leves (sem animações), sem transparência, bloquear apps em segundo plano,
-  desligar dicas e anúncios do Windows, desligar hibernação (libera GBs de disco), desativar Game DVR.
-- *Jogos:* Modo de Jogo, HAGS, otimizações para jogos em janela, aceleração do mouse.
-- Nada que reduza a segurança (Defender, VBS, UAC, Windows Update). Há também **Criar ponto de restauração** com um clique.
-
-**Inicialização** — veja, desative ou remova os programas que abrem junto com o Windows, com opção de desfazer. Cada programa tem um interruptor
-**MINIMIZADO** (e há o botão **MINIMIZAR TODOS**): ele abre sem subir na tela. Usa o atalho "Executar: Minimizado" do Windows (entradas do registro
-viram atalhos na pasta Inicializar, com o valor original guardado) e, nos programas conhecidos (Steam, Discord, Spotify, Telegram), também o
-parâmetro do próprio programa. Alguns programas ignoram o pedido do Windows; aí é preciso ligar a opção dentro deles.
-**Instalar apps** — instala os essenciais depois de formatar (Chrome, 7-Zip, WinRAR, VLC...) pelo winget.
-**Drivers** — inventário de drivers, NVIDIA, Windows Update e backup.
-
-## Outras telas
-- **Visão geral:** gráfico de CPU × GPU, componentes, RAM e disco, eventos recentes e "Saúde do PC" (sensores, erros de hardware, espaço em disco, RAM).
-- **Sistema, Sensores, Placa de vídeo, Discos (S.M.A.R.T.), Energia/bateria e Rede** (latência, perda e velocidade), com relatório HTML/JSON exportável.
-- **Benchmark** de CPU (render 3D), memória e disco, e **Stress test** de CPU/RAM/GPU com limite de temperatura.
-- Aviso na tela ao conectar ou remover pendrive, HD externo ou dispositivo USB.
-
-As funções para jogos (biblioteca, FPS estimado, gargalo, overlay, ray tracing), overclock, iluminação RGB e ferramentas Arduino (MAKER)
-do projeto original foram removidas desta versão, que é focada em escritório e PCs fracos.
-
-## Requisitos
-- Windows 10/11, 64 bits.
-- Para compilar: [.NET 8 SDK](https://dotnet.microsoft.com/download) (`winget install Microsoft.DotNet.SDK.8`).
-- Opcional, só para temperatura/consumo da CPU: driver **PawnIO** (`winget install namazso.PawnIO`).
-- O app pede administrador ao abrir (necessário para limpar pastas do sistema e ler sensores).
-
-## Como rodar e gerar o .exe
-```
-dotnet run --project src/LemesTech     # roda direto do código
-scripts\publicar.bat                   # gera ..\LemesTech-dist\LemesTech.exe (arquivo único, comprimido, .NET embutido)
-scripts\lancar-versao.bat 1.3.4        # lança uma versão nova para todos os PCs (veja docs/ATUALIZACOES.md)
-```
-O `.exe` gerado (~70 MB, comprimido) não precisa de .NET instalado no PC do cliente: basta copiar o arquivo. Ele **não é assinado digitalmente**: o Windows (SmartScreen) e alguns antivírus
-podem avisar "editor desconhecido". Clique em *Mais informações › Executar assim mesmo*, ou assine o `.exe` com um certificado de código.
-
-## Licenças de terceiros
-- Código do RESET EXPLODE (base): MIT, © 2026 Gustavo (GustavoReset). Veja [LICENSE](LICENSE).
-- [LibreHardwareMonitorLib](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor): MPL 2.0 (mantenha o aviso ao distribuir).
-- [Vortice.Windows](https://github.com/amerkoleci/Vortice.Windows) (Direct3D 11, usado no stress de GPU): MIT.
-- Medição de FPS por ETW (`FrameMonitor.cs`) e leitura das bibliotecas de jogos (`GameLibrary.cs`, `Vdf.cs`): do RESET EXPLODE (MIT).
-- [Microsoft.Diagnostics.Tracing.TraceEvent](https://github.com/microsoft/perfview): MIT.
-- Fontes [Inter](https://github.com/rsms/inter) e [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono): SIL OFL 1.1 (licenças em `src/LemesTech/Fonts/`).
-- Visual: design system "Painéis" (tema Noturno/Operação) da biblioteca de referências do Lucas.
-
-## Licença
-MIT — veja [LICENSE](LICENSE).
+Distribuído sob a licença **MIT**. Veja [LICENSE](LICENSE).
