@@ -1,3 +1,9 @@
+## LemesTech 1.4.1
+
+**Caixas de confirmação novas.** Aquelas janelinhas cinzas do Windows, que pareciam do Windows XP, sumiram. Agora as perguntas aparecem num cartão no visual do app: com ícone colorido (âmbar nos avisos, vermelho nos erros), a tela de trás escurecida e uma animação suave. As listas aparecem organizadas, com o tamanho de cada item à direita, e os botões dizem o que vão fazer: APAGAR, REINICIAR, FECHAR, OTIMIZAR, no lugar de "Sim" e "Não".
+
+**Steam, Medal e outros na Inicialização.** A Steam, o Medal, o Discord e programas parecidos só abrem com o Windows quando a opção "abrir com o Windows" dentro deles está ligada. Com ela desligada, eles nem apareciam na tela Inicialização. Agora há uma parte nova, **Instalados, mas fora da inicialização**, que mostra esses programas com um botão **ADICIONAR**: ele faz o programa abrir minimizado junto com o Windows. Também dá para escolher qualquer outro programa em **ADICIONAR OUTRO PROGRAMA**.
+
 ## LemesTech 1.4.0
 
 **Tela de Boas-Vindas.** Na primeira vez que você abre o programa, aparece uma tela explicando o mais importante: o OTIMIZAR (limpa a memória RAM, fecha o que pesa à toa e apaga arquivos descartáveis), os programas que abrem minimizados quando o PC liga, a nota do PC na tela Início e como desfazer qualquer ajuste. Ali você escolhe se o LemesTech inicia com o Windows, se limpa a memória sozinho e se se atualiza sozinho.
